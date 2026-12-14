@@ -1,4 +1,4 @@
-# GitHub-en "release" bat argitaratzean (adib. v0.1.0 etiketa) PyPIn eta npm-n argitaratzen du,
+# GitHub-en "release" bat argitaratzean (adib. v0.1.0 etiketa) PyPIn argitaratzen du eta npm-n ilaran jartzen du (onartzeko),
 # trusted publishing-ekin (OIDC): ez dago tokenik gorde beharrik.
 name: argitaratu
 
@@ -54,14 +54,18 @@ jobs:
           node-version: "24"
           registry-url: "https://registry.npmjs.org"
           package-manager-cache: false
+      # Staged publishing-ek npm CLI >= 11.15.0 behar du
+      - run: npm install -g npm@latest
       - run: npm ci
-      # Lehen argitalpena (0.1.0) eskuz egiten da (trusted publisher-a paketea existitzen denean konfiguratzen da):
-      # bertsio hori npm-n badago, saltatu.
-      - name: Argitaratu (bertsioa jada npm-n ez badago)
+      - run: npm test && npm run build
+      # Staged publishing: bertsioa ilaran geratzen da eta mantentzaileak onartu behar du 2FArekin
+      # (npmjs.com-en edo `npm stage approve <id>`). Trusted publisher-ak `npm stage publish` bakarrik du baimenduta.
+      # Lehen argitalpena (0.1.0) eskuz egin zen: bertsioa jada npm-n badago, saltatu.
+      - name: Ilaran jarri (bertsioa jada npm-n ez badago)
         run: |
           bertsioa=$(node -p "require('./package.json').version")
           if npm view "bertsokit@$bertsioa" version >/dev/null 2>&1; then
             echo "bertsokit@$bertsioa jada npm-n dago; saltatzen."
           else
-            npm publish
+            npm stage publish
           fi
