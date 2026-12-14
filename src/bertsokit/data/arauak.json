@@ -1,0 +1,38 @@
+{
+  "_iturria": "Bertsozale Elkartea, Epaitzeko irizpideak (Txapelketa Nagusia 2017), 3. atala",
+  "bokalak": "aeiou",
+  "diptongoak": ["ai", "ei", "oi", "au", "eu"],
+  "goranzko_diptongoak": ["ia", "ie", "io", "ua", "ue", "uo", "ui"],
+  "ahozko_igoerak": ["ea", "oa"],
+  "kostuak": {
+    "_oharra": "Behin-behineko balioak; BDBarekin kalibratzeko. Hitz barruko lizentziak ahozkotasunetik datoz (irizpideak 2.1): lehen→len, joan→jun, egunean→egunian. Diptongo haustea (3.10: ez da ontzat ematen) BDBn agertzen da (ba-i-na, ne-ur-tzen): kostu handiagoa.",
+    "sinalefa": 1,
+    "goranzko_diptongoa": 1,
+    "ahozko_igoera": 1,
+    "bokal_berdinak": 1,
+    "diptongo_haustea": 2
+  },
+  "errima": {
+    "_iturria": "Epaitzeko irizpideak, 4.2 eta 4.11",
+    "_oharra": "Errima-familiak bertso-eskoletako sailkapenetik, BDBarekin doituta (txistukari guztiak batera; r~rr; l~ll). Zerrendan ez dauden kontsonanteek (f, j…) beren buruarekin bakarrik errimatzen dute.",
+    "digrafoak": ["tx", "ts", "tz", "ll", "rr", "dd", "tt"],
+    "eraso_bikoitzak": ["bl", "br", "pl", "pr", "dr", "tr", "gl", "gr", "kl", "kr", "fl", "fr"],
+    "kontsonante_sailak": {
+      "PTK": ["p", "t", "k"],
+      "BDGR": ["b", "d", "g", "r", "rr"],
+      "S-X-Z-TS-TX-TZ": ["s", "x", "z", "ts", "tx", "tz"],
+      "N-M": ["n", "m"],
+      "L-LL": ["l", "ll"]
+    },
+    "familia_hertsiak": {
+      "_oharra": "Bertso-eskoletako jatorrizko familiak (ahozkoliteratura.eus bat dator). aberastasuna()-k familia hertsia familia zabaldua baino gehiago baloratzen du.",
+      "PTK": ["p", "t", "k"],
+      "BDGR": ["b", "d", "g", "r"],
+      "TS-TX-TZ": ["ts", "tx", "tz"],
+      "S-X-Z": ["s", "x", "z"],
+      "N-M": ["n", "m"]
+    },
+    "laguntzaile_monosilaboak": ["da", "du", "dut", "naiz", "zen", "bat", "bi"],
+    "klitikoak": ["ta", "ba"]
+  }
+}

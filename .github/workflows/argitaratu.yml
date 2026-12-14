@@ -1,0 +1,67 @@
+# GitHub-en "release" bat argitaratzean (adib. v0.1.0 etiketa) PyPIn eta npm-n argitaratzen du,
+# trusted publishing-ekin (OIDC): ez dago tokenik gorde beharrik.
+name: argitaratu
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  bertsioa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Etiketa eta paketeen bertsioak bat datozen egiaztatu
+        run: |
+          etiketa="${GITHUB_REF_NAME#v}"
+          py=$(grep -m1 '^version = ' pyproject.toml | cut -d'"' -f2)
+          js=$(node -p "require('./js/package.json').version")
+          echo "etiketa=$etiketa python=$py js=$js"
+          test "$etiketa" = "$py" && test "$etiketa" = "$js"
+
+  pypi:
+    needs: bertsioa
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -e ".[dev]" build
+      - run: pytest -q
+      - run: python -m build
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  npm:
+    needs: bertsioa
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      id-token: write
+    defaults:
+      run:
+        working-directory: js
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
+      - run: npm ci
+      # Lehen argitalpena (0.1.0) eskuz egiten da (trusted publisher-a paketea existitzen denean konfiguratzen da):
+      # bertsio hori npm-n badago, saltatu.
+      - name: Argitaratu (bertsioa jada npm-n ez badago)
+        run: |
+          bertsioa=$(node -p "require('./package.json').version")
+          if npm view "bertsokit@$bertsioa" version >/dev/null 2>&1; then
+            echo "bertsokit@$bertsioa jada npm-n dago; saltatzen."
+          else
+            npm publish
+          fi

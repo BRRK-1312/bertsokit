@@ -1,0 +1,32 @@
+{
+  "_oharra": "Proba-bertsoak bertsokit-entzat asmatuak dira.",
+  "kasuak": [
+    {
+      "izena": "zortziko txikia",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu\nkalera irten eta\nlanera naiz sartu\nBidean lagun batek\nagur bat botatu\neguna hasi da ta\npozez dut kantatu",
+      "ondo": true,
+      "kostua": 0
+    },
+    {
+      "izena": "zortziko txikia",
+      "_oharra": "3. lerroak sinalefa bat behar du (kalera‿irten)",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu\nkalera irten naiz eta\nlanera naiz sartu\nBidean lagun batek\nagur bat botatu\neguna hasi da ta\npozez dut kantatu",
+      "ondo": true,
+      "kostua": 1
+    },
+    {
+      "izena": "zortziko txikia",
+      "_oharra": "3. lerroa luzeegia, sinalefarekin ere",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu\nkalera atera naiz eta\nlanera naiz sartu\nBidean lagun batek\nagur bat botatu\neguna hasi da ta\npozez dut kantatu",
+      "ondo": false,
+      "akatsak": ["3. lerroa: 7 silaba behar, 8–10 ditu"]
+    },
+    {
+      "izena": "zortziko txikia",
+      "_oharra": "errima okerra eta potoa",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu\nkalera irten eta\nlanera naiz sartu\nBidean lagun batek\nagurtu ninduen\neguna hasi da ta\nkafea dut hartu",
+      "ondo": false,
+      "akatsak": ["6. lerroa: ez du errimatzen (ninduen)", "poto posiblea: hartu (2. eta 8. lerroak)"]
+    }
+  ]
+}

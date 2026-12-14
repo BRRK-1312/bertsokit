@@ -1,0 +1,33 @@
+import json
+from pathlib import Path
+
+import pytest
+
+from bertsokit import aberastasuna, errimak, errimatzen_dute
+
+F = json.loads((Path(__file__).parents[1] / "fixtures" / "errima.json").read_text("utf-8"))
+
+
+@pytest.mark.parametrize("taldea", F["errimatzen_dute"], ids=lambda t: "/".join(t))
+def test_errimatzen_dute(taldea):
+    assert errimak(taldea).ondo
+
+
+@pytest.mark.parametrize("bikotea", F["ez_dute_errimatzen"], ids=lambda t: "/".join(t))
+def test_ez_dute_errimatzen(bikotea):
+    assert not errimatzen_dute(*bikotea)
+
+
+@pytest.mark.parametrize("kasua", F["potoak"], ids=lambda k: "/".join(k["lerroak"]))
+def test_potoak(kasua):
+    assert errimak(kasua["lerroak"]).potoak == [tuple(b) for b in kasua["bikoteak"]]
+
+
+def test_okerrak_seinalatzen_ditu():
+    emaitza = errimak(["lege", "hobe", "sua", "pare"])
+    assert not emaitza.ondo and emaitza.okerrak == [2]
+
+
+@pytest.mark.parametrize("a,b,balioa", F["aberastasuna"], ids=lambda x: str(x))
+def test_aberastasuna(a, b, balioa):
+    assert aberastasuna(a, b) == balioa

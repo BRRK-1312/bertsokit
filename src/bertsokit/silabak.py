@@ -1,0 +1,145 @@
+"""Bertso-lerroen silabak zenbatu.
+
+Arauak (Bertsozaleren epaitzeko irizpideak, 3. atala):
+- Hitz barruan diptongoa ez da hausten (3.10, "ga-ur"); BDBn agertzen denez
+  (ba-i-na), lizentzia garestia da (diptongo_haustea). `zorrotza=True`: debekatua.
+- Hiatoa ahozko lizentzia gisa labur daiteke, kostu batekin (2.1 eta 3.10; BDBn
+  oso ohikoa): goranzko diptongoak (mediatiko), ea/oa → ia/ua (egunean, joan)
+  eta bokal berdinak (lehen → len, urteetan). `zorrotza=True`: lizentzia horiek gabe.
+- Hitzen artean sinalefa lizentzia da, "bere neurrian" (3.6): kostua du.
+- 'h' isila edo aspiratua izan daiteke (3.5); aspiratua bada, sinalefa eragozten du.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import unicodedata
+from dataclasses import dataclass, field
+from importlib import resources
+
+_ARAUAK = json.loads(resources.files("bertsokit").joinpath("data/arauak.json").read_text("utf-8"))
+_BOKALAK = set(_ARAUAK["bokalak"])
+_DIPTONGOAK = set(_ARAUAK["diptongoak"])
+_GORANZKOAK = set(_ARAUAK["goranzko_diptongoak"])
+_IGOERAK = set(_ARAUAK["ahozko_igoerak"])
+_KOSTUAK = _ARAUAK["kostuak"]
+
+
+def _hiato_mota(bikotea: str) -> str | None:
+    if bikotea[0] == bikotea[1]:
+        return "bokal_berdinak"
+    if bikotea in _GORANZKOAK:
+        return "goranzko_diptongoa"
+    if bikotea in _IGOERAK:
+        return "ahozko_igoera"
+    return None
+
+
+@dataclass(frozen=True)
+class Lotura:
+    """Bi bokalen arteko gune bat, non bertsolariak silabak batu edo bereizi ditzakeen."""
+
+    mota: str  # "sinalefa" | "goranzko_diptongoa" | "ahozko_igoera" | "bokal_berdinak" | "diptongoa"
+    kostua: int  # batzeko kostua
+    etiketa: str  # adib. "zure‿etxea", "jainko‿a"
+    banatze_kostua: int = 0  # bereizteko kostua (diptongoa: diptongo_haustea)
+
+
+@dataclass(frozen=True)
+class Aukera:
+    silabak: int
+    kostua: int
+    batuak: tuple[Lotura, ...]  # erabilitako batze-lizentziak
+    hautsiak: tuple[Lotura, ...] = ()  # hautsitako diptongoak
+
+
+@dataclass
+class Neurketa:
+    testua: str
+    loturak: list[Lotura]
+    aukerak: dict[int, Aukera]  # silaba-kopurua -> aukerarik merkeena
+    oharrak: list[str] = field(default_factory=list)
+
+    @property
+    def naturala(self) -> int:
+        """Aukerarik merkeena (berdinketan, silaba gehien dituena): lizentziarik gabekoa."""
+        return min(self.aukerak.values(), key=lambda a: (a.kostua, -a.silabak)).silabak
+
+    @property
+    def gutxienez(self) -> int:
+        return min(self.aukerak)
+
+    @property
+    def gehienez(self) -> int:
+        return max(self.aukerak)
+
+    def lortu(self, helburua: int) -> Aukera | None:
+        """Helburuko silaba-kopurura iristeko modurik merkeena, edo None."""
+        return self.aukerak.get(helburua)
+
+
+def _garbitu(testua: str) -> list[str]:
+    testua = unicodedata.normalize("NFD", testua.lower())
+    testua = "".join(k for k in testua if not unicodedata.combining(k))
+    return re.findall(r"[a-z]+", testua)
+
+
+def silabak(lerroa: str, *, h: str = "isila", zorrotza: bool = False) -> Neurketa:
+    """Bertso-lerro baten silabak neurtu.
+
+    Itzultzen du `Neurketa`: kontaketa naturala, lortu daitezkeen kopuruak
+    eta bakoitzerako behar diren sinalefak.
+    """
+    if h not in ("isila", "aspiratua"):
+        raise ValueError("h: 'isila' edo 'aspiratua'")
+    hitzak = _garbitu(lerroa)
+    oharrak = ["zenbakiak: letraz idatzi neurtzeko"] if re.search(r"\d", lerroa) else []
+
+    oinarria = 0  # silaba finkoak
+    loturak: list[Lotura] = []
+    for i, hitza in enumerate(hitzak):
+        # Hitz barruko bokal-segidak ('h' isilak ez ditu bereizten)
+        for m in re.finditer(r"[aeiou](?:h?[aeiou])*", hitza):
+            segida = m.group()
+            oinarria += 1
+            # (bikotea, tartean h dagoen, bigarren bokalaren posizioa hitzean)
+            bikoteak = [(segida[j - 1] + segida[j], False, j) if segida[j - 1] != "h" else
+                        (segida[j - 2] + segida[j], True, j)
+                        for j in range(1, len(segida)) if segida[j] != "h"]
+            for bikotea, h_tartean, j in bikoteak:
+                h_eten = h_tartean and h == "aspiratua"  # h isila: nahi = "nai" (3.5)
+                posizioa = m.start() + j
+                if bikotea in _DIPTONGOAK and not h_eten:
+                    if zorrotza:
+                        continue  # diptongoa: beti silaba bat (3.10)
+                    oinarria += 1  # diptongoa: silaba bat, edo hautsi kostu handiz
+                    loturak.append(Lotura("diptongoa", 0, hitza[:posizioa] + "‿" + hitza[posizioa:],
+                                          _KOSTUAK["diptongo_haustea"]))
+                    continue
+                oinarria += 1  # hiatoa: bi silaba, edo laburtu lizentziaz
+                mota = _hiato_mota(bikotea)
+                if mota and not zorrotza and not h_eten:
+                    loturak.append(Lotura(mota, _KOSTUAK[mota], hitza[:posizioa] + "‿" + hitza[posizioa:]))
+        # Hitzen arteko sinalefa
+        if i + 1 < len(hitzak):
+            hurrengoa = hitzak[i + 1]
+            hasiera = hurrengoa[1:] if (h == "isila" and hurrengoa[0] == "h") else hurrengoa
+            if hitza[-1] in _BOKALAK and hasiera and hasiera[0] in _BOKALAK:
+                loturak.append(Lotura("sinalefa", _KOSTUAK["sinalefa"], f"{hitza}‿{hurrengoa}"))
+
+    # Batze-kopuru bakoitzerako aukerarik merkeena: lotura bakoitza batu ala bereizi
+    onenak: dict[int, tuple[int, tuple[Lotura, ...], tuple[Lotura, ...]]] = {0: (0, (), ())}
+    for lotura in loturak:
+        berriak: dict[int, tuple[int, tuple[Lotura, ...], tuple[Lotura, ...]]] = {}
+        for batuak, (kostua, zein, hautsiak) in onenak.items():
+            batu = (kostua + lotura.kostua, zein + ((lotura,) if lotura.mota != "diptongoa" else ()), hautsiak)
+            bereizi = (kostua + lotura.banatze_kostua, zein,
+                       hautsiak + ((lotura,) if lotura.mota == "diptongoa" else ()))
+            for n, hautagaia in ((batuak + 1, batu), (batuak, bereizi)):
+                if n not in berriak or hautagaia[0] < berriak[n][0]:
+                    berriak[n] = hautagaia
+        onenak = berriak
+
+    aukerak = {oinarria - n: Aukera(oinarria - n, k, z, h_) for n, (k, z, h_) in onenak.items()}
+    return Neurketa(lerroa, loturak, aukerak, oharrak)

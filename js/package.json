@@ -1,0 +1,50 @@
+{
+  "name": "bertsokit",
+  "version": "0.1.0",
+  "description": "Bertsolaritzarako neurria eta errima: silabak, errimak eta estrofak",
+  "keywords": [
+    "euskara",
+    "basque",
+    "bertsolaritza",
+    "bertso",
+    "metrics",
+    "rhyme"
+  ],
+  "homepage": "https://github.com/BRRK-1312/bertsokit#readme",
+  "bugs": {
+    "url": "https://github.com/BRRK-1312/bertsokit/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BRRK-1312/bertsokit.git",
+    "directory": "js"
+  },
+  "license": "MIT",
+  "author": "B_RR_K_ (BRRK-1312)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "sync": "node scripts/sync-arauak.mjs",
+    "build": "npm run sync && tsc -p tsconfig.json",
+    "test": "npm run sync && vitest run",
+    "prepublishOnly": "npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bertsokit"
+version = "0.1.0"
+description = "Bertsolaritzarako neurria eta errima: silabak, errimak eta estrofak"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "B_RR_K_ (BRRK-1312)" }]
+keywords = ["euskara", "basque", "bertsolaritza", "bertso", "metrics", "rhyme"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Education",
+  "Natural Language :: Basque",
+  "Programming Language :: Python :: 3",
+  "Topic :: Text Processing :: Linguistic",
+]
+
+[project.urls]
+Homepage = "https://github.com/BRRK-1312/bertsokit"
+Issues = "https://github.com/BRRK-1312/bertsokit/issues"
+Changelog = "https://github.com/BRRK-1312/bertsokit/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bertsokit"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/js", "/.github"]

@@ -1,0 +1,183 @@
+"""Oinak eta errimak (Bertsozaleren epaitzeko irizpideak, 4. atala).
+
+Gutxieneko arauak (4.2):
+- Azken silabako kontsonanteak hoskide eta bokala bera: lege / hobe / pare / daude.
+- Azken silabako bokala "a" bada, azken aurrekoaren bokalak ere errimatu behar du:
+  gogoa / aroa / hegoa.
+- Baina "a" horren ondoren kontsonantea badago ("k" ez beste edozein), "a" hori
+  nahikoa da: maiatz / latz / urrats / behatz.
+- BDBn ikusia: bokal guztiekin, silaba itxia edo diptongoa bada, erasoak ez du axola:
+  lehen / hemen, kaltez / inglesez, hamalau / hau.
+Laguntzaile monosilaboek (da, du, dut, naiz…) eta bat/bi-k errimatzen dute, baina
+errepikatuz gero poto dira aurreko hitzek errimatzen ez badute (4.11):
+"hartu du" / "sartu du" ondo; "hartu du" / "jan du" potoa.
+Potoa (4.11): oin bera behin baino gehiagotan. Adiera ezin da automatikoki jakin,
+beraz "poto posiblea" gisa ohartarazten da.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from .silabak import _ARAUAK, _DIPTONGOAK, _garbitu
+
+_E = _ARAUAK["errima"]
+_DIGRAFOAK = _E["digrafoak"]
+_ERASO_BIKOITZAK = set(_E["eraso_bikoitzak"])
+_SAILA = {k: saila for saila, kideak in _E["kontsonante_sailak"].items() for k in kideak}
+_LAGUNTZAILEAK = set(_E["laguntzaile_monosilaboak"])
+_KLITIKOAK = set(_E["klitikoak"])
+_HERTSIA = {k: saila for saila, kideak in _E["familia_hertsiak"].items() if not saila.startswith("_")
+            for k in kideak}
+
+
+@dataclass(frozen=True)
+class Oina:
+    lerroa: str
+    hitza: str  # lerroaren azken hitza (errima hemendik)
+    aurrekoa: str | None  # oina laguntzaile monosilaboa bada, aurreko hitza (potoa epaitzeko)
+    gakoa: tuple  # gako berdina = errimatzen dute
+
+
+@dataclass
+class ErrimaEmaitza:
+    oinak: list[Oina]
+    ondo: bool
+    gakoa: tuple | None  # gehiengoaren gakoa
+    okerrak: list[int]  # gehiengoarekin errimatzen ez duten oinen indizeak
+    potoak: list[tuple[int, int]]  # oin bera duten lerro-bikoteak (poto posibleak)
+
+
+def _unitateak(hitza: str) -> list[str]:
+    unitateak, i = [], 0
+    while i < len(hitza):
+        bi = hitza[i : i + 2]
+        if bi in _DIGRAFOAK:
+            unitateak.append(bi)
+            i += 2
+        else:
+            unitateak.append(hitza[i])
+            i += 1
+    return unitateak
+
+
+def _silabak_amaieratik(hitza: str) -> tuple[list[str], str, list[str], str | None]:
+    """(erasoa, gunea, koda, azken-aurreko gunea) azken silabarentzat."""
+    unitateak = _unitateak(hitza.replace("h", ""))  # h isila: nahi = "nai", lehen = "leen"
+    # Guneak (bokal-multzoak) aurkitu, diptongoak elkartuz
+    guneak: list[tuple[int, int]] = []  # (hasiera, bukaera+1) unitateetan
+    for i, u in enumerate(unitateak):
+        if u not in "aeiou":
+            continue
+        if guneak and guneak[-1][1] == i and guneak[-1][1] - guneak[-1][0] == 1 \
+                and unitateak[i - 1] + u in _DIPTONGOAK:
+            guneak[-1] = (guneak[-1][0], i + 1)
+        else:
+            guneak.append((i, i + 1))
+    if not guneak:
+        return [], "", unitateak, None
+    h, b = guneak[-1]
+    gunea = "".join(unitateak[h:b])
+    koda = unitateak[b:]
+    aurrekoa = guneak[-2] if len(guneak) > 1 else None
+    tartea = unitateak[aurrekoa[1] if aurrekoa else 0 : h]
+    if len(tartea) >= 2 and tartea[-2] + tartea[-1] in _ERASO_BIKOITZAK:
+        erasoa = tartea[-2:]
+    else:
+        erasoa = tartea[-1:]
+    erasoa = [u for u in erasoa if u != "h"]  # h isila
+    aurreko_gunea = "".join(unitateak[aurrekoa[0] : aurrekoa[1]]) if aurrekoa else None
+    return erasoa, gunea, koda, aurreko_gunea
+
+
+def _saila(unitateak: list[str]) -> tuple[str, ...]:
+    return tuple(_SAILA.get(u, u) for u in unitateak)
+
+
+def _hitzaren_gakoa(hitza: str) -> tuple:
+    erasoa, gunea, koda, aurreko_gunea = _silabak_amaieratik(hitza)
+    if gunea == "a" and koda in ([], ["k"]):
+        # gogoa / aroa / hegoa (4.2). Azken-aurreko diptongoak bere edozein bokalekin: hitza / bakoitza.
+        # Beste bokalekin -k ez: BDBn -ik libreki errimatzen da (eskutik / hortik); ondotik / gogotik
+        # aberatsagoa da, eta aberastasuna()-k hala baloratzen du.
+        aurrekoa = frozenset(aurreko_gunea) if aurreko_gunea else None
+        return (aurrekoa, _saila(erasoa), gunea, _saila(koda))
+    if koda or len(gunea) > 1:
+        # Silaba itxia edo diptongoa: erasoak ez du axola (maiatz / latz; BDB: lehen / hemen,
+        # kaltez / inglesez, hamalau / hau)
+        return (gunea, _saila(koda))
+    return (_saila(erasoa), gunea, _saila(koda))  # lege / hobe / pare / daude
+
+
+def oina(lerroa: str) -> Oina:
+    """Lerro baten oina eta haren errima-gakoa."""
+    hitzak = _garbitu(lerroa)
+    if not hitzak:
+        return Oina(lerroa, "", None, ())
+    if hitzak[-1] in _KLITIKOAK and len(hitzak) > 1:  # "jo ta" → "jota" (zarata / jo ta)
+        hitza = hitzak[-2] + hitzak[-1]
+        return Oina(lerroa, hitza, None, _hitzaren_gakoa(hitza))
+    aurrekoa = hitzak[-2] if hitzak[-1] in _LAGUNTZAILEAK and len(hitzak) > 1 else None
+    return Oina(lerroa, hitzak[-1], aurrekoa, _hitzaren_gakoa(hitzak[-1]))
+
+
+def _potoa(a: Oina, b: Oina) -> bool:
+    """Oin bera; laguntzaile monosilaboa bada, aurreko hitzek errimatzen ez badute bakarrik (4.11)."""
+    if not a.hitza or a.hitza != b.hitza:
+        return False
+    if a.aurrekoa and b.aurrekoa:
+        return _hitzaren_gakoa(a.aurrekoa) != _hitzaren_gakoa(b.aurrekoa)
+    return True
+
+
+def _bat_datoz(a: tuple, b: tuple) -> bool:
+    """Gakoak alderatu; bokal-multzoek (frozenset) bokal bat partekatzea nahikoa dute."""
+    if len(a) != len(b):
+        return False
+    return all(x & y if isinstance(x, frozenset) and isinstance(y, frozenset) else x == y
+               for x, y in zip(a, b))
+
+
+def errimatzen_dute(a: str, b: str) -> bool:
+    return _bat_datoz(oina(a).gakoa, oina(b).gakoa)
+
+
+def errimak(lerroak: list[str]) -> ErrimaEmaitza:
+    """Puntu-amaierako lerroek elkarrekin errimatzen duten eta potorik dagoen egiaztatu."""
+    oinak = [oina(l) for l in lerroak]
+    # Erreferentzia: beste oin gehienekin errimatzen duena (bateragarritasuna ez da iragankorra)
+    aingura = max(oinak, key=lambda o: sum(_bat_datoz(o.gakoa, x.gakoa) for x in oinak), default=None)
+    gakoa = aingura.gakoa if aingura else None
+    okerrak = [i for i, o in enumerate(oinak) if not _bat_datoz(o.gakoa, gakoa)]
+    potoak = [(i, j) for i in range(len(oinak)) for j in range(i + 1, len(oinak))
+              if _potoa(oinak[i], oinak[j])]
+    return ErrimaEmaitza(oinak, not okerrak, gakoa, okerrak, potoak)
+
+
+def aberastasuna(a: str, b: str) -> float:
+    """Bi lerro-amaieren errimaren aberastasuna (EKE eta ahozkoliteratura.eus: zenbat eta
+    hots gehiago partekatu, orduan eta errima aberatsagoa). 0 ez badute errimatzen.
+
+    Amaieratik atzera, hots bakoitzeko: berdina 1; familia hertsi berekoa (PTK, BDGR,
+    TS-TX-TZ, S-X-Z, N-M) 0.5; BDBko familia zabalduan bakarrik (s~ts, r~rr, l~ll) 0.25.
+    Bokal desberdina edo familiaz kanpoko kontsonantea aurkitzean gelditzen da.
+    hila / bila → 3; ezkila / makila → 4; lege / hobe → 1.5.
+    """
+    oa, ob = oina(a), oina(b)
+    if not oa.hitza or not ob.hitza or not _bat_datoz(oa.gakoa, ob.gakoa):
+        return 0.0
+    ua = _unitateak(oa.hitza.replace("h", ""))[::-1]
+    ub = _unitateak(ob.hitza.replace("h", ""))[::-1]
+    puntuak = 0.0
+    for x, y in zip(ua, ub):
+        if x == y:
+            puntuak += 1
+        elif x in "aeiou" or y in "aeiou":
+            break
+        elif _HERTSIA.get(x, x) == _HERTSIA.get(y, y):
+            puntuak += 0.5
+        elif _SAILA.get(x, x) == _SAILA.get(y, y):
+            puntuak += 0.25
+        else:
+            break
+    return puntuak
