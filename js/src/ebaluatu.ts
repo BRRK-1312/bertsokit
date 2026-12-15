@@ -6,7 +6,7 @@
  * Formulak eta eragiketen ordena Python-ekoen berdinak dira, emaitza berdinak lortzeko.
  */
 import { ARAUAK } from "./arauak.js";
-import { aberastasuna } from "./errima.js";
+import { aberastasuna, atzizkiKomuna, atzizkiKopurua, doitu } from "./errima.js";
 import { type Diagnosia, etenaDago, lerroAkatsa, moldea, neurria } from "./neurria.js";
 import type { SilabakAukerak } from "./silabak.js";
 
@@ -112,13 +112,17 @@ export function ebaluatu(bertsoa: string, izena: string, aukerak: SilabakAukerak
 
   const potoak = new Set(e.potoak.map(([a, b]) => `${a},${b}`));
   const aberastasunak: number[] = [];
+  const oinHitzak = e.oinak.map((o) => o.hitza);
   for (let i = 0; i < e.oinak.length; i++) {
     for (let j = i + 1; j < e.oinak.length; j++) {
       if (potoak.has(`${i},${j}`)) aberastasunak.push(0); // errima errepikatua ez da saritzen
       else {
         // errimatzen ez badute, 0
         const balioa = aberastasuna(e.oinak[i].lerroa, e.oinak[j].lerroa);
-        aberastasunak.push(100 * Math.min(1, balioa / E.aberastasun_gehienezkoa));
+        // barne- eta atzizki-errepikapenak doituta (0.3.1)
+        const [hi, hj] = [e.oinak[i].hitza, e.oinak[j].hitza];
+        const doit = doitu(hi, hj, balioa, atzizkiKopurua(oinHitzak, atzizkiKomuna(hi, hj)));
+        aberastasunak.push(100 * Math.min(1, balioa / E.aberastasun_gehienezkoa) * doit.faktorea);
       }
     }
   }

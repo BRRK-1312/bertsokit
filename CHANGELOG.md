@@ -1,5 +1,18 @@
 # Aldaketak
 
+## 0.3.1 — garapenean
+
+Errimaren kalitatea (esperimentala, `arauak.json` → `errima_kalitatea`). Irizpideak 4.3: atzizkiak eta hitz-elkarketa errima-baliabide onartuak dira, beraz ez dira akatsak: `ondo` ez da aldatzen.
+
+- `aberastasun_doitua(a, b)` / `aberastasunDoitua`: aberastasun fonetikoa, doitua, `barne_errepikapena`, `atzizki_komuna`, `potoa` eta `faktorea`. `aberastasuna()` ez da aldatzen.
+- Barne-errepikapena: hitz bat bestearen amaieran osorik (etxea / jatetxea), laburrak ≥ 4 letra eta ≥ 2 silaba → × 0,6.
+- Atzizki-errepikapena (-arentzat, -entzat, -arekin, -etatik, -etara, -tzera, -tzeko, -tasuna, -keria, -karitza, -gatik): atzizkiaren zatia × 0,85 / 0,6 / 0,4 (2 / 3 / 4+ oin), aurreko bat-etortzea gordeta.
+- `errimak()`: `barne_errepikapenak`, `atzizki_errepikapenak`; `neurria()`: abisuak `oharrak`-en.
+- `ebaluatu()`: aberastasun-bikote bakoitza × faktorea (atzizki-kopurua ahapaldian).
+- `errimak_bilatu()`: aberastasun doituaren arabera ordenatuta; emaitzan `aberastasun_doitua`, `barne_errepikapena`, `atzizki_komuna`.
+- `oinak_sortu()`: aberastasun doituaren arabera (multzo bakoitzean atzizki-kopurua); `aberastasun_doitua` eta `aberastasun_doitu_min` eremuak; muga doituarekin bilaketa azkarragoa. `hautagai_muga`: 200 bizkorra / `None` osoa, dokumentatuta.
+- `tools/ebaluatu.py`: hitz puskatuaren mutazioa marratxoa azken letraren ondoren (`gorri-.`); lehen `gorri.-` sortzen zuen, eta 0.2.1eko Unicode irizpidearekin hori ez da hitz puskatua.
+
 ## 0.3.0 — garapenean
 
 Hiztegiak eta alderantzizko errima-bilaketa (Python eta TypeScript, emaitza berdinak). Paketeak ez dakar hiztegirik: MIT eta arina jarraitzen du.

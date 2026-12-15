@@ -123,6 +123,11 @@ export function neurria(bertsoa: string, izena: string, aukerak: SilabakAukerak 
     );
   for (const [a, b] of errima.potoak)
     gehitu("potoa", [2 * a + 2, 2 * b + 2], `poto posiblea: ${errima.oinak[a].hitza} (${2 * a + 2}. eta ${2 * b + 2}. lerroak)`);
+  // kalitate-abisuak (0.3.1): ez dute `ondo` aldatzen
+  for (const [a, b] of errima.barneErrepikapenak)
+    oharrak.push(`${2 * a + 2}. eta ${2 * b + 2}. lerroak: barne-errepikapena (${errima.oinak[a].hitza} / ${errima.oinak[b].hitza})`);
+  for (const [atzizkia, kideak] of errima.atzizkiErrepikapenak)
+    oharrak.push(`atzizki bera ${kideak.length} oinetan (-${atzizkia}): ${kideak.map((k) => errima.oinak[k].hitza).join(" / ")}`);
 
   const kostua = lerroak.reduce((s, l) => s + (l.aukera ? l.aukera.kostua : 0), 0);
   return {

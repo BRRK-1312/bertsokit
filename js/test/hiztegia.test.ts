@@ -2,6 +2,7 @@ import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { atzizkiKomuna, atzizkiKopurua, doitu } from "../src/errima.js";
 import { aberastasuna, errimatzenDute, errimakBilatu, Hiztegia, oinakSortu } from "../src/index.js";
 import { fixture } from "./fixtures.js";
 
@@ -52,17 +53,20 @@ it("oinakSortu zerrendarekin eta bermeak", () => {
   }
 });
 
-it("bilaketa zehatza (indar gordinaren berdina)", () => {
-  const hitzak = ["hartu", "sartu", "lortu", "sortu", "gertu", "neurtu", "onartu", "elkartu", "apurtu", "lapurtu"].sort();
-  const guztiak: [number, number, string[]][] = [];
-  const n = hitzak.length;
-  for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) for (let c = b + 1; c < n; c++) for (let d = c + 1; d < n; d++) {
-    const m = [hitzak[a], hitzak[b], hitzak[c], hitzak[d]];
-    const bikoteak = m.flatMap((x, i) => m.slice(i + 1).map((y) => [x, y]));
-    if (!bikoteak.every(([x, y]) => errimatzenDute(x, y))) continue;
-    const balioak = bikoteak.map(([x, y]) => aberastasuna(x, y));
-    guztiak.push([balioak.reduce((s, v) => s + v, 0) / 6, Math.min(...balioak), m]);
+it("bilaketa zehatza (indar gordinaren berdina, aberastasun doituarekin)", () => {
+  const hitzak = ["hartu", "sartu", "lortu", "sortu", "gertu", "neurtu", "onartu", "elkartu", "apurtu", "lapurtu",
+    "behartu", "hartzera", "sartzera", "jotzera", "etxera", "atzera"].sort();
+  const konbinazioak = (k: number, hasiera = 0): string[][] =>
+    k === 0 ? [[]] : hitzak.slice(hasiera).flatMap((h, i) => konbinazioak(k - 1, hasiera + i + 1).map((r) => [h, ...r]));
+  for (const [neurria, k] of [["zortziko txikia", 4], ["kopla txikia", 2], ["hamarreko txikia", 5]] as [string, number][]) {
+    const guztiak: [number, number, string[]][] = [];
+    for (const m of konbinazioak(k)) {
+      const bikoteak = m.flatMap((x, i) => m.slice(i + 1).map((y) => [x, y]));
+      if (!bikoteak.every(([x, y]) => errimatzenDute(x, y))) continue;
+      const balioak = bikoteak.map(([x, y]) => doitu(x, y, aberastasuna(x, y), atzizkiKopurua(m, atzizkiKomuna(x, y))).aberastasunDoitua);
+      guztiak.push([balioak.reduce((s, v) => s + v, 0) / balioak.length, Math.min(...balioak), m]);
+    }
+    guztiak.sort((x, y) => y[0] - x[0] || y[1] - x[1] || (x[2].join() < y[2].join() ? -1 : 1));
+    expect(oinakSortu(hitzak, neurria, { topK: 8 }).map((m) => m.oinak)).toEqual(guztiak.slice(0, 8).map((g) => g[2]));
   }
-  guztiak.sort((x, y) => y[0] - x[0] || y[1] - x[1] || (x[2].join() < y[2].join() ? -1 : 1));
-  expect(oinakSortu(hitzak, "zortziko txikia", { topK: 8 }).map((m) => m.oinak)).toEqual(guztiak.slice(0, 8).map((g) => g[2]));
 });

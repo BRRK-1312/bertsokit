@@ -367,7 +367,10 @@
      "gehienez": 4,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 4.0
+     "aberastasuna": 4.0,
+     "aberastasun_doitua": 2.4,
+     "barne_errepikapena": true,
+     "atzizki_komuna": null
     },
     {
      "hitza": "bidea",
@@ -377,7 +380,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 2.0
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "jendea",
@@ -387,7 +393,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 2.0
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "atea",
@@ -397,7 +406,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 2.0
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "maitea",
@@ -407,7 +419,10 @@
      "gehienez": 4,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 2.0
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "andrea",
@@ -417,7 +432,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 2.0
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "semea",
@@ -427,7 +445,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 2.0
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     }
    ]
   },
@@ -445,7 +466,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 2.0
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "jendea",
@@ -455,7 +479,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 2.0
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "atea",
@@ -465,7 +492,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 2.0
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "maitea",
@@ -475,7 +505,10 @@
      "gehienez": 4,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 2.0
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "andrea",
@@ -485,7 +518,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 2.0
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "semea",
@@ -495,7 +531,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 2.0
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     }
    ]
   },
@@ -513,7 +552,10 @@
      "gehienez": 2,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 4.0
+     "aberastasuna": 4.0,
+     "aberastasun_doitua": 4.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "onartu",
@@ -523,7 +565,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 4.0
+     "aberastasuna": 4.0,
+     "aberastasun_doitua": 4.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "elkartu",
@@ -533,7 +578,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 4.0
+     "aberastasuna": 4.0,
+     "aberastasun_doitua": 4.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "lortu",
@@ -543,7 +591,10 @@
      "gehienez": 2,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "sortu",
@@ -553,7 +604,10 @@
      "gehienez": 2,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     }
    ]
   },
@@ -571,7 +625,10 @@
      "gehienez": 2,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 4.0
+     "aberastasuna": 4.0,
+     "aberastasun_doitua": 4.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "onartu",
@@ -581,7 +638,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 4.0
+     "aberastasuna": 4.0,
+     "aberastasun_doitua": 4.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "elkartu",
@@ -591,7 +651,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 4.0
+     "aberastasuna": 4.0,
+     "aberastasun_doitua": 4.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "lortu",
@@ -601,7 +664,10 @@
      "gehienez": 2,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "sortu",
@@ -611,7 +677,10 @@
      "gehienez": 2,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "gertu",
@@ -621,7 +690,10 @@
      "gehienez": 2,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "neurtu",
@@ -631,7 +703,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "apurtu",
@@ -641,7 +716,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "lapurtu",
@@ -651,7 +729,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     }
    ]
   },
@@ -667,7 +748,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "bakoitza",
@@ -677,7 +761,10 @@
      "gehienez": 4,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "emaitza",
@@ -687,7 +774,10 @@
      "gehienez": 4,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "otoitza",
@@ -697,7 +787,10 @@
      "gehienez": 4,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "zuhaitza",
@@ -707,7 +800,10 @@
      "gehienez": 4,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "egoitza",
@@ -717,7 +813,10 @@
      "gehienez": 4,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "ekaitza",
@@ -727,7 +826,10 @@
      "gehienez": 4,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "bikoitza",
@@ -737,7 +839,10 @@
      "gehienez": 4,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     }
    ]
   },
@@ -753,7 +858,10 @@
      "gehienez": 4,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 5.0
+     "aberastasuna": 5.0,
+     "aberastasun_doitua": 5.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "otoitza",
@@ -763,7 +871,10 @@
      "gehienez": 4,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 4.5
+     "aberastasuna": 4.5,
+     "aberastasun_doitua": 4.5,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "egoitza",
@@ -773,7 +884,10 @@
      "gehienez": 4,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 4.0
+     "aberastasuna": 4.0,
+     "aberastasun_doitua": 4.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "hitza",
@@ -783,7 +897,10 @@
      "gehienez": 2,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "bizitza",
@@ -793,7 +910,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "emaitza",
@@ -803,7 +923,10 @@
      "gehienez": 4,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "zuhaitza",
@@ -813,7 +936,10 @@
      "gehienez": 4,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "ekaitza",
@@ -823,7 +949,10 @@
      "gehienez": 4,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "hotza",
@@ -833,7 +962,10 @@
      "gehienez": 2,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 2.0
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     }
    ]
   },
@@ -849,7 +981,10 @@
      "gehienez": 4,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 2.0
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "otoitza",
@@ -859,7 +994,10 @@
      "gehienez": 4,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 2.0
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "egoitza",
@@ -869,7 +1007,10 @@
      "gehienez": 4,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 2.0
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "bikoitza",
@@ -879,7 +1020,10 @@
      "gehienez": 4,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 2.0
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     }
    ]
   },
@@ -895,7 +1039,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 2.0
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     }
    ]
   },
@@ -926,7 +1073,10 @@
      "lizentziak": [
       "ahozko_igoera"
      ],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "andrea",
@@ -938,7 +1088,10 @@
      "lizentziak": [
       "ahozko_igoera"
      ],
-     "aberastasuna": 2.5
+     "aberastasuna": 2.5,
+     "aberastasun_doitua": 2.5,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "etxea",
@@ -950,7 +1103,10 @@
      "lizentziak": [
       "ahozko_igoera"
      ],
-     "aberastasuna": 2.0
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "atea",
@@ -962,7 +1118,10 @@
      "lizentziak": [
       "ahozko_igoera"
      ],
-     "aberastasuna": 2.0
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "maitea",
@@ -974,7 +1133,10 @@
      "lizentziak": [
       "ahozko_igoera"
      ],
-     "aberastasuna": 2.0
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "semea",
@@ -986,7 +1148,10 @@
      "lizentziak": [
       "ahozko_igoera"
      ],
-     "aberastasuna": 2.0
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     }
    ]
   },
@@ -1007,7 +1172,10 @@
      "lizentziak": [
       "goranzko_diptongoa"
      ],
-     "aberastasuna": 2.25
+     "aberastasuna": 2.25,
+     "aberastasun_doitua": 2.25,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "berria",
@@ -1019,7 +1187,10 @@
      "lizentziak": [
       "goranzko_diptongoa"
      ],
-     "aberastasuna": 2.25
+     "aberastasuna": 2.25,
+     "aberastasun_doitua": 2.25,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     }
    ]
   },
@@ -1035,7 +1206,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 4.0
+     "aberastasuna": 4.0,
+     "aberastasun_doitua": 4.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "atzera",
@@ -1045,7 +1219,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.5
+     "aberastasuna": 3.5,
+     "aberastasun_doitua": 3.5,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "hartzera",
@@ -1055,7 +1232,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.5
+     "aberastasuna": 3.5,
+     "aberastasun_doitua": 3.5,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "sartzera",
@@ -1065,7 +1245,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.5
+     "aberastasuna": 3.5,
+     "aberastasun_doitua": 3.5,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "aurrera",
@@ -1075,7 +1258,10 @@
      "gehienez": 4,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "batera",
@@ -1085,7 +1271,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "aukera",
@@ -1095,7 +1284,10 @@
      "gehienez": 4,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "behera",
@@ -1105,7 +1297,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     },
     {
      "hitza": "galdera",
@@ -1115,7 +1310,10 @@
      "gehienez": 3,
      "kostua": 0,
      "lizentziak": [],
-     "aberastasuna": 3.0
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
     }
    ]
   },
@@ -1141,32 +1339,38 @@
      ],
      "aberastasuna": 4.333333333333333,
      "aberastasun_min": 4.0,
+     "aberastasun_doitua": 4.333333333333333,
+     "aberastasun_doitu_min": 4.0,
      "kostua": 0,
      "maiztasuna": 460
     },
     {
      "oinak": [
-      "atzera",
-      "etxera",
-      "hartzera",
-      "sartzera"
+      "elkartu",
+      "hartu",
+      "onartu",
+      "sartu"
      ],
-     "aberastasuna": 4.083333333333333,
-     "aberastasun_min": 3.5,
+     "aberastasuna": 4.0,
+     "aberastasun_min": 4.0,
+     "aberastasun_doitua": 4.0,
+     "aberastasun_doitu_min": 4.0,
      "kostua": 0,
-     "maiztasuna": 1235
+     "maiztasuna": 1920
     },
     {
      "oinak": [
-      "atzera",
+      "etxera",
       "hartzera",
       "kotxera",
       "sartzera"
      ],
-     "aberastasuna": 4.083333333333333,
+     "aberastasuna": 4.0,
      "aberastasun_min": 3.5,
+     "aberastasun_doitua": 3.9,
+     "aberastasun_doitu_min": 3.5,
      "kostua": 0,
-     "maiztasuna": 545
+     "maiztasuna": 825
     }
    ]
   },
@@ -1186,6 +1390,8 @@
      ],
      "aberastasuna": 3.8333333333333335,
      "aberastasun_min": 3.0,
+     "aberastasun_doitua": 3.8333333333333335,
+     "aberastasun_doitu_min": 3.0,
      "kostua": 0,
      "maiztasuna": 1050
     },
@@ -1198,6 +1404,8 @@
      ],
      "aberastasuna": 3.6666666666666665,
      "aberastasun_min": 3.0,
+     "aberastasun_doitua": 3.6666666666666665,
+     "aberastasun_doitu_min": 3.0,
      "kostua": 0,
      "maiztasuna": 1030
     },
@@ -1210,6 +1418,8 @@
      ],
      "aberastasuna": 3.5833333333333335,
      "aberastasun_min": 3.0,
+     "aberastasun_doitua": 3.5833333333333335,
+     "aberastasun_doitu_min": 3.0,
      "kostua": 0,
      "maiztasuna": 1090
     }
@@ -1231,6 +1441,8 @@
      ],
      "aberastasuna": 3.3333333333333335,
      "aberastasun_min": 2.0,
+     "aberastasun_doitua": 3.3333333333333335,
+     "aberastasun_doitu_min": 2.0,
      "kostua": 0,
      "maiztasuna": 650
     },
@@ -1243,6 +1455,8 @@
      ],
      "aberastasuna": 3.1666666666666665,
      "aberastasun_min": 2.0,
+     "aberastasun_doitua": 3.1666666666666665,
+     "aberastasun_doitu_min": 2.0,
      "kostua": 0,
      "maiztasuna": 630
     },
@@ -1255,6 +1469,8 @@
      ],
      "aberastasuna": 3.0833333333333335,
      "aberastasun_min": 2.0,
+     "aberastasun_doitua": 3.0833333333333335,
+     "aberastasun_doitu_min": 2.0,
      "kostua": 0,
      "maiztasuna": 690
     }
@@ -1274,6 +1490,8 @@
      ],
      "aberastasuna": 4.0,
      "aberastasun_min": 4.0,
+     "aberastasun_doitua": 4.0,
+     "aberastasun_doitu_min": 4.0,
      "kostua": 0,
      "maiztasuna": 710
     },
@@ -1284,6 +1502,8 @@
      ],
      "aberastasuna": 3.5,
      "aberastasun_min": 3.5,
+     "aberastasun_doitua": 3.5,
+     "aberastasun_doitu_min": 3.5,
      "kostua": 0,
      "maiztasuna": 1120
     },
@@ -1294,6 +1514,8 @@
      ],
      "aberastasuna": 3.5,
      "aberastasun_min": 3.5,
+     "aberastasun_doitua": 3.5,
+     "aberastasun_doitu_min": 3.5,
      "kostua": 0,
      "maiztasuna": 760
     },
@@ -1304,6 +1526,8 @@
      ],
      "aberastasuna": 3.5,
      "aberastasun_min": 3.5,
+     "aberastasun_doitua": 3.5,
+     "aberastasun_doitu_min": 3.5,
      "kostua": 0,
      "maiztasuna": 755
     }
@@ -1326,6 +1550,8 @@
      ],
      "aberastasuna": 3.6,
      "aberastasun_min": 3.0,
+     "aberastasun_doitua": 3.6,
+     "aberastasun_doitu_min": 3.0,
      "kostua": 0,
      "maiztasuna": 2320
     },
@@ -1339,6 +1565,8 @@
      ],
      "aberastasuna": 3.6,
      "aberastasun_min": 3.0,
+     "aberastasun_doitua": 3.6,
+     "aberastasun_doitu_min": 3.0,
      "kostua": 0,
      "maiztasuna": 2230
     }
@@ -1360,6 +1588,8 @@
      ],
      "aberastasuna": 4.083333333333333,
      "aberastasun_min": 4.0,
+     "aberastasun_doitua": 4.083333333333333,
+     "aberastasun_doitu_min": 4.0,
      "kostua": 0,
      "maiztasuna": 1680
     },
@@ -1372,6 +1602,8 @@
      ],
      "aberastasuna": 4.083333333333333,
      "aberastasun_min": 4.0,
+     "aberastasun_doitua": 4.083333333333333,
+     "aberastasun_doitu_min": 4.0,
      "kostua": 0,
      "maiztasuna": 1320
     }
@@ -1403,6 +1635,8 @@
      ],
      "aberastasuna": 3.1666666666666665,
      "aberastasun_min": 3.0,
+     "aberastasun_doitua": 3.1666666666666665,
+     "aberastasun_doitu_min": 3.0,
      "kostua": 0,
      "maiztasuna": 1830
     },
@@ -1415,8 +1649,62 @@
      ],
      "aberastasuna": 3.0833333333333335,
      "aberastasun_min": 3.0,
+     "aberastasun_doitua": 3.0833333333333335,
+     "aberastasun_doitu_min": 3.0,
      "kostua": 0,
      "maiztasuna": 2300
+    }
+   ]
+  },
+  {
+   "neurria": "zortziko txikia",
+   "aukerak": {
+    "azken_oina": "etxera",
+    "top_k": 3,
+    "hautagai_muga": null
+   },
+   "espero": [
+    {
+     "oinak": [
+      "hartzera",
+      "kotxera",
+      "sartzera",
+      "etxera"
+     ],
+     "aberastasuna": 4.0,
+     "aberastasun_min": 3.5,
+     "aberastasun_doitua": 3.9,
+     "aberastasun_doitu_min": 3.5,
+     "kostua": 0,
+     "maiztasuna": 825
+    },
+    {
+     "oinak": [
+      "atzera",
+      "hartzera",
+      "kotxera",
+      "etxera"
+     ],
+     "aberastasuna": 3.6666666666666665,
+     "aberastasun_min": 3.5,
+     "aberastasun_doitua": 3.5666666666666664,
+     "aberastasun_doitu_min": 3.4,
+     "kostua": 0,
+     "maiztasuna": 1190
+    },
+    {
+     "oinak": [
+      "atzera",
+      "kotxera",
+      "sartzera",
+      "etxera"
+     ],
+     "aberastasuna": 3.6666666666666665,
+     "aberastasun_min": 3.5,
+     "aberastasun_doitua": 3.5666666666666664,
+     "aberastasun_doitu_min": 3.4,
+     "kostua": 0,
+     "maiztasuna": 1185
     }
    ]
   }

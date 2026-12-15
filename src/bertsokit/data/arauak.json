@@ -35,6 +35,20 @@
     "laguntzaile_monosilaboak": ["da", "du", "dut", "naiz", "zen", "bat", "bi"],
     "klitikoak": ["ta", "ba"]
   },
+  "errima_kalitatea": {
+    "_oharra": "Esperimentala (0.3.1), bertso-eskolarekin kalibratzeko. Ez du errimaren baliozkotasuna aldatzen (irizpideak 4.3: atzizkiak eta hitz-elkarketa errima-baliabide onartuak dira); aberastasuna doitzen du eta abisuak ematen ditu.",
+    "barne_errepikapena": {
+      "_oharra": "Hitz bat bestearen amaieran osorik: etxea / jatetxea, apurtu / lapurtu. Ez: pilotaleku / topaleku.",
+      "faktorea": 0.6,
+      "letra_min": 4,
+      "silaba_min": 2
+    },
+    "atzizki_errepikapena": {
+      "_oharra": "Atzizkiaren zatiari bakarrik aplikatzen zaio: doitua = atzizkiaren aurrekoa + atzizkia × faktorea. Faktorea atzizki bera duten oin kopuruaren arabera (azken balioa, gehiagorentzat ere).",
+      "atzizkiak": ["arentzat", "entzat", "arekin", "etatik", "etara", "tzera", "tzeko", "tasuna", "keria", "karitza", "gatik"],
+      "faktoreak": [1.0, 1.0, 0.85, 0.6, 0.4]
+    }
+  },
   "ebaluazioa": {
     "_oharra": "ebaluatu()-ren balio esperimentalak (berrikuspena, 2026-12-15); bertsolariekin kalibratzeko.",
     "pisuak": {"neurria": 30, "errima": 30, "naturaltasuna": 20, "aberastasuna": 15, "etena": 5},

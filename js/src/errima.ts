@@ -11,7 +11,7 @@
  * hitzek errimatzen ez badute (4.11).
  */
 import { ARAUAK } from "./arauak.js";
-import { garbitu } from "./silabak.js";
+import { garbitu, silabak as neurtu } from "./silabak.js";
 
 const E = ARAUAK.errima;
 const DIGRAFOAK = new Set<string>(E.digrafoak);
@@ -52,6 +52,18 @@ export interface ErrimaEmaitza {
   okerrak: number[]; // erreferentziarekin errimatzen ez duten oinen indizeak
   potoak: [number, number][]; // oin bera duten lerro-bikoteak (poto posibleak)
   gatazkak: [number, number][]; // erreferentziarekin bai, baina elkarrekin errimatzen ez duten bikoteak
+  // Kalitate-abisuak (0.3.1; ez dute `ondo` aldatzen):
+  barneErrepikapenak: [number, number][]; // etxea / jatetxea
+  atzizkiErrepikapenak: [string, number[]][]; // ["tzera", [0, 2, 3]]
+}
+
+export interface AberastasunDoitua {
+  aberastasuna: number; // fonetikoa (aberastasuna())
+  aberastasunDoitua: number;
+  barneErrepikapena: boolean;
+  atzizkiKomuna: string | null; // bi hitzek partekatzen duten zerrendako atzizkirik luzeena
+  potoa: boolean;
+  faktorea: number; // doitua / fonetikoa (1 doikuntzarik gabe; 0 potoa)
 }
 
 /** @internal */
@@ -185,7 +197,17 @@ export function errimak(lerroak: string[]): ErrimaEmaitza {
     for (let j = i + 1; j < oinak.length; j++)
       if (!okerrak.includes(i) && !okerrak.includes(j) && !batDatoz(oinak[i].gakoa, oinak[j].gakoa))
         gatazkak.push([i, j]);
-  return { oinak, ondo: okerrak.length === 0 && gatazkak.length === 0, gakoa, okerrak, potoak, gatazkak };
+  // Kalitate-abisuak, errimatzen duten eta poto ez diren bikoteetan
+  const barneak: [number, number][] = [];
+  for (let i = 0; i < oinak.length; i++)
+    for (let j = i + 1; j < oinak.length; j++)
+      if (!potoak.some(([a, b]) => a === i && b === j) && batDatoz(oinak[i].gakoa, oinak[j].gakoa) &&
+        barneErrepikapena(oinak[i].hitza, oinak[j].hitza))
+        barneak.push([i, j]);
+  return {
+    oinak, ondo: okerrak.length === 0 && gatazkak.length === 0, gakoa, okerrak, potoak, gatazkak,
+    barneErrepikapenak: barneak, atzizkiErrepikapenak: atzizkiTaldeak(oinak.map((o) => o.hitza)),
+  };
 }
 
 /**
@@ -209,4 +231,93 @@ export function aberastasuna(a: string, b: string): number {
     else break;
   }
   return puntuak;
+}
+
+// --- Errimaren kalitatea (0.3.1): barne-errepikapena eta atzizki-errepikapena -------------------
+// Irizpideak 4.3: atzizkiak eta hitz-elkarketa errima-baliabide onartuak dira; beraz hauek ez dira
+// akatsak, aberastasunaren doikuntza eta abisuak baizik. Faktoreak arauak.json-en ("errima_kalitatea").
+const K = ARAUAK.errima_kalitatea;
+const BARNE = K.barne_errepikapena;
+const ATZIZKIAK = [...(K.atzizki_errepikapena.atzizkiak as string[])].sort((a, b) =>
+  b.length - a.length || (a < b ? -1 : a > b ? 1 : 0));
+const ATZ_FAKTOREAK = K.atzizki_errepikapena.faktoreak as number[];
+
+const naturalakCache = new Map<string, number>();
+function naturalak(hitza: string): number {
+  let n = naturalakCache.get(hitza);
+  if (n === undefined) naturalakCache.set(hitza, (n = neurtu(hitza).naturala));
+  return n;
+}
+
+function barneErrepikapena(a: string, b: string): boolean {
+  if (!a || !b || a === b) return false;
+  const [laburra, luzea] = a.length < b.length ? [a, b] : [b, a];
+  return luzea.endsWith(laburra) && [...laburra].length >= BARNE.letra_min && naturalak(laburra) >= BARNE.silaba_min;
+}
+
+const atzizkiCache = new Map<string, string[]>();
+/** @internal Hitzak (erroa hutsik utzi gabe) amaieran dituen zerrendako atzizkiak, luzeenetik. */
+export function atzizkiak(hitza: string): string[] {
+  let r = atzizkiCache.get(hitza);
+  if (!r) atzizkiCache.set(hitza, (r = ATZIZKIAK.filter((a) => hitza.length > a.length && hitza.endsWith(a))));
+  return r;
+}
+
+/** @internal */
+export function atzizkiKomuna(a: string, b: string): string | null {
+  const bb = new Set(atzizkiak(b));
+  return atzizkiak(a).find((x) => bb.has(x)) ?? null;
+}
+
+/** @internal Atzizki bera duten oinak multzoan. */
+export function atzizkiKopurua(hitzak: string[], atzizkia: string | null): number {
+  return atzizkia ? hitzak.filter((h) => atzizkiak(h).includes(atzizkia)).length : 0;
+}
+
+// Goi-muga (bilaketarako): atzizki komuna duen bikote bat multzo batean ≥ 2 oinetan dago beti
+const ATZ_FAKTORE_MAX = Math.max(...(ATZ_FAKTOREAK.length > 2 ? ATZ_FAKTOREAK.slice(2) : ATZ_FAKTOREAK.slice(-1)));
+
+/**
+ * @internal a, b: oin-hitzak (garbituak); balioa: fonetikoa; kopurua: atzizki komuna duten oinak (bikotean 2).
+ * null: goi-muga, edozein multzotan (bilaketa mugatzeko).
+ */
+export function doitu(a: string, b: string, balioa: number, kopurua: number | null): AberastasunDoitua {
+  if (a && a === b) return { aberastasuna: balioa, aberastasunDoitua: 0, barneErrepikapena: false, atzizkiKomuna: null, potoa: true, faktorea: 0 };
+  const barne = barneErrepikapena(a, b);
+  const atzizkia = atzizkiKomuna(a, b);
+  let doitua = balioa;
+  if (balioa > 0 && barne) doitua = balioa * BARNE.faktorea;
+  else if (balioa > 0 && atzizkia) {
+    const luzera = unitateak(atzizkia).length;
+    const faktorea = kopurua === null ? ATZ_FAKTORE_MAX : ATZ_FAKTOREAK[Math.min(kopurua, ATZ_FAKTOREAK.length - 1)];
+    doitua = balioa - luzera + luzera * faktorea;
+  }
+  return {
+    aberastasuna: balioa, aberastasunDoitua: doitua, barneErrepikapena: barne, atzizkiKomuna: atzizkia,
+    potoa: false, faktorea: balioa > 0 ? doitua / balioa : 1,
+  };
+}
+
+/**
+ * Aberastasuna, barne-errepikapena eta atzizki-errepikapena kontuan hartuta (esperimentala).
+ * `aberastasuna()` fonetikoa aldatu gabe. Barne-errepikapena (etxea / jatetxea): guztia × 0,6.
+ * Atzizki komuna (-tzera, -arentzat…): atzizkiaren zatia bakarrik × faktorea (bikotean 0,85). Potoa: 0.
+ */
+export function aberastasunDoitua(a: string, b: string): AberastasunDoitua {
+  return doitu(oina(a).hitza, oina(b).hitza, aberastasuna(a, b), 2);
+}
+
+/** Atzizki bera duten oinak (≥2), atzizki luzeenetik; multzo bera behin bakarrik. */
+function atzizkiTaldeak(hitzak: string[]): [string, number[]][] {
+  const taldeak: [string, number[]][] = [];
+  const ikusiak = new Set<string>();
+  for (const a of ATZIZKIAK) {
+    const kideak = hitzak.flatMap((h, i) => (atzizkiak(h).includes(a) ? [i] : []));
+    const g = kideak.join(",");
+    if (kideak.length >= 2 && !ikusiak.has(g)) {
+      taldeak.push([a, kideak]);
+      ikusiak.add(g);
+    }
+  }
+  return taldeak;
 }

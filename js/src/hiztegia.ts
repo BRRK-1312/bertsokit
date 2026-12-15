@@ -7,7 +7,7 @@
  * Indizea: errima-gakoa bere bokal-multzorik gabe. Bi hitzek errimatzen badute, sail bera dute;
  * beraz oin-multzo bat sail bakar baten barruan dago. Sail barruan bateragarritasuna bikoteka.
  */
-import { aberastasuna, batDatoz, type Gakoa, oina } from "./errima.js";
+import { aberastasuna, atzizkiKomuna, atzizkiKopurua, batDatoz, doitu, type Gakoa, oina } from "./errima.js";
 import { moldea } from "./neurria.js";
 import { garbitu, type Neurketa, silabak as neurtu } from "./silabak.js";
 
@@ -28,13 +28,18 @@ export interface ErrimaHautagaia {
   gehienez: number;
   kostua: number; // lizentzien kostua eskatutako silaba-kopurura iristeko (0 lizentziarik gabe)
   lizentziak: string[]; // erabilitako lizentzia-motak
-  aberastasuna: number; // aberastasuna(bilatutakoa, hitza)
+  aberastasuna: number; // aberastasuna(bilatutakoa, hitza): fonetikoa
+  aberastasunDoitua: number; // barne- eta atzizki-errepikapenak kontuan (aberastasunDoitua())
+  barneErrepikapena: boolean; // etxea / jatetxea
+  atzizkiKomuna: string | null; // -tzera, -arentzat…
 }
 
 export interface OinMultzoa {
   oinak: string[]; // alfabetikoki; azkenOina, emanez gero, azkena
-  aberastasuna: number; // bikote guztien aberastasunaren batez bestekoa (balio gordina)
-  aberastasunMin: number; // bikoterik txarrena
+  aberastasuna: number; // bikote guztien aberastasun fonetikoaren batez bestekoa (balio gordina)
+  aberastasunMin: number; // bikoterik txarrena (fonetikoa)
+  aberastasunDoitua: number; // batez bestekoa, barne- eta atzizki-errepikapenak doituta (ordena honen arabera)
+  aberastasunDoituMin: number; // bikoterik txarrena (doitua)
   kostua: number; // lizentzien kostua guztira
   maiztasuna: number; // maiztasunen batura
 }
@@ -174,7 +179,8 @@ export interface ErrimakBilatuAukerak {
 
 /**
  * Hiztegian `hitza`-rekin errimatzen duten hitzak (hitza bera kanpo: potoa).
- * Ordena: kostu txikiena, aberastasun handiena, maiztasun handiena, alfabetikoa.
+ * aberastasunaMin fonetikoari aplikatzen zaio. Ordena: kostu txikiena, aberastasun doitu handiena
+ * (barne- eta atzizki-errepikapenak), maiztasun handiena, alfabetikoa.
  */
 export function errimakBilatu(
   hitza: string,
@@ -190,13 +196,15 @@ export function errimakBilatu(
     const ab = aberastasuna(o.hitza, s.hitza);
     if (ab < aberastasunaMin) continue;
     const n = s.neurketa;
+    const dt = doitu(o.hitza, s.hitza, ab, 2);
     emaitzak.push({
       hitza: s.hitza, maiztasuna: s.maiztasuna, naturala: n.naturala, gutxienez: n.gutxienez, gehienez: n.gehienez,
-      kostua: e[0], lizentziak: e[1], aberastasuna: ab,
+      kostua: e[0], lizentziak: e[1], aberastasuna: ab, aberastasunDoitua: dt.aberastasunDoitua,
+      barneErrepikapena: dt.barneErrepikapena, atzizkiKomuna: dt.atzizkiKomuna,
     });
   }
   emaitzak.sort(
-    (a, b) => a.kostua - b.kostua || b.aberastasuna - a.aberastasuna || b.maiztasuna - a.maiztasuna || alderatu(a.hitza, b.hitza),
+    (a, b) => a.kostua - b.kostua || b.aberastasunDoitua - a.aberastasunDoitua || b.maiztasuna - a.maiztasuna || alderatu(a.hitza, b.hitza),
   );
   return topK !== null ? emaitzak.slice(0, topK) : emaitzak;
 }
@@ -224,7 +232,9 @@ function gakoaAlderatu(a: Gakoa5, b: Gakoa5): number {
 /**
  * Oin-multzo bateragarriak: bikote guztiek errimatzen dute, potorik gabe (Python-eko `oinak_sortu`).
  * Oin kopurua neurritik; silabak ez bada ematen, oin bakoitzak puntuaren lerro laburrean sartu behar du.
- * Ordena: aberastasun-batezbesteko handiena, bikoterik txarrena onena, kostu txikiena, maiztasun handiena, alfabetikoa.
+ * hautagaiMuga: 200 (lehenetsia) bilaketa bizkorra, zehatza hautatutako azpimultzoan; null: bilaketa osoa
+ * hiztegi osoan (sail handietan motela). Ordena: aberastasun doituaren batez bestekoa, bikoterik txarrena
+ * (doitua), kostu txikiena, maiztasun handiena, alfabetikoa.
  */
 export function oinakSortu(
   hitzak: Hiztegia | Iterable<HitzSarrera>,
@@ -283,8 +293,11 @@ function bilatu(
     for (let j = i + 1; j < n; j++)
       if (batDatoz(hautagaiak[i][0].gakoa, hautagaiak[j][0].gakoa)) w[i][j] = w[j][i] = aberastasuna(hitzak[i], hitzak[j]);
   const wa = aingura ? hitzak.map((h) => aberastasuna(h, aingura.hitza)) : null;
+  // Goi-muga doitua bikote bakoitzeko (edozein multzotan doitua ≤ hau): bilaketa mugatzeko
+  const u = w.map((errenkada, i) => errenkada.map((x, j) => (x === null ? null : doitu(hitzak[i], hitzak[j], x, null).aberastasunDoitua)));
+  const ua = wa && aingura ? wa.map((x, i) => doitu(hitzak[i], aingura.hitza, x, null).aberastasunDoitua) : null;
   const maxw = hitzak.map((_, i) => {
-    const balioak = [...(w[i].filter((x) => x !== null) as number[]), ...(wa ? [wa[i]] : [])];
+    const balioak = [...(u[i].filter((x) => x !== null) as number[]), ...(ua ? [ua[i]] : [])];
     return balioak.length ? Math.max(...balioak) : -1;
   });
   // maxw beheranzko ordenan: hurrengo hautagaien bikote guztiak ≤ maxw[hurrengoa]
@@ -299,14 +312,36 @@ function bilatu(
     );
   const bikoteak = (k * (k - 1)) / 2;
 
-  const sakondu = (p: number, aukeratuak: number[], batura: number, minimoa: number, kostua: number, maiztasuna: number, eginak: number) => {
+  /** Aberastasun doituaren batura eta minimoa, ordena kanonikoan (alfabetikoki, azkenOina azkena). */
+  const doituMultzoa = (aukeratuak: number[]): [number, number] => {
+    const indizeak: (number | null)[] = [...[...aukeratuak].sort((a, b) => alderatu(hitzak[a], hitzak[b])), ...(aingura ? [null] : [])];
+    const oinak = indizeak.map((i) => (i !== null ? hitzak[i] : aingura!.hitza));
+    const balioak: number[] = [];
+    for (let x = 0; x < oinak.length; x++)
+      for (let y = x + 1; y < oinak.length; y++) {
+        const ix = indizeak[x] as number;
+        const iy = indizeak[y];
+        const gordina = iy !== null ? (w[ix][iy] as number) : wa![ix];
+        balioak.push(doitu(oinak[x], oinak[y], gordina, atzizkiKopurua(oinak, atzizkiKomuna(oinak[x], oinak[y]))).aberastasunDoitua);
+      }
+    return [balioak.reduce((s, v) => s + v, 0), Math.min(...balioak)];
+  };
+
+  const sakondu = (
+    p: number, aukeratuak: number[], batura: number, minimoa: number, kostua: number, maiztasuna: number,
+    eginak: number, muga: number,
+  ) => {
     if (aukeratuak.length === behar) {
+      const [dBatura, dMinimoa] = doituMultzoa(aukeratuak);
       const oinak = [...aukeratuak.map((i) => hitzak[i]).sort(alderatu), ...(aingura ? [aingura.hitza] : [])];
-      const g: Gakoa5 = [-(batura / bikoteak), -minimoa, kostua, -maiztasuna, oinak];
+      const g: Gakoa5 = [-(dBatura / bikoteak), -dMinimoa, kostua, -maiztasuna, oinak];
       if (onenak.length < topK || gakoaAlderatu(g, onenak[onenak.length - 1][0]) < 0) {
         let lekua = onenak.findIndex(([x]) => gakoaAlderatu(g, x) < 0);
         if (lekua < 0) lekua = onenak.length;
-        onenak.splice(lekua, 0, [g, { oinak, aberastasuna: batura / bikoteak, aberastasunMin: minimoa, kostua, maiztasuna }]);
+        onenak.splice(lekua, 0, [g, {
+          oinak, aberastasuna: batura / bikoteak, aberastasunMin: minimoa,
+          aberastasunDoitua: dBatura / bikoteak, aberastasunDoituMin: dMinimoa, kostua, maiztasuna,
+        }]);
         if (onenak.length > topK) onenak.pop();
       }
       return;
@@ -315,16 +350,20 @@ function bilatu(
       if (n - q < behar - aukeratuak.length) return;
       const i = ordena[q];
       if (maxw[i] < 0) return;
-      // muga: falta diren bikote guztiak ≤ maxw[i] (ordena beheranzkoa)
-      if (onenak.length === topK && (batura + (bikoteak - eginak) * maxw[i]) / bikoteak < -onenak[onenak.length - 1][0][0]) return;
+      // muga: eginda dauden bikoteen goi-muga + falta direnak ≤ maxw[i] (ordena beheranzkoa)
+      if (onenak.length === topK && (muga + (bikoteak - eginak) * maxw[i]) / bikoteak < -onenak[onenak.length - 1][0][0]) return;
       const balioak = aukeratuak.map((j) => w[i][j]);
       if (balioak.some((x) => x === null)) continue;
-      if (wa) balioak.push(wa[i]);
+      const mugak = aukeratuak.map((j) => u[i][j] as number);
+      if (wa && ua) {
+        balioak.push(wa[i]);
+        mugak.push(ua[i]);
+      }
       const b = balioak as number[];
       const [s, kostuI] = hautagaiak[i];
       sakondu(q + 1, [...aukeratuak, i], batura + b.reduce((x, y) => x + y, 0), Math.min(minimoa, ...b),
-        kostua + kostuI, maiztasuna + s.maiztasuna, eginak + b.length);
+        kostua + kostuI, maiztasuna + s.maiztasuna, eginak + b.length, muga + mugak.reduce((x, y) => x + y, 0));
     }
   };
-  sakondu(0, [], 0, Infinity, ainguraKostua, aingura ? aingura.maiztasuna : 0, 0);
+  sakondu(0, [], 0, Infinity, ainguraKostua, aingura ? aingura.maiztasuna : 0, 0, 0);
 }

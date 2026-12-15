@@ -766,6 +766,81 @@
           }
         ]
       }
+    },
+    {
+      "_oharra": "kalitatea (0.3.1): barne-errepikapena eta atzizki bera aberastasuna jaisten dute",
+      "izena": "zortziko txikia",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea hartzera\nkalera irten eta\nlanera sartzera\nBidean lagun batek\nbihar jatetxera\neguna hasi da ta\nitzuli etxera",
+      "espero": {
+        "ondo": true,
+        "puntuazioa": 97.36842105263158,
+        "neurria": 100.0,
+        "errima": 100.0,
+        "naturaltasuna": 100.0,
+        "aberastasuna": 83.33333333333333,
+        "etena": null,
+        "akats_kopurua": 0,
+        "poto_kopurua": 0,
+        "kostua": 0,
+        "lerroak": [
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          }
+        ]
+      }
     }
   ],
   "sailkatu": {

@@ -123,6 +123,12 @@ def neurria(bertsoa: str, izena: str, *, h: str = "isila", zorrotza: bool = Fals
     for a, b in errima.potoak:
         akatsak.append(Akatsa("potoa", (2 * a + 2, 2 * b + 2),
                               f"poto posiblea: {errima.oinak[a].hitza} ({2 * a + 2}. eta {2 * b + 2}. lerroak)"))
+    for a, b in errima.barne_errepikapenak:  # kalitate-abisuak (0.3.1): ez dute `ondo` aldatzen
+        oharrak.append(f"{2 * a + 2}. eta {2 * b + 2}. lerroak: barne-errepikapena "
+                       f"({errima.oinak[a].hitza} / {errima.oinak[b].hitza})")
+    for atzizkia, kideak in errima.atzizki_errepikapenak:
+        oharrak.append(f"atzizki bera {len(kideak)} oinetan (-{atzizkia}): "
+                       + " / ".join(errima.oinak[k].hitza for k in kideak))
 
     kostua = sum(l.aukera.kostua for l in lerroak if l.aukera)
     return Diagnosia(izena, not akatsak, lerroak, errima, kostua, [a.mezua for a in akatsak], oharrak, akatsak)

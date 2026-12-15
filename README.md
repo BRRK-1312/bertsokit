@@ -101,7 +101,7 @@ oinak_sortu(["hartu", "sartu", "lortu", ...], "zortziko txikia", top_k=10)  # es
 ```
 
 - **`errimak_bilatu(hitza, hiztegia, silabak=None, lizentziak=False, aberastasuna_min=0, top_k=None)`**: hitza bera kanpo (potoa). `silabak` silaba naturalak dira; `lizentziak=True` bada, lizentziekin iristen direnak ere bai, kostu eta lizentzia-motekin. Ordena: kostu txikiena, aberastasun handiena, maiztasun handiena, alfabetikoa.
-- **`oinak_sortu(hitzak, neurria, azken_oina=None, silabak=None, lizentziak=False, top_k=10, hautagai_muga=200)`**: oin kopurua neurritik; bikote guztiek errimatzen dute (bateragarritasuna ez da iragankorra) eta potorik ez. `silabak` eman ezean, oin bakoitzak puntuaren lerro laburrean sartu behar du. `azken_oina` zerrendatik kanpokoa izan daiteke. Ordena: aberastasun-batezbestekoa, bikoterik txarrena, kostua, maiztasuna, alfabetoa. Bilaketa zehatza (adarkatu eta mugatu); `hautagai_muga` errima-sail bakoitzeko hautagai kopurua mugatzen du.
+- **`oinak_sortu(hitzak, neurria, azken_oina=None, silabak=None, lizentziak=False, top_k=10, hautagai_muga=200)`**: oin kopurua neurritik; bikote guztiek errimatzen dute (bateragarritasuna ez da iragankorra) eta potorik ez. `silabak` eman ezean, oin bakoitzak puntuaren lerro laburrean sartu behar du. `azken_oina` zerrendatik kanpokoa izan daiteke. Ordena: aberastasun-batezbestekoa, bikoterik txarrena, kostua, maiztasuna, alfabetoa. Bilaketa zehatza (adarkatu eta mugatu); `hautagai_muga` errima-sail bakoitzeko hautagai kopurua mugatzen du: **200 (lehenetsia) bilaketa bizkorra** da, zehatza hautatutako azpimultzoan baina ez nahitaez hiztegi osoan; **`None` bilaketa osoa** da hiztegi osoan (sail handietan motela).
 - Indizea kargatzean sortzen da (errima-sailak). 50.000 hitz: Python ~1,3 s kargatzeko, bilaketa 10–60 ms, `oinak_sortu` azken oinarekin 0,1–0,3 s; TS ~3 aldiz azkarrago.
 - Hiztegi-formatua (JSON): `{"metadatuak": {…}, "sarrerak": [{"hitza", "maiztasuna", "silabak", "iturria"}]}`. Silabak kargatzean berriz kalkulatzen dira.
 
@@ -110,6 +110,26 @@ oinak_sortu(["hartu", "sartu", "lortu", ...], "zortziko txikia", top_k=10)  # es
 ```bash
 python tools/hiztegia_prestatu.py   # → hiztegiak/frequencywords-eu-50k.json
 ```
+
+### Errimaren kalitatea (0.3.1, esperimentala)
+
+Irizpideek (4.3) atzizkiak eta hitz-elkarketa errima-baliabide gisa onartzen dituzte; beraz hauek **ez dira akatsak** (`ondo` ez da aldatzen), aberastasunaren doikuntza eta abisuak baizik:
+
+| Bikotea | Tratamendua |
+|---|---|
+| etxea / etxea | potoa (× 0,7 puntuazioan, lehen bezala) |
+| etxea / jatetxea, apurtu / lapurtu | **barne-errepikapena**: hitz bat bestearen amaieran osorik (laburrak ≥ 4 letra eta ≥ 2 silaba) → aberastasuna × 0,6 |
+| hartzera / sartzera / jotzera | **atzizki bera** (-tzera, -arentzat, -tasuna…): atzizkiaren zatia × 0,85 (2 oin), 0,6 (3), 0,4 (4+); atzizkiaren aurreko bat-etortzeak bere balioa gordetzen du |
+| pilotaleku / topaleku, hartu / sartu | doikuntzarik ez |
+
+```python
+from bertsokit import aberastasun_doitua
+aberastasun_doitua("etxea", "jatetxea")
+# AberastasunDoitua(aberastasuna=4.0, aberastasun_doitua=2.4, barne_errepikapena=True,
+#                   atzizki_komuna=None, potoa=False, faktorea=0.6)
+```
+
+`aberastasuna()` fonetikoa ez da aldatzen. `errimak()`-ek `barne_errepikapenak` eta `atzizki_errepikapenak` ematen ditu, eta `neurria()`-k abisu gisa (`oharrak`). `ebaluatu()`-ren aberastasuna (15 %) bikote bakoitzaren faktorearekin doitzen da; `errimak_bilatu()`-k eta `oinak_sortu()`-k aberastasun doituaren arabera ordenatzen dute. Faktoreak eta atzizki-zerrenda `arauak.json`-en daude (`errima_kalitatea`). **Muga ezaguna**: testu-katean oinarritzen da; BDBn ahapaldien ~%19k dute barne-errepikapen abisuren bat, gehienak kasualitatez (*antza / konfiantza*, *atean / batean*). Benetako errepikapena bereizteko analisi morfologikoa behar da.
 
 Datuen lizentzia **CC BY-SA 4.0** da (Hermit Dave, FrequencyWords); hiztegi eratorriak aitortza, iturria eta aldaketak `metadatuak`-en gordetzen ditu, eta ez da bertsokit-en paketeetan banatzen. Hiztegi propioak eta pribatuak ere erabil daitezke formatu berarekin.
 

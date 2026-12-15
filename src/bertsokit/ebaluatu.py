@@ -13,6 +13,8 @@ Dimentsioak (0–100):
   Z = lizentzia bakoitzaren zigorra + pilaketa-zigorra lehenengoaz gaindiko lizentzia bakoitzeko.
 - aberastasuna: oin-bikote guztien aberastasunaren batez bestekoa (gehienezkoa = 100), ordenarekiko
   independentea; potoa diren edo errimatzen ez duten bikoteek 0; bi oin baino gutxiago → 0.
+  0.3.1: bikote bakoitza × aberastasun_doitua-ren faktorea (barne-errepikapena; atzizki bera duten
+  oin kopurua ahapaldian).
 - etena: 10eko lerroetan 5/5 etena dutenen ehunekoa (10eko lerrorik ez badago, ez da kontuan hartzen
   eta pisuak berrnormalizatzen dira).
 Puntuazioa = dimentsioen batez besteko haztatua × akats_faktorea^(akats kopurua)
@@ -25,6 +27,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from .errima import _atzizki_komuna, _atzizki_kopurua, _doitu
 from .errima import aberastasuna as _aberastasuna
 from .neurria import Diagnosia, _etena_dago, _moldea, neurria
 from .silabak import _ARAUAK
@@ -135,13 +138,16 @@ def ebaluatu(bertsoa: str, izena: str, *, h: str = "isila", zorrotza: bool = Fal
 
     potoak = set(e.potoak)
     aberastasunak = []
+    oin_hitzak = [o.hitza for o in e.oinak]
     for i in range(len(e.oinak)):
         for j in range(i + 1, len(e.oinak)):
             if (i, j) in potoak:
                 aberastasunak.append(0.0)  # errima errepikatua ez da saritzen
-            else:  # errimatzen ez badute, 0
+            else:  # errimatzen ez badute, 0; barne- eta atzizki-errepikapenak doituta (0.3.1)
                 balioa = _aberastasuna(e.oinak[i].lerroa, e.oinak[j].lerroa)
-                aberastasunak.append(100 * min(1.0, balioa / _E["aberastasun_gehienezkoa"]))
+                hi, hj = e.oinak[i].hitza, e.oinak[j].hitza
+                doit = _doitu(hi, hj, balioa, _atzizki_kopurua(oin_hitzak, _atzizki_komuna(hi, hj)))
+                aberastasunak.append(100 * min(1.0, balioa / _E["aberastasun_gehienezkoa"]) * doit.faktorea)
     aberastasuna_p = _batez_bestekoa(aberastasunak)
 
     etenak = [l.etena for l in lerroak if l.etena is not None]

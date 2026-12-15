@@ -1,4 +1,4 @@
-# Ebaluazioa — bertsokit 0.2.1
+# Ebaluazioa — bertsokit 0.3.1
 
 2026-12-15. Script-a: `tools/ebaluatu.py`. Corpusa ez dago biltegian (BDB, Bertsozaleren baimenarekin); erreproduzitzeko, jaitsi bi lagin `tools/bdb_bildu.py`-rekin (ikus beherago).
 
@@ -96,14 +96,38 @@ Aldatutako lerroa jatorrizkoarekin alderatuta (helburuko silaba-kopururako kostu
 
 | Multzoa | Kasuak | ondo | Batez bestekoa | Min. | Max. | ondo ez eta saria = 1 |
 |---|---|---|---|---|---|---|
-| Jatorrizkoak, ondo | 500 | 500 | 95,5 | 88,6 | 100,0 | 0 |
-| Jatorrizkoak, ez ondo | 136 | 0 | 64,5 | 3,5 | 81,8 | 0 |
-| Akats txertatuak (2. atala) | 1.621 | 517 | 79,3 | 51,5 | 100,0 | 0 |
-| Egiturazkoak (lerro bat soberan, hitz puskatua, zifrak) | 1.500 | 0 | 78,3 | 70,9 | 83,3 | 0 |
+| Jatorrizkoak, ondo | 500 | 500 | 95,3 | 88,6 | 100,0 | 0 |
+| Jatorrizkoak, ez ondo | 136 | 0 | 64,3 | 3,5 | 81,8 | 0 |
+| Akats txertatuak (2. atala) | 1.621 | 517 | 79,1 | 51,5 | 100,0 | 0 |
+| Egiturazkoak (lerro bat soberan, hitz puskatua, zifrak) | 1.500 | 0 | 78,0 | 70,9 | 83,3 | 0 |
+
+0.3.1: aberastasuna barne- eta atzizki-errepikapenekin doituta (7. atala); ondo diren ahapaldien batez bestekoa 95,5etik 95,3ra. Hitz puskatuaren mutazioa zuzenduta: marratxoa azken letraren ondoren (`gorri-.`); lehen lerroaren amaieran jartzen zen (`gorri.-`), eta 0.2.1eko Unicode irizpidearekin hori ez da hitz puskatua (ez dago hitzik zatituta).
 
 - Multzo independentean ez dago gainjartzerik: ez-ondo onenak 81,8 du, ondo txarrenak 88,6 (0.2.0n, ez-ondoen maximoa 96,8 zen).
 - Akats txertatuetako 517 "ondo" lizentziek xurgatutako silaba-mutazioak dira (2. eta 5. atalak); ez da bermearen hutsa.
 - Hiru egiturazko mutazioak (hirugarren berrikuspena) beti baztertzen dira, eta ez dira 83,3tik pasatzen.
+
+## 7. Errimaren kalitatea BDBn (0.3.1)
+
+Kalibrazioko eta multzo independenteko ahapaldietan (737 + 636):
+
+| Abisua | Kalibrazioa | Independentea |
+|---|---|---|
+| Barne-errepikapena (≥ 4 letra, ≥ 2 silaba) | 138 (%18,7) | 118 (%18,6) |
+| Atzizki bera (zerrendako 11 atzizkiak) | 15 (%2,0) | 14 (%2,2) |
+
+Barne-errepikapen gehienak **kasualitatezko testu-katea** dira, ez errepikapena: *kondena / dena*, *ditu / aditu*, *dagona / gona*, *gordea / ordea*, *antza / konfiantza*, *atean / batean*. Atalaseekin (798 bikote hautagai bi multzoetan):
+
+| Atalasea (hitz laburra) | Bikoteak |
+|---|---|
+| ≥ 4 letra, ≥ 2 silaba (lehenetsia) | 391 |
+| ≥ 5 letra, ≥ 2 silaba | 158 |
+| ≥ 4 letra, ≥ 3 silaba | 124 |
+| ≥ 5 letra, ≥ 3 silaba | 100 |
+
+Atalase zorrotzenarekin ere, gehienak kasualitatezkoak dira. Ondorioa: testutik bakarrik ezin da *etxea / jatetxea* (errepikapena) eta *antza / konfiantza* (kasualitatea) bereizi; analisi morfologikoa (lemak, osagaiak) behar da. Horregatik abisua da, ez akatsa, eta aberastasunari bakarrik eragiten dio.
+
+Atzizki-zerrendak, berriz, ohiko kasu batzuk ez ditu harrapatzen: FrequencyWords-en *-tzea* (galdetzea / betetzea), *-aritza* / *-laritza*, *-alak* eta *-etaraino* agertzen dira errima aberatsenen artean.
 
 ## Erreproduzitzeko
 

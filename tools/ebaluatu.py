@@ -177,6 +177,12 @@ def arrazoi_zuzena(mota: str, d, lerroa: int) -> bool:
 
 # --- Txostena ---------------------------------------------------------------------------------
 
+def _marratxoa(lerroa: str) -> str:
+    """Hitz puskatua simulatu: marratxoa azken letraren ondoren (amaierako puntuazioaren aurretik)."""
+    m = re.search(r"[^\W\d_](?=[^\w]*$)", lerroa)
+    return lerroa[:m.end()] + "-" + lerroa[m.end():] if m else lerroa + "-"
+
+
 def neurtu(izena: str, testua: str, eraldatu) -> neurria:
     return neurria(eraldatu(testua), izena)
 
@@ -313,7 +319,7 @@ def main(kalibrazioa: str, independentea: str) -> None:
         lerroak = testua.splitlines()
         j = rng.randrange(len(lerroak))
         egiturazkoak += [(izena, "\n".join(lerroak + [lerroak[0]])),
-                         (izena, "\n".join(lerroak[:j] + [lerroak[j] + "-"] + lerroak[j + 1:])),
+                         (izena, "\n".join(lerroak[:j] + [_marratxoa(lerroak[j])] + lerroak[j + 1:])),
                          (izena, "\n".join(lerroak[:j] + [lerroak[j] + " 7"] + lerroak[j + 1:]))]
     multzoak = {
         "jatorrizkoak, ondo": [e for e in (ebaluatu(t, i) for i, t in ind) if e.ondo],
