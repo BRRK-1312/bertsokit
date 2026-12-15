@@ -61,6 +61,7 @@ def test_bilaketa_zehatza():
     from itertools import combinations
     from bertsokit import aberastasuna, errimatzen_dute
     from bertsokit.errima import _atzizki_komuna, _atzizki_kopurua, _doitu
+    from bertsokit.hiztegia import _batu
     hitzak = ["hartu", "sartu", "lortu", "sortu", "gertu", "neurtu", "onartu", "elkartu", "apurtu", "lapurtu",
               "behartu", "hartzera", "sartzera", "jotzera", "etxera", "atzera"]
     for neurria, k in (("zortziko txikia", 4), ("kopla txikia", 2), ("hamarreko txikia", 5)):
@@ -69,7 +70,7 @@ def test_bilaketa_zehatza():
             if all(errimatzen_dute(a, b) for a, b in combinations(c, 2)):
                 balioak = [_doitu(a, b, aberastasuna(a, b), _atzizki_kopurua(list(c), _atzizki_komuna(a, b))).aberastasun_doitua
                            for a, b in combinations(c, 2)]
-                guztiak.append((-sum(balioak) / len(balioak), -min(balioak), 0, 0, list(c)))
+                guztiak.append((-_batu(balioak) / len(balioak), -min(balioak), 0, 0, list(c)))
         guztiak.sort()
         lortuak = [m.oinak for m in oinak_sortu(hitzak, neurria, top_k=8)]
         assert lortuak == [g[4] for g in guztiak[:8]], neurria

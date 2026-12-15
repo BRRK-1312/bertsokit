@@ -118,8 +118,8 @@ Irizpideek (4.3) atzizkiak eta hitz-elkarketa errima-baliabide gisa onartzen dit
 | Bikotea | Tratamendua |
 |---|---|
 | etxea / etxea | potoa (× 0,7 puntuazioan, lehen bezala) |
-| etxea / jatetxea, apurtu / lapurtu | **barne-errepikapena**: hitz bat bestearen amaieran osorik (laburrak ≥ 4 letra eta ≥ 2 silaba) → aberastasuna × 0,6 |
-| hartzera / sartzera / jotzera | **atzizki bera** (-tzera, -arentzat, -tasuna…): atzizkiaren zatia × 0,85 (2 oin), 0,6 (3), 0,4 (4+); atzizkiaren aurreko bat-etortzeak bere balioa gordetzen du |
+| etxea / jatetxea, apurtu / lapurtu | **barne-errepikapena**: hitz bat bestearen amaieran osorik (laburrak ≥ 4 letra eta ≥ 2 silaba) → aberastasuna × 0,6, **bilaketan bakarrik** (`errimak_bilatu`, `oinak_sortu`, `aberastasun_doitua`) |
+| hartzera / sartzera / jotzera | **atzizki bera** (-tzera, -tzea, -arentzat, -aritza, -etaraino…): atzizkiaren zatia × 0,85 (2 oin), 0,6 (3), 0,4 (4+); atzizki komun luzeena bakarrik; aurreko bat-etortzeak bere balioa gordetzen du |
 | pilotaleku / topaleku, hartu / sartu | doikuntzarik ez |
 
 ```python
@@ -129,7 +129,7 @@ aberastasun_doitua("etxea", "jatetxea")
 #                   atzizki_komuna=None, potoa=False, faktorea=0.6)
 ```
 
-`aberastasuna()` fonetikoa ez da aldatzen. `errimak()`-ek `barne_errepikapenak` eta `atzizki_errepikapenak` ematen ditu, eta `neurria()`-k abisu gisa (`oharrak`). `ebaluatu()`-ren aberastasuna (15 %) bikote bakoitzaren faktorearekin doitzen da; `errimak_bilatu()`-k eta `oinak_sortu()`-k aberastasun doituaren arabera ordenatzen dute. Faktoreak eta atzizki-zerrenda `arauak.json`-en daude (`errima_kalitatea`). **Muga ezaguna**: testu-katean oinarritzen da; BDBn ahapaldien ~%19k dute barne-errepikapen abisuren bat, gehienak kasualitatez (*antza / konfiantza*, *atean / batean*). Benetako errepikapena bereizteko analisi morfologikoa behar da.
+`aberastasuna()` fonetikoa ez da aldatzen. Atzizki-errepikapena: `errimak()`-ek `atzizki_errepikapenak` ematen ditu, `neurria()`-k abisu gisa (`oharrak`), eta `ebaluatu()`-ren aberastasuna (15 %) faktorearekin doitzen da. Barne-errepikapena testu-katean oinarritzen da, eta BDBn ahapaldien ~%19an agertzen da, gehienak kasualitatez (*antza / konfiantza*, *atean / batean*); beraz **ez du abisurik ematen ezta `ebaluatu()` zigortzen** analisi morfologikoa izan arte. `errimak_bilatu()`-k eta `oinak_sortu()`-k aberastasun doituaren arabera ordenatzen dute; `kalitate_iragazkia=False` aukerarekin, fonetikoaren arabera (bi ordenak alderatzeko). Faktoreak eta atzizki-zerrenda `arauak.json`-en daude (`errima_kalitatea`).
 
 Datuen lizentzia **CC BY-SA 4.0** da (Hermit Dave, FrequencyWords); hiztegi eratorriak aitortza, iturria eta aldaketak `metadatuak`-en gordetzen ditu, eta ez da bertsokit-en paketeetan banatzen. Hiztegi propioak eta pribatuak ere erabil daitezke formatu berarekin.
 

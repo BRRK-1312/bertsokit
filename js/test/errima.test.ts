@@ -44,6 +44,5 @@ it.each((F.aberastasun_doitua as any[]).map((k) => [`${k.a}/${k.b}`, k]))("abera
 
 it.each((F.kalitatea as any[]).map((k) => [k.lerroak.join(" / "), k]))("kalitate-abisuak: %s", (_, k) => {
   const e = errimak(k.lerroak);
-  expect(e.barneErrepikapenak).toEqual(k.barne_errepikapenak);
   expect(e.atzizkiErrepikapenak).toEqual(k.atzizki_errepikapenak);
 });

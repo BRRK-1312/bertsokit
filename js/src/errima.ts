@@ -52,8 +52,7 @@ export interface ErrimaEmaitza {
   okerrak: number[]; // erreferentziarekin errimatzen ez duten oinen indizeak
   potoak: [number, number][]; // oin bera duten lerro-bikoteak (poto posibleak)
   gatazkak: [number, number][]; // erreferentziarekin bai, baina elkarrekin errimatzen ez duten bikoteak
-  // Kalitate-abisuak (0.3.1; ez dute `ondo` aldatzen):
-  barneErrepikapenak: [number, number][]; // etxea / jatetxea
+  // Kalitate-abisua (0.3.1; ez du `ondo` aldatzen):
   atzizkiErrepikapenak: [string, number[]][]; // ["tzera", [0, 2, 3]]
 }
 
@@ -197,16 +196,9 @@ export function errimak(lerroak: string[]): ErrimaEmaitza {
     for (let j = i + 1; j < oinak.length; j++)
       if (!okerrak.includes(i) && !okerrak.includes(j) && !batDatoz(oinak[i].gakoa, oinak[j].gakoa))
         gatazkak.push([i, j]);
-  // Kalitate-abisuak, errimatzen duten eta poto ez diren bikoteetan
-  const barneak: [number, number][] = [];
-  for (let i = 0; i < oinak.length; i++)
-    for (let j = i + 1; j < oinak.length; j++)
-      if (!potoak.some(([a, b]) => a === i && b === j) && batDatoz(oinak[i].gakoa, oinak[j].gakoa) &&
-        barneErrepikapena(oinak[i].hitza, oinak[j].hitza))
-        barneak.push([i, j]);
   return {
     oinak, ondo: okerrak.length === 0 && gatazkak.length === 0, gakoa, okerrak, potoak, gatazkak,
-    barneErrepikapenak: barneak, atzizkiErrepikapenak: atzizkiTaldeak(oinak.map((o) => o.hitza)),
+    atzizkiErrepikapenak: atzizkiTaldeak(oinak.map((o) => o.hitza)),
   };
 }
 
@@ -279,11 +271,12 @@ const ATZ_FAKTORE_MAX = Math.max(...(ATZ_FAKTOREAK.length > 2 ? ATZ_FAKTOREAK.sl
 
 /**
  * @internal a, b: oin-hitzak (garbituak); balioa: fonetikoa; kopurua: atzizki komuna duten oinak (bikotean 2).
- * null: goi-muga, edozein multzotan (bilaketa mugatzeko).
+ * null: goi-muga, edozein multzotan (bilaketa mugatzeko). barnea=false: barne-errepikapena ez da aplikatzen
+ * (ebaluatu(): analisi morfologikoa arte).
  */
-export function doitu(a: string, b: string, balioa: number, kopurua: number | null): AberastasunDoitua {
+export function doitu(a: string, b: string, balioa: number, kopurua: number | null, barnea = true): AberastasunDoitua {
   if (a && a === b) return { aberastasuna: balioa, aberastasunDoitua: 0, barneErrepikapena: false, atzizkiKomuna: null, potoa: true, faktorea: 0 };
-  const barne = barneErrepikapena(a, b);
+  const barne = barnea && barneErrepikapena(a, b);
   const atzizkia = atzizkiKomuna(a, b);
   let doitua = balioa;
   if (balioa > 0 && barne) doitua = balioa * BARNE.faktorea;

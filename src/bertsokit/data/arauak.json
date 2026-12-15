@@ -38,14 +38,14 @@
   "errima_kalitatea": {
     "_oharra": "Esperimentala (0.3.1), bertso-eskolarekin kalibratzeko. Ez du errimaren baliozkotasuna aldatzen (irizpideak 4.3: atzizkiak eta hitz-elkarketa errima-baliabide onartuak dira); aberastasuna doitzen du eta abisuak ematen ditu.",
     "barne_errepikapena": {
-      "_oharra": "Hitz bat bestearen amaieran osorik: etxea / jatetxea, apurtu / lapurtu. Ez: pilotaleku / topaleku.",
+      "_oharra": "Hitz bat bestearen amaieran osorik: etxea / jatetxea, apurtu / lapurtu. Ez: pilotaleku / topaleku. Bilaketan bakarrik (errimak_bilatu, oinak_sortu, aberastasun_doitua): BDBn gehienak kasualitatezkoak dira (antza / konfiantza), analisi morfologikoa behar da. Ez du abisurik ematen neurria()-n eta ez du ebaluatu() zigortzen.",
       "faktorea": 0.6,
       "letra_min": 4,
       "silaba_min": 2
     },
     "atzizki_errepikapena": {
       "_oharra": "Atzizkiaren zatiari bakarrik aplikatzen zaio: doitua = atzizkiaren aurrekoa + atzizkia × faktorea. Faktorea atzizki bera duten oin kopuruaren arabera (azken balioa, gehiagorentzat ere).",
-      "atzizkiak": ["arentzat", "entzat", "arekin", "etatik", "etara", "tzera", "tzeko", "tasuna", "keria", "karitza", "gatik"],
+      "atzizkiak": ["arentzat", "entzat", "arekin", "etatik", "etara", "etaraino", "tzera", "tzeko", "tzea", "tasuna", "keria", "karitza", "aritza", "laritza", "gatik"],
       "faktoreak": [1.0, 1.0, 0.85, 0.6, 0.4]
     }
   },

@@ -1321,6 +1321,105 @@
    "hitza": "123",
    "aukerak": {},
    "espero": []
+  },
+  {
+   "hitza": "etxea",
+   "aukerak": {
+    "kalitate_iragazkia": false
+   },
+   "espero": [
+    {
+     "hitza": "jatetxea",
+     "maiztasuna": 40,
+     "naturala": 4,
+     "gutxienez": 3,
+     "gehienez": 4,
+     "kostua": 0,
+     "lizentziak": [],
+     "aberastasuna": 4.0,
+     "aberastasun_doitua": 2.4,
+     "barne_errepikapena": true,
+     "atzizki_komuna": null
+    },
+    {
+     "hitza": "bidea",
+     "maiztasuna": 500,
+     "naturala": 3,
+     "gutxienez": 2,
+     "gehienez": 3,
+     "kostua": 0,
+     "lizentziak": [],
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
+    },
+    {
+     "hitza": "jendea",
+     "maiztasuna": 450,
+     "naturala": 3,
+     "gutxienez": 2,
+     "gehienez": 3,
+     "kostua": 0,
+     "lizentziak": [],
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
+    },
+    {
+     "hitza": "atea",
+     "maiztasuna": 350,
+     "naturala": 3,
+     "gutxienez": 2,
+     "gehienez": 3,
+     "kostua": 0,
+     "lizentziak": [],
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
+    },
+    {
+     "hitza": "maitea",
+     "maiztasuna": 300,
+     "naturala": 3,
+     "gutxienez": 2,
+     "gehienez": 4,
+     "kostua": 0,
+     "lizentziak": [],
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
+    },
+    {
+     "hitza": "andrea",
+     "maiztasuna": 260,
+     "naturala": 3,
+     "gutxienez": 2,
+     "gehienez": 3,
+     "kostua": 0,
+     "lizentziak": [],
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
+    },
+    {
+     "hitza": "semea",
+     "maiztasuna": 200,
+     "naturala": 3,
+     "gutxienez": 2,
+     "gehienez": 3,
+     "kostua": 0,
+     "lizentziak": [],
+     "aberastasuna": 2.0,
+     "aberastasun_doitua": 2.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null
+    }
+   ]
   }
  ],
  "oinak_sortu": [
@@ -1705,6 +1804,58 @@
      "aberastasun_doitu_min": 3.4,
      "kostua": 0,
      "maiztasuna": 1185
+    }
+   ]
+  },
+  {
+   "neurria": "zortziko txikia",
+   "aukerak": {
+    "azken_oina": "etxera",
+    "top_k": 3,
+    "kalitate_iragazkia": false
+   },
+   "espero": [
+    {
+     "oinak": [
+      "atzera",
+      "hartzera",
+      "sartzera",
+      "etxera"
+     ],
+     "aberastasuna": 4.083333333333333,
+     "aberastasun_min": 3.5,
+     "aberastasun_doitua": 3.2833333333333337,
+     "aberastasun_doitu_min": 2.4,
+     "kostua": 0,
+     "maiztasuna": 1235
+    },
+    {
+     "oinak": [
+      "hartzera",
+      "kotxera",
+      "sartzera",
+      "etxera"
+     ],
+     "aberastasuna": 4.0,
+     "aberastasun_min": 3.5,
+     "aberastasun_doitua": 3.9,
+     "aberastasun_doitu_min": 3.5,
+     "kostua": 0,
+     "maiztasuna": 825
+    },
+    {
+     "oinak": [
+      "atzera",
+      "hartzera",
+      "kotxera",
+      "etxera"
+     ],
+     "aberastasuna": 3.6666666666666665,
+     "aberastasun_min": 3.5,
+     "aberastasun_doitua": 3.5666666666666664,
+     "aberastasun_doitu_min": 3.4,
+     "kostua": 0,
+     "maiztasuna": 1190
     }
    ]
   }

@@ -175,6 +175,8 @@ export interface ErrimakBilatuAukerak {
   lizentziak?: boolean;
   aberastasunaMin?: number;
   topK?: number | null;
+  /** true (lehenetsia): aberastasun doituaren arabera; false: fonetikoaren arabera (alderatzeko). */
+  kalitateIragazkia?: boolean;
 }
 
 /**
@@ -185,7 +187,7 @@ export interface ErrimakBilatuAukerak {
 export function errimakBilatu(
   hitza: string,
   hiztegia: Hiztegia,
-  { silabak = null, lizentziak = false, aberastasunaMin = 0, topK = null }: ErrimakBilatuAukerak = {},
+  { silabak = null, lizentziak = false, aberastasunaMin = 0, topK = null, kalitateIragazkia = true }: ErrimakBilatuAukerak = {},
 ): ErrimaHautagaia[] {
   const o = oina(hitza);
   const emaitzak: ErrimaHautagaia[] = [];
@@ -204,7 +206,9 @@ export function errimakBilatu(
     });
   }
   emaitzak.sort(
-    (a, b) => a.kostua - b.kostua || b.aberastasunDoitua - a.aberastasunDoitua || b.maiztasuna - a.maiztasuna || alderatu(a.hitza, b.hitza),
+    (a, b) =>
+      a.kostua - b.kostua ||
+      (kalitateIragazkia ? b.aberastasunDoitua - a.aberastasunDoitua : b.aberastasuna - a.aberastasuna) || b.maiztasuna - a.maiztasuna || alderatu(a.hitza, b.hitza),
   );
   return topK !== null ? emaitzak.slice(0, topK) : emaitzak;
 }
@@ -215,6 +219,8 @@ export interface OinakSortuAukerak {
   lizentziak?: boolean;
   topK?: number;
   hautagaiMuga?: number | null;
+  /** true (lehenetsia): aberastasun doituaren arabera; false: fonetikoaren arabera (alderatzeko). */
+  kalitateIragazkia?: boolean;
 }
 
 type Gakoa5 = [number, number, number, number, string[]];
@@ -239,7 +245,7 @@ function gakoaAlderatu(a: Gakoa5, b: Gakoa5): number {
 export function oinakSortu(
   hitzak: Hiztegia | Iterable<HitzSarrera>,
   neurria: string,
-  { azkenOina = null, silabak = null, lizentziak = false, topK = 10, hautagaiMuga = 200 }: OinakSortuAukerak = {},
+  { azkenOina = null, silabak = null, lizentziak = false, topK = 10, hautagaiMuga = 200, kalitateIragazkia = true }: OinakSortuAukerak = {},
 ): OinMultzoa[] {
   const hiztegia = hitzak instanceof Hiztegia ? hitzak : Hiztegia.sortu(hitzak);
   const [puntuak, [, laburra]] = moldea(neurria);
@@ -270,7 +276,7 @@ export function oinakSortu(
     }
     hautagaiak.sort((a, b) => a[1] - b[1] || b[0].maiztasuna - a[0].maiztasuna || alderatu(a[0].hitza, b[0].hitza));
     if (hautagaiMuga !== null) hautagaiak = hautagaiak.slice(0, hautagaiMuga);
-    bilatu(hautagaiak, aingura, ainguraKostua, puntuak, topK, onenak);
+    bilatu(hautagaiak, aingura, ainguraKostua, puntuak, topK, onenak, kalitateIragazkia);
   }
   return onenak.map(([, m]) => m);
 }
@@ -283,6 +289,7 @@ function bilatu(
   k: number,
   topK: number,
   onenak: [Gakoa5, OinMultzoa][],
+  kalitatea = true,
 ): void {
   const behar = k - (aingura ? 1 : 0);
   if (hautagaiak.length < behar || topK <= 0) return;
@@ -294,8 +301,11 @@ function bilatu(
       if (batDatoz(hautagaiak[i][0].gakoa, hautagaiak[j][0].gakoa)) w[i][j] = w[j][i] = aberastasuna(hitzak[i], hitzak[j]);
   const wa = aingura ? hitzak.map((h) => aberastasuna(h, aingura.hitza)) : null;
   // Goi-muga doitua bikote bakoitzeko (edozein multzotan doitua ≤ hau): bilaketa mugatzeko
-  const u = w.map((errenkada, i) => errenkada.map((x, j) => (x === null ? null : doitu(hitzak[i], hitzak[j], x, null).aberastasunDoitua)));
-  const ua = wa && aingura ? wa.map((x, i) => doitu(hitzak[i], aingura.hitza, x, null).aberastasunDoitua) : null;
+  // (kalitatea false: fonetikoa, muga = balio gordina)
+  const u = kalitatea
+    ? w.map((errenkada, i) => errenkada.map((x, j) => (x === null ? null : doitu(hitzak[i], hitzak[j], x, null).aberastasunDoitua)))
+    : w;
+  const ua = wa && aingura ? (kalitatea ? wa.map((x, i) => doitu(hitzak[i], aingura.hitza, x, null).aberastasunDoitua) : wa) : null;
   const maxw = hitzak.map((_, i) => {
     const balioak = [...(u[i].filter((x) => x !== null) as number[]), ...(ua ? [ua[i]] : [])];
     return balioak.length ? Math.max(...balioak) : -1;
@@ -334,7 +344,9 @@ function bilatu(
     if (aukeratuak.length === behar) {
       const [dBatura, dMinimoa] = doituMultzoa(aukeratuak);
       const oinak = [...aukeratuak.map((i) => hitzak[i]).sort(alderatu), ...(aingura ? [aingura.hitza] : [])];
-      const g: Gakoa5 = [-(dBatura / bikoteak), -dMinimoa, kostua, -maiztasuna, oinak];
+      const g: Gakoa5 = kalitatea
+        ? [-(dBatura / bikoteak), -dMinimoa, kostua, -maiztasuna, oinak]
+        : [-(batura / bikoteak), -minimoa, kostua, -maiztasuna, oinak];
       if (onenak.length < topK || gakoaAlderatu(g, onenak[onenak.length - 1][0]) < 0) {
         let lekua = onenak.findIndex(([x]) => gakoaAlderatu(g, x) < 0);
         if (lekua < 0) lekua = onenak.length;

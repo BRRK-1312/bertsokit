@@ -57,6 +57,15 @@ class OinMultzoa:
     maiztasuna: int  # maiztasunen batura
 
 
+def _batu(balioak: list[float]) -> float:
+    """Ezkerretik eskuinera batu. Ez erabili sum(): Python 3.12tik konpentsatua da (Neumaier), eta
+    emaitzek bit berak izan behar dituzte Python bertsio guztietan eta TypeScript-en."""
+    guztira = 0.0
+    for b in balioak:
+        guztira += b
+    return guztira
+
+
 def _saila(gakoa: tuple) -> tuple | None:
     """Indize-saila: gakoa bokal-multzorik gabe. Gako hutsak ez du errimatzen."""
     if not gakoa:
@@ -157,13 +166,15 @@ def _silaba_egokitzea(s: Sarrera, helburua: int | None, lizentziak: bool,
 
 
 def errimak_bilatu(hitza: str, hiztegia: Hiztegia, *, silabak: int | None = None, lizentziak: bool = False,
-                   aberastasuna_min: float = 0, top_k: int | None = None) -> list[ErrimaHautagaia]:
+                   aberastasuna_min: float = 0, top_k: int | None = None,
+                   kalitate_iragazkia: bool = True) -> list[ErrimaHautagaia]:
     """Hiztegian `hitza`-rekin errimatzen duten hitzak (hitza bera kanpo: potoa).
 
     silabak=None: murrizketarik ez. lizentziak=False: silaba natural zehatzak; True: lizentziekin
     iristen bada (kostua eta lizentziak emaitzan). aberastasuna_min aberastasun fonetikoari aplikatzen
     zaio. Ordena: kostu txikiena, aberastasun doitu handiena (barne- eta atzizki-errepikapenak),
-    maiztasun handiena, alfabetikoa.
+    maiztasun handiena, alfabetikoa. kalitate_iragazkia=False: aberastasun fonetikoaren arabera
+    (0.3.0 bezala; eremu doituak informazio gisa), bertso-eskolan alderatzeko.
     """
     o = oina(hitza)
     emaitzak = []
@@ -181,12 +192,14 @@ def errimak_bilatu(hitza: str, hiztegia: Hiztegia, *, silabak: int | None = None
         emaitzak.append(ErrimaHautagaia(s.hitza, s.maiztasuna, n.naturala, n.gutxienez, n.gehienez,
                                         egokitzea[0], egokitzea[1], ab, dt.aberastasun_doitua,
                                         dt.barne_errepikapena, dt.atzizki_komuna))
-    emaitzak.sort(key=lambda e: (e.kostua, -e.aberastasun_doitua, -e.maiztasuna, e.hitza))
+    emaitzak.sort(key=lambda e: (e.kostua, -(e.aberastasun_doitua if kalitate_iragazkia else e.aberastasuna),
+                                 -e.maiztasuna, e.hitza))
     return emaitzak[:top_k] if top_k is not None else emaitzak
 
 
 def oinak_sortu(hitzak, neurria: str, *, azken_oina: str | None = None, silabak: int | None = None,
-                lizentziak: bool = False, top_k: int = 10, hautagai_muga: int | None = 200) -> list[OinMultzoa]:
+                lizentziak: bool = False, top_k: int = 10, hautagai_muga: int | None = 200,
+                kalitate_iragazkia: bool = True) -> list[OinMultzoa]:
     """Oin-multzo bateragarriak: bikote guztiek errimatzen dute, potorik gabe.
 
     hitzak: Hiztegia edo hitz-zerrenda. Oin kopurua neurritik (puntuak). Silabak: silabak=None bada,
@@ -200,7 +213,8 @@ def oinak_sortu(hitzak, neurria: str, *, azken_oina: str | None = None, silabak:
 
     Ordena: aberastasun doituaren batez besteko handiena (barne- eta atzizki-errepikapenak; atzizki
     bera duten oin kopurua multzoan), bikoterik txarrena (doitua), kostu txikiena, maiztasun handiena,
-    alfabetikoa.
+    alfabetikoa. kalitate_iragazkia=False: aberastasun fonetikoaren arabera (0.3.0 bezala; eremu
+    doituak informazio gisa).
     """
     hiztegia = hitzak if isinstance(hitzak, Hiztegia) else Hiztegia.sortu(hitzak)
     puntuak, (_luzea, laburra) = _moldea(neurria)
@@ -239,11 +253,11 @@ def oinak_sortu(hitzak, neurria: str, *, azken_oina: str | None = None, silabak:
         hautagaiak.sort(key=lambda x: (x[1], -x[0].maiztasuna, x[0].hitza))
         if hautagai_muga is not None:
             hautagaiak = hautagaiak[:hautagai_muga]
-        _bilatu(hautagaiak, aingura, a_egokitzea[0] if aingura else 0, puntuak, top_k, onenak)
+        _bilatu(hautagaiak, aingura, a_egokitzea[0] if aingura else 0, puntuak, top_k, onenak, kalitate_iragazkia)
     return [m for _, m in onenak]
 
 
-def _bilatu(hautagaiak, aingura, aingura_kostua, k, top_k, onenak) -> None:
+def _bilatu(hautagaiak, aingura, aingura_kostua, k, top_k, onenak, kalitatea=True) -> None:
     """Adarkatu eta mugatu sail bakar batean. `onenak` lekuan eguneratzen da (top_k)."""
     behar = k - (1 if aingura else 0)
     if len(hautagaiak) < behar or top_k <= 0:
@@ -257,9 +271,12 @@ def _bilatu(hautagaiak, aingura, aingura_kostua, k, top_k, onenak) -> None:
                 w[i][j] = w[j][i] = aberastasuna(hitzak[i], hitzak[j])
     wa = [aberastasuna(hitzak[i], aingura.hitza) for i in range(n)] if aingura else None
     # Goi-muga doitua bikote bakoitzeko (edozein multzotan doitua ≤ hau): bilaketa mugatzeko
-    u = [[None if w[i][j] is None else _doitu(hitzak[i], hitzak[j], w[i][j], None).aberastasun_doitua
-          for j in range(n)] for i in range(n)]
-    ua = [_doitu(hitzak[i], aingura.hitza, wa[i], None).aberastasun_doitua for i in range(n)] if aingura else None
+    if kalitatea:
+        u = [[None if w[i][j] is None else _doitu(hitzak[i], hitzak[j], w[i][j], None).aberastasun_doitua
+              for j in range(n)] for i in range(n)]
+        ua = [_doitu(hitzak[i], aingura.hitza, wa[i], None).aberastasun_doitua for i in range(n)] if aingura else None
+    else:  # fonetikoa: muga = balio gordina
+        u, ua = w, wa
     maxw = []
     for i in range(n):
         balioak = [x for x in u[i] if x is not None] + ([ua[i]] if aingura else [])
@@ -279,13 +296,16 @@ def _bilatu(hautagaiak, aingura, aingura_kostua, k, top_k, onenak) -> None:
                 gordina = w[indizeak[x]][indizeak[y]] if indizeak[y] is not None else wa[indizeak[x]]
                 atzizkia = _atzizki_komuna(oinak[x], oinak[y])
                 balioak.append(_doitu(oinak[x], oinak[y], gordina, _atzizki_kopurua(oinak, atzizkia)).aberastasun_doitua)
-        return sum(balioak), min(balioak)
+        return _batu(balioak), min(balioak)
 
     def sakondu(p, aukeratuak, batura, minimoa, kostua, maiztasuna, eginak, muga):
         if len(aukeratuak) == behar:
             d_batura, d_minimoa = doitu(aukeratuak)
             oinak = sorted(hitzak[i] for i in aukeratuak) + ([aingura.hitza] if aingura else [])
-            g = (-(d_batura / bikoteak), -d_minimoa, kostua, -maiztasuna, tuple(oinak))
+            if kalitatea:
+                g = (-(d_batura / bikoteak), -d_minimoa, kostua, -maiztasuna, tuple(oinak))
+            else:
+                g = (-(batura / bikoteak), -minimoa, kostua, -maiztasuna, tuple(oinak))
             if len(onenak) < top_k or g < onenak[-1][0]:
                 bisect.insort(onenak, (g, OinMultzoa(oinak, batura / bikoteak, minimoa, d_batura / bikoteak,
                                                      d_minimoa, kostua, maiztasuna)))
@@ -309,8 +329,8 @@ def _bilatu(hautagaiak, aingura, aingura_kostua, k, top_k, onenak) -> None:
                 balioak.append(wa[i])
                 mugak.append(ua[i])
             s, kostu_i = hautagaiak[i]
-            sakondu(q + 1, aukeratuak + [i], batura + sum(balioak), min([minimoa] + balioak),
-                    kostua + kostu_i, maiztasuna + s.maiztasuna, eginak + len(balioak), muga + sum(mugak))
+            sakondu(q + 1, aukeratuak + [i], batura + _batu(balioak), min([minimoa] + balioak),
+                    kostua + kostu_i, maiztasuna + s.maiztasuna, eginak + len(balioak), muga + _batu(mugak))
 
     hasiera_kostua = aingura_kostua
     hasiera_maiztasuna = aingura.maiztasuna if aingura else 0

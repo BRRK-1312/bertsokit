@@ -119,9 +119,9 @@ export function ebaluatu(bertsoa: string, izena: string, aukerak: SilabakAukerak
       else {
         // errimatzen ez badute, 0
         const balioa = aberastasuna(e.oinak[i].lerroa, e.oinak[j].lerroa);
-        // barne- eta atzizki-errepikapenak doituta (0.3.1)
+        // atzizki-errepikapena doituta (0.3.1); barne-errepikapena ez (bilaketan bakarrik)
         const [hi, hj] = [e.oinak[i].hitza, e.oinak[j].hitza];
-        const doit = doitu(hi, hj, balioa, atzizkiKopurua(oinHitzak, atzizkiKomuna(hi, hj)));
+        const doit = doitu(hi, hj, balioa, atzizkiKopurua(oinHitzak, atzizkiKomuna(hi, hj)), false);
         aberastasunak.push(100 * Math.min(1, balioa / E.aberastasun_gehienezkoa) * doit.faktorea);
       }
     }

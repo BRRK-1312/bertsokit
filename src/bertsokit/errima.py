@@ -49,8 +49,7 @@ class ErrimaEmaitza:
     potoak: list[tuple[int, int]]  # oin bera duten lerro-bikoteak (poto posibleak)
     gatazkak: list[tuple[int, int]] = field(default_factory=list)  # erreferentziarekin bai, baina
     # elkarrekin errimatzen ez duten bikoteak (hitza / bakoitza / hotza: bateragarritasuna ez da iragankorra)
-    # Kalitate-abisuak (0.3.1; ez dute `ondo` aldatzen):
-    barne_errepikapenak: list[tuple[int, int]] = field(default_factory=list)  # etxea / jatetxea
+    # Kalitate-abisua (0.3.1; ez du `ondo` aldatzen):
     atzizki_errepikapenak: list[tuple[str, list[int]]] = field(default_factory=list)  # ("tzera", [0, 2, 3])
 
 
@@ -173,12 +172,8 @@ def errimak(lerroak: list[str]) -> ErrimaEmaitza:
               if _potoa(oinak[i], oinak[j])]
     gatazkak = [(i, j) for i in range(len(oinak)) for j in range(i + 1, len(oinak))
                 if i not in okerrak and j not in okerrak and not _bat_datoz(oinak[i].gakoa, oinak[j].gakoa)]
-    # Kalitate-abisuak, errimatzen duten eta poto ez diren bikoteetan
-    barneak = [(i, j) for i in range(len(oinak)) for j in range(i + 1, len(oinak))
-               if (i, j) not in potoak and _bat_datoz(oinak[i].gakoa, oinak[j].gakoa)
-               and _barne_errepikapena(oinak[i].hitza, oinak[j].hitza)]
     return ErrimaEmaitza(oinak, not okerrak and not gatazkak, gakoa, okerrak, potoak, gatazkak,
-                         barneak, _atzizki_taldeak([o.hitza for o in oinak]))
+                         _atzizki_taldeak([o.hitza for o in oinak]))
 
 
 def aberastasuna(a: str, b: str) -> float:
@@ -252,12 +247,13 @@ def _atzizki_faktorea(kopurua: int) -> float:
 _ATZ_FAKTORE_MAX = max(_ATZ_FAKTOREAK[2:] or _ATZ_FAKTOREAK[-1:])
 
 
-def _doitu(a: str, b: str, balioa: float, kopurua: int | None) -> AberastasunDoitua:
+def _doitu(a: str, b: str, balioa: float, kopurua: int | None, barnea: bool = True) -> AberastasunDoitua:
     """a, b: oin-hitzak (garbituak); balioa: aberastasun fonetikoa; kopurua: atzizki komuna duten
-    oinak multzoan (bikote soil batean 2). None: goi-muga, edozein multzotan (bilaketa mugatzeko)."""
+    oinak multzoan (bikote soil batean 2). None: goi-muga, edozein multzotan (bilaketa mugatzeko).
+    barnea=False: barne-errepikapena ez da aplikatzen (ebaluatu(): analisi morfologikoa arte)."""
     if a and a == b:
         return AberastasunDoitua(balioa, 0.0, False, None, True, 0.0)
-    barne = _barne_errepikapena(a, b)
+    barne = barnea and _barne_errepikapena(a, b)
     atzizkia = _atzizki_komuna(a, b)
     doitua = balioa
     if balioa > 0 and barne:

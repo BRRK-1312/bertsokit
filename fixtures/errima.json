@@ -603,6 +603,66 @@
         "potoa": false,
         "faktorea": 0.6
       }
+    },
+    {
+      "a": "galdetzea",
+      "b": "betetzea",
+      "espero": {
+        "aberastasuna": 4.0,
+        "aberastasun_doitua": 3.55,
+        "barne_errepikapena": false,
+        "atzizki_komuna": "tzea",
+        "potoa": false,
+        "faktorea": 0.8875
+      }
+    },
+    {
+      "a": "aholkularitza",
+      "b": "margolaritza",
+      "espero": {
+        "aberastasuna": 6.0,
+        "aberastasun_doitua": 5.1,
+        "barne_errepikapena": false,
+        "atzizki_komuna": "laritza",
+        "potoa": false,
+        "faktorea": 0.85
+      }
+    },
+    {
+      "a": "kazetaritza",
+      "b": "urpekaritza",
+      "espero": {
+        "aberastasuna": 6.5,
+        "aberastasun_doitua": 5.75,
+        "barne_errepikapena": false,
+        "atzizki_komuna": "aritza",
+        "potoa": false,
+        "faktorea": 0.8846153846153846
+      }
+    },
+    {
+      "a": "honetaraino",
+      "b": "horretaraino",
+      "espero": {
+        "aberastasuna": 8.0,
+        "aberastasun_doitua": 6.8,
+        "barne_errepikapena": false,
+        "atzizki_komuna": "etaraino",
+        "potoa": false,
+        "faktorea": 0.85
+      }
+    },
+    {
+      "a": "arrazionalak",
+      "b": "nazionalak",
+      "espero": {
+        "aberastasuna": 9.0,
+        "aberastasun_doitua": 9.0,
+        "barne_errepikapena": false,
+        "atzizki_komuna": null,
+        "potoa": false,
+        "faktorea": 1.0
+      }
     }
   ],
   "kalitatea": [
@@ -611,12 +671,6 @@
         "x etxea",
         "y jatetxea",
         "z bidea"
-      ],
-      "barne_errepikapenak": [
-        [
-          0,
-          1
-        ]
       ],
       "atzizki_errepikapenak": []
     },
@@ -627,7 +681,6 @@
         "jotzera",
         "etxera"
       ],
-      "barne_errepikapenak": [],
       "atzizki_errepikapenak": [
         [
           "tzera",
@@ -646,7 +699,6 @@
         "zuentzat",
         "haurrentzat"
       ],
-      "barne_errepikapenak": [],
       "atzizki_errepikapenak": [
         [
           "arentzat",
@@ -672,8 +724,25 @@
         "sartu",
         "lortu"
       ],
-      "barne_errepikapenak": [],
       "atzizki_errepikapenak": []
+    },
+    {
+      "lerroak": [
+        "galdetzea",
+        "betetzea",
+        "jatetxea",
+        "erretzea"
+      ],
+      "atzizki_errepikapenak": [
+        [
+          "tzea",
+          [
+            0,
+            1,
+            3
+          ]
+        ]
+      ]
     }
   ]
 }

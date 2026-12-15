@@ -56,5 +56,4 @@ def test_aberastasun_doitua(kasua):
 @pytest.mark.parametrize("kasua", F["kalitatea"], ids=lambda k: "/".join(k["lerroak"]))
 def test_kalitate_abisuak(kasua):
     e = errimak(kasua["lerroak"])
-    assert [list(x) for x in e.barne_errepikapenak] == kasua["barne_errepikapenak"]
     assert [[a, k] for a, k in e.atzizki_errepikapenak] == kasua["atzizki_errepikapenak"]

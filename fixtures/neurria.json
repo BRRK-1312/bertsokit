@@ -196,12 +196,11 @@
     },
     {
       "izena": "zortziko txikia",
-      "_oharra": "kalitate-abisuak (0.3.1): barne-errepikapena eta atzizki bera; ondo ez da aldatzen",
+      "_oharra": "kalitate-abisua (0.3.1): atzizki bera; barne-errepikapenak (jatetxera / etxera) ez du abisurik ematen; ondo ez da aldatzen",
       "bertsoa": "Goizean goiz jaiki naiz\nkafea hartzera\nkalera irten eta\nlanera sartzera\nBidean lagun batek\nbihar jatetxera\neguna hasi da ta\nitzuli etxera",
       "ondo": true,
       "akatsak": [],
       "oharrak": [
-        "6. eta 8. lerroak: barne-errepikapena (jatetxera / etxera)",
         "atzizki bera 2 oinetan (-tzera): hartzera / sartzera"
       ]
     }

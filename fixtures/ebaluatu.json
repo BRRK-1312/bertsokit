@@ -773,11 +773,11 @@
       "bertsoa": "Goizean goiz jaiki naiz\nkafea hartzera\nkalera irten eta\nlanera sartzera\nBidean lagun batek\nbihar jatetxera\neguna hasi da ta\nitzuli etxera",
       "espero": {
         "ondo": true,
-        "puntuazioa": 97.36842105263158,
+        "puntuazioa": 98.42105263157895,
         "neurria": 100.0,
         "errima": 100.0,
         "naturaltasuna": 100.0,
-        "aberastasuna": 83.33333333333333,
+        "aberastasuna": 90.0,
         "etena": null,
         "akats_kopurua": 0,
         "poto_kopurua": 0,
