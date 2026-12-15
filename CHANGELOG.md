@@ -1,5 +1,11 @@
 # Aldaketak
 
+## 0.1.1 — 2026-12-15
+
+- README: bertsio-oharra zuzenduta (0.x), PyPI eta npm estekak, argitaratzeko urratsak.
+- npm-n argitalpena *staged publishing*-ekin (trusted publisher-ak `npm stage publish` bakarrik du baimenduta; bertsio bakoitza 2FArekin onartzen da).
+- Kodean ez dago aldaketarik.
+
 ## 0.1.0 — 2026-12-14
 
 Lehen argitalpena, Python (PyPI) eta JavaScript/TypeScript (npm).

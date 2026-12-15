@@ -3,7 +3,9 @@
 Bertsolaritzarako neurria eta errima: silabak zenbatu, errimak aurkitu eta estrofak egiaztatu.
 *Métrica y rima para bertsolaritza · Meter and rhyme for Basque improvised verse.*
 
-> Garapen goiztiarrean (0.0.x). API-a alda daiteke.
+> Garapen goiztiarrean (0.x): API-a alda daiteke bertsio txikien artean.
+>
+> [PyPI](https://pypi.org/project/bertsokit/) · [npm](https://www.npmjs.com/package/bertsokit) · [Aldaketak](CHANGELOG.md)
 
 ### Python
 
@@ -85,6 +87,12 @@ npm install
 npm test        # vitest, fixture berekin
 npm run build   # dist/ (ESM + .d.ts)
 ```
+
+## Argitaratzea
+
+1. Bertsioa igo `pyproject.toml`, `src/bertsokit/__init__.py` eta `js/package.json` fitxategietan, eta `CHANGELOG.md` eguneratu.
+2. GitHub-en release bat sortu `vX.Y.Z` etiketarekin. `argitaratu` workflow-ak PyPIn argitaratzen du eta npm-n ilaran jartzen du (*staged publishing*).
+3. npm-n bertsioa onartu 2FArekin: paketearen orrian edo `npm stage approve <id>`.
 
 ## Lizentzia
 
