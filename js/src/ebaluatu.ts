@@ -1,5 +1,5 @@
 /**
- * Bertsoen ebaluazio mailakatua (Python-eko `bertsokit.ebaluatu`-ren bertsio berdina, 0.2.0).
+ * Bertsoen ebaluazio mailakatua (Python-eko `bertsokit.ebaluatu`-ren bertsio berdina, 0.2.0; 0.2.1ean zuzendua).
  *
  * `neurria()` balidatzaile formala da; `ebaluatu()`-k puntuazio azalgarria ematen du, bertso-eskolarako
  * (0–100) eta IArako (`saria`, 0–1). Pisuak eta zigorrak `arauak.json`-en ("ebaluazioa").
@@ -7,7 +7,7 @@
  */
 import { ARAUAK } from "./arauak.js";
 import { aberastasuna } from "./errima.js";
-import { type Diagnosia, etenaDago, moldea, neurria } from "./neurria.js";
+import { type Diagnosia, etenaDago, lerroAkatsa, moldea, neurria } from "./neurria.js";
 import type { SilabakAukerak } from "./silabak.js";
 
 const E = ARAUAK.ebaluazioa;
@@ -19,7 +19,7 @@ export interface LerroEbaluazioa {
   testua: string;
   helburua: number;
   silabak: number; // kontaketa naturala
-  lortua: boolean; // helburura irits daiteke
+  lortua: boolean; // helburura irits daiteke eta lerro-akatsik ez (zenbakiak, hitz puskatua)
   kostua: number; // erabilitako lizentzien kostua (lortua bada)
   lizentziak: string[]; // erabilitako lizentzia-motak
   naturaltasuna: number | null; // 0–100 (lortua ez bada, null)
@@ -35,6 +35,7 @@ export interface Ebaluazioa {
   naturaltasuna: number;
   aberastasuna: number;
   etena: number | null;
+  akatsKopurua: number; // akats formalak, potoak kanpo
   potoKopurua: number;
   potoak: [number, number][];
   kostua: number;
@@ -81,24 +82,26 @@ export function ebaluatu(bertsoa: string, izena: string, aukerak: SilabakAukerak
   const d = neurria(bertsoa, izena, aukerak);
   const [puntuak] = moldea(izena);
 
-  const lerroak: LerroEbaluazioa[] = d.lerroak.map((l) => {
+  const lerroak: LerroEbaluazioa[] = d.lerroak.map((l, i) => {
     let lizentziak: string[] = [];
     let naturaltasuna: number | null = null;
     let kostua = 0;
-    if (l.aukera) {
+    const lortua = l.aukera !== null && !lerroAkatsa(d, i + 1);
+    if (lortua && l.aukera) {
       lizentziak = [...l.aukera.batuak.map((b) => b.mota as string), ...l.aukera.hautsiak.map(() => "diptongo_haustea")];
       naturaltasuna = lerroNaturaltasuna(lizentziak);
       kostua = l.aukera.kostua;
     }
-    const etena = l.helburua === 10 && l.aukera ? etenaDago(l.testua, 5, 5, aukerak) : null;
+    const etena = l.helburua === 10 && lortua ? etenaDago(l.testua, 5, 5, aukerak) : null;
     return {
-      testua: l.testua, helburua: l.helburua, silabak: l.neurketa.naturala, lortua: l.aukera !== null,
+      testua: l.testua, helburua: l.helburua, silabak: l.neurketa.naturala, lortua,
       kostua, lizentziak, naturaltasuna, etena,
     };
   });
 
   // Neurria eta errima (lerro/oin kopuru okerra ere zigortzen da)
-  const neurriaP = (100 * lerroak.filter((l) => l.lortua).length) / Math.max(lerroak.length, 2 * puntuak);
+  const esperoak = 2 * puntuak;
+  const neurriaP = (100 * lerroak.slice(0, esperoak).filter((l) => l.lortua).length) / Math.max(esperoak, lerroak.length);
   const e = d.errima;
   const gatazkan = new Set(e.gatazkak.flat());
   let onak = 0;
@@ -109,11 +112,14 @@ export function ebaluatu(bertsoa: string, izena: string, aukerak: SilabakAukerak
 
   const potoak = new Set(e.potoak.map(([a, b]) => `${a},${b}`));
   const aberastasunak: number[] = [];
-  for (let j = 1; j < e.oinak.length; j++) {
-    if (potoak.has(`${j - 1},${j}`)) aberastasunak.push(0); // errima errepikatua ez da saritzen
-    else {
-      const balioa = aberastasuna(e.oinak[j - 1].lerroa, e.oinak[j].lerroa);
-      aberastasunak.push(100 * Math.min(1, balioa / E.aberastasun_gehienezkoa));
+  for (let i = 0; i < e.oinak.length; i++) {
+    for (let j = i + 1; j < e.oinak.length; j++) {
+      if (potoak.has(`${i},${j}`)) aberastasunak.push(0); // errima errepikatua ez da saritzen
+      else {
+        // errimatzen ez badute, 0
+        const balioa = aberastasuna(e.oinak[i].lerroa, e.oinak[j].lerroa);
+        aberastasunak.push(100 * Math.min(1, balioa / E.aberastasun_gehienezkoa));
+      }
     }
   }
   const aberastasunaP = batezBestekoa(aberastasunak);
@@ -135,13 +141,17 @@ export function ebaluatu(bertsoa: string, izena: string, aukerak: SilabakAukerak
   }
   const oinarria = haztatua / pisuak;
 
+  const akatsak = d.akatsKopurua;
   const kopurua = potoKopurua(e.potoak);
   let puntuazioa = oinarria;
+  for (let i = 0; i < akatsak; i++) puntuazioa *= E.akats_faktorea;
   for (let i = 0; i < kopurua; i++) puntuazioa *= E.poto_faktorea;
+  // bermea: akats formala duen bertsoak ez du inoiz saria = 1 lortzen
+  if (!d.ondo) puntuazioa = Math.min(puntuazioa, E.ondo_gabeko_muga);
 
   return {
     ondo: d.ondo, puntuazioa, saria: puntuazioa / 100, neurria: neurriaP, errima: errimaP,
-    naturaltasuna: naturaltasunaP, aberastasuna: aberastasunaP, etena: etenaP, potoKopurua: kopurua,
+    naturaltasuna: naturaltasunaP, aberastasuna: aberastasunaP, etena: etenaP, akatsKopurua: akatsak, potoKopurua: kopurua,
     potoak: [...e.potoak], kostua: d.kostua, akatsak: d.akatsak, oharrak: d.oharrak, lerroak, diagnosia: d,
   };
 }
@@ -156,6 +166,8 @@ export interface SailkatuAukerak extends SilabakAukerak {
   topK?: number;
   ondoBakarrik?: boolean;
   errepikatuakKendu?: boolean;
+  /** Zuzenak lehenengo (lehenetsia: true). Ordenari bakarrik eragiten dio, ez puntuazioari. */
+  ondoLehenetsi?: boolean;
 }
 
 const normalizatu = (testua: string) =>
@@ -163,10 +175,11 @@ const normalizatu = (testua: string) =>
 
 /**
  * Hautagai-bertsoak ebaluatu eta ordenatu (onenetik txarrenera), modu egonkor eta deterministan.
+ * `ondoLehenetsi` (lehenetsia): bertso formalki zuzenak lehenengo; ondoren puntuazio handiagoa.
  * Berdinketan: poto gutxiago, naturaltasun handiagoa, aberastasun handiagoa, kostu txikiagoa, jatorrizko ordena.
  */
 export function sailkatu(hautagaiak: string[], izena: string, aukerak: SailkatuAukerak = {}): Hautagaia[] {
-  const { topK, ondoBakarrik = false, errepikatuakKendu = false, ...silabaAukerak } = aukerak;
+  const { topK, ondoBakarrik = false, errepikatuakKendu = false, ondoLehenetsi = true, ...silabaAukerak } = aukerak;
   const emaitzak: Hautagaia[] = [];
   const ikusiak = new Set<string>();
   hautagaiak.forEach((testua, i) => {
@@ -181,6 +194,7 @@ export function sailkatu(hautagaiak: string[], izena: string, aukerak: SailkatuA
   });
   emaitzak.sort(
     (a, b) =>
+      (ondoLehenetsi ? Number(!a.ebaluazioa.ondo) - Number(!b.ebaluazioa.ondo) : 0) ||
       b.ebaluazioa.puntuazioa - a.ebaluazioa.puntuazioa ||
       a.ebaluazioa.potoKopurua - b.ebaluazioa.potoKopurua ||
       b.ebaluazioa.naturaltasuna - a.ebaluazioa.naturaltasuna ||

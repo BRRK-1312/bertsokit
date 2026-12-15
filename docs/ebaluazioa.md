@@ -1,4 +1,4 @@
-# Ebaluazioa — bertsokit 0.1.2
+# Ebaluazioa — bertsokit 0.2.1
 
 2026-12-15. Script-a: `tools/ebaluatu.py`. Corpusa ez dago biltegian (BDB, Bertsozaleren baimenarekin); erreproduzitzeko, jaitsi bi lagin `tools/bdb_bildu.py`-rekin (ikus beherago).
 
@@ -8,16 +8,21 @@
 |---|---|---|---|---|
 | Kalibrazioa | BDB, ausaz | 300 | 737 | Arauak doitzeko erabilia |
 | Independentea | BDB, ausaz, kalibrazioko URLak kanpo | 300 | 636 | Ebaluaziorako bakarrik (0 gainjartze) |
-| Akats txertatuak | Independenteko 501 ahapaldi onartuetatik | — | 1.626 | Detekzioa neurtzeko |
+| Akats txertatuak | Independenteko 500 ahapaldi onartuetatik | — | 1.621 | Detekzioa neurtzeko (mutazio sintetikoak) |
 
-Muga garrantzitsua: BDBko jatorrizko bertsoak **zuzentzat** hartzen dira; ez daude eskuz etiketatuta. Bertsolariek berrikusitako multzo bat falta da.
+Muga garrantzitsuak:
+
+- BDBko jatorrizko bertsoak **zuzentzat** hartzen dira; ez daude eskuz etiketatuta. Bertsolariek berrikusitako multzo bat falta da.
+- 2.–5. ataletako zehaztasuna, estaldura eta F1 **mutazio sintetikoen gainean** neurtuta daude, ez bertsolarien benetako akatsen gainean.
+
+0.2.1ean zenbakiak dituen lerroa akatsa da (letraz idatzi behar da). Multzo independenteko ahapaldi bat (transkripzioko oin-ohar bat, "Orandak1") baztertzen da orain; horregatik aldatu dira zifrak apur bat 0.1.2tik.
 
 ## 1. Orokortzea
 
 | Aldaera | Kalibrazioa | Independentea |
 |---|---|---|
-| Lehenetsia (ñ bakarrik) | 78,6% | **78,8%** |
-| `zorrotza=True` | 50,5% | 50,8% |
+| Lehenetsia (ñ bakarrik) | 78,6% | **78,6%** |
+| `zorrotza=True` | 50,5% | 50,6% |
 
 Onarpen-tasa ia berdina da bi multzoetan: arauak ez daude kalibrazio-laginera gehiegi egokituta.
 
@@ -32,13 +37,13 @@ Multzo independenteko ahapaldi onartu bakoitzean, mota bakoitzeko akats bat:
 
 | Akats mota | Kasuak | Detektatuak | Arrazoi zuzenarekin | Zehaztasuna | Estaldura | F1 | PF | NF |
 |---|---|---|---|---|---|---|---|---|
-| silaba +1 | 501 | 45,5% | 45,5% | 0,628 | 0,455 | 0,528 | 135 | 273 |
-| silaba −1 | 472 | 49,2% | 49,2% | 0,632 | 0,492 | 0,553 | 135 | 240 |
-| errima okerra | 316 | 100,0% | 99,4% | 0,701 | 1,000 | 0,824 | 135 | 0 |
-| potoa | 337 | 99,7% | 99,7% | 0,713 | 0,997 | 0,832 | 135 | 1 |
-| **guztira** | 1.626 | 68,4% | | 0,892 | 0,684 | 0,774 | 135 | 514 |
+| silaba +1 | 500 | 45,6% | 45,6% | 0,626 | 0,456 | 0,528 | 136 | 272 |
+| silaba −1 | 471 | 48,2% | 48,2% | 0,625 | 0,482 | 0,544 | 136 | 244 |
+| errima okerra | 314 | 100,0% | 99,4% | 0,698 | 1,000 | 0,822 | 136 | 0 |
+| potoa | 336 | 99,7% | 99,7% | 0,711 | 0,997 | 0,830 | 136 | 1 |
+| **guztira** | 1.621 | 68,1% | | 0,890 | 0,681 | 0,772 | 136 | 517 |
 
-PF (positibo faltsuak) = jatorrizko ahapaldi independente baztertuak (636tik 135). NF = detektatu gabeko akatsak. Zehaztasuna eta F1 klase-orekaren menpe daude (akats mota bakoitzeko kasuak vs. 636 jatorrizko).
+PF (positibo faltsuak) = jatorrizko ahapaldi independente baztertuak (636tik 136). NF = detektatu gabeko akatsak. Zehaztasuna eta F1 klase-orekaren menpe daude (akats mota bakoitzeko kasuak vs. 636 jatorrizko).
 
 Oharrak:
 
@@ -49,9 +54,9 @@ Oharrak:
 
 | Aldaera | Kalibrazioa | Independentea | Aldaketak independentean |
 |---|---|---|---|
-| ñ bakarrik (lehenetsia, Amuriza) | 78,6% | 78,8% | — |
-| N-M-Ñ familia | 79,1% | 78,8% | 0 |
-| Bustidura (i + n + bokala → iñ) | 79,1% | 78,3% | −3 |
+| ñ bakarrik (lehenetsia, Amuriza) | 78,6% | 78,6% | — |
+| N-M-Ñ familia | 79,1% | 78,6% | 0 |
+| Bustidura (i + n + bokala → iñ) | 79,1% | 78,1% | −3 |
 
 - Kalibrazio-laginean, n~ñ errimak dituzten 4 ahapaldi (beasaina / egaña, laino / empeño…) bi aldaerek onartzen dituzte.
 - Multzo independentean ez dago n~ñ errimarik; N-M-Ñ familiak ez du ezer aldatzen.
@@ -64,12 +69,13 @@ Ahapaldia onartzen da `ondo` bada eta lerro bakoitzaren lizentzia-kostua ≤ ata
 
 | Kostu max. lerroko | Jatorrizkoen onarpena | Oinarri onartuak | silaba +1 detektatua | silaba −1 detektatua |
 |---|---|---|---|---|
-| 0 | 23,6% | 150 | 100,0% | 100,0% |
-| 1 | 68,7% | 437 | 50,8% | 85,2% |
-| 2 | 77,8% | 495 | 45,9% | 49,5% |
-| mugarik ez (lehenetsia) | 78,8% | 501 | 45,5% | 49,2% |
+| 0 | 23,4% | 149 | 100,0% | 100,0% |
+| 1 | 68,6% | 436 | 50,9% | 84,7% |
+| 2 | 77,7% | 494 | 46,2% | 48,5% |
+| 3 | 78,5% | 499 | 45,5% | 48,2% |
+| mugarik ez (lehenetsia) | 78,6% | 500 | 45,6% | 48,2% |
 
-Atalasea 1ean jarrita, silaba −1 akatsen detekzioa %49tik %85era igotzen da, baina benetako bertsoen onarpena %79tik %69ra jaisten da. Ez dago erabaki "zuzen" bakar bat: lizentzien kostua informazio baliagarria da, eta horregatik `ebaluatu()` puntuazio mailakatuaren oinarri izan behar du (naturaltasuna), ez onartu/baztertu muga zurrun bat.
+Atalasea 1ean jarrita, silaba −1 akatsen detekzioa %48tik %85era igotzen da, baina benetako bertsoen onarpena %79tik %69ra jaisten da. Ez dago erabaki "zuzen" bakar bat: lizentzien kostua informazio baliagarria da, eta horregatik `ebaluatu()` puntuazio mailakatuaren oinarri izan behar du (naturaltasuna), ez onartu/baztertu muga zurrun bat.
 
 ## 5. Silaba-mutazioen sailkapena
 
@@ -77,12 +83,27 @@ Aldatutako lerroa jatorrizkoarekin alderatuta (helburuko silaba-kopururako kostu
 
 | Mutazioa | Kasuak | Akats argia (lizentziarekin ere ez) | Lizentzia gehiago behar | Kostu bera edo txikiagoa |
 |---|---|---|---|---|
-| silaba +1 | 501 | 228 (45,5%) | 273 (54,5%) | 0 (0,0%) |
-| silaba −1 | 472 | 232 (49,2%) | 168 (35,6%) | 72 (15,3%) |
+| silaba +1 | 500 | 228 (45,6%) | 272 (54,4%) | 0 (0,0%) |
+| silaba −1 | 471 | 227 (48,2%) | 169 (35,9%) | 75 (15,9%) |
 
-- **Akats argiak beti detektatzen dira**: 2. ataleko "silaba" detekzio-tasak, hain zuzen, akats argien proportzioa dira.
+- **Akats argiak**: 2. ataleko "silaba" detekzio-tasak akats argien proportzioa dira. Hori **definizioz** gertatzen da: akats argia da motorrak berak inolako lizentziarekin neurtu ezin duena, eta motor berak baztertzen du. Ez da gaitasun horren balidazio independentea; horretarako bertsolariek etiketatutako akatsak behar dira.
 - **Lizentzia gehiago behar dutenak** onartu egiten dira, kostu handiagoarekin: testutik ezin dira benetako lizentzietatik bereizi. Hemen da `ebaluatu()`-ren naturaltasun-puntuazioaren balioa.
-- **Kostu bera edo txikiagoa**: mutazioak ez du lerroa okertzen (adib. *kalera irten naiz eta* → *kalera irten eta*: jatorrizkoak sinalefa behar zuen, berriak ez). Ez dira benetako akatsak; silaba −1 mutazioen %15,3 dira.
+- **Kostu bera edo txikiagoa**: mutazioak ez du lerroa okertzen (adib. *kalera irten naiz eta* → *kalera irten eta*: jatorrizkoak sinalefa behar zuen, berriak ez). Ez dira benetako akatsak; silaba −1 mutazioen %15,9 dira.
+
+## 6. `ebaluatu()`: puntuazioen banaketa eta bermea
+
+0.2.1etik aurrera: akats formal bakoitzak × 0,85 (lerro bakoitzak akats bakarra; potoak ez dira berriz zenbatzen), potoak × 0,7 errepikapen bakoitzeko, eta `ondo` ez bada puntuazioa ≤ 99 (saria < 1). Lerro kopurua ere zigortzen da (espero direnak / max(espero, jasoak)).
+
+| Multzoa | Kasuak | ondo | Batez bestekoa | Min. | Max. | ondo ez eta saria = 1 |
+|---|---|---|---|---|---|---|
+| Jatorrizkoak, ondo | 500 | 500 | 95,5 | 88,6 | 100,0 | 0 |
+| Jatorrizkoak, ez ondo | 136 | 0 | 64,5 | 3,5 | 81,8 | 0 |
+| Akats txertatuak (2. atala) | 1.621 | 517 | 79,3 | 51,5 | 100,0 | 0 |
+| Egiturazkoak (lerro bat soberan, hitz puskatua, zifrak) | 1.500 | 0 | 78,3 | 70,9 | 83,3 | 0 |
+
+- Multzo independentean ez dago gainjartzerik: ez-ondo onenak 81,8 du, ondo txarrenak 88,6 (0.2.0n, ez-ondoen maximoa 96,8 zen).
+- Akats txertatuetako 517 "ondo" lizentziek xurgatutako silaba-mutazioak dira (2. eta 5. atalak); ez da bermearen hutsa.
+- Hiru egiturazko mutazioak (hirugarren berrikuspena) beti baztertzen dira, eta ez dira 83,3tik pasatzen.
 
 ## Erreproduzitzeko
 

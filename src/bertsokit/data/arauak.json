@@ -48,6 +48,8 @@
     "pilaketa_zigorra": 0.5,
     "naturaltasun_eskala": 3,
     "aberastasun_gehienezkoa": 4,
+    "akats_faktorea": 0.85,
+    "ondo_gabeko_muga": 99,
     "poto_faktorea": 0.7
   }
 }

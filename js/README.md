@@ -23,12 +23,13 @@ d.ondo;      // true / false
 d.akatsak;   // ["3. lerroa: 7 silaba behar, 8–10 ditu", …]
 d.oharrak;   // abisuak (adib. etena 5/5)
 
-// Ebaluazio mailakatua (0.2.0)
+// Ebaluazio mailakatua (0.2.0+)
 import { ebaluatu, sailkatu } from "bertsokit";
 const e = ebaluatu(bertsoa, "zortziko txikia");
 e.puntuazioa;   // 0–100
-e.saria;        // 0–1 (IArako)
-const onenak = sailkatu(hautagaiak, "zortziko txikia", { topK: 10, ondoBakarrik: true, errepikatuakKendu: true });
+e.saria;        // 0–1 (IArako); ondo ez bada, beti < 1
+const onenak = sailkatu(hautagaiak, "zortziko txikia", { topK: 10, errepikatuakKendu: true }); // zuzenak lehenengo (ondoLehenetsi: true)
+// edo { ondoBakarrik: true }
 ```
 
 Aukerak: `{ h: "isila" | "aspiratua", zorrotza: boolean }`.

@@ -44,12 +44,33 @@
     },
     {
       "izena": "kopla txikia",
-      "_oharra": "zenbakiak: neurria ondo, baina abisua diagnostikoan (berrikuslea)",
+      "_oharra": "zenbakiak: akatsa, letraz idatzi behar dira (berrikuslea 3)",
       "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu\nkalera irten eta\nlanera naiz 1 sartu",
-      "ondo": true,
-      "oharrak": [
-        "4. lerroa: zenbakiak: letraz idatzi neurtzeko"
-      ]
+      "ondo": false,
+      "oharrak": [],
+      "akatsak": [
+        "4. lerroa: zenbakiak letraz idatzi behar dira"
+      ],
+      "akats_kopurua": 1
+    },
+    {
+      "izena": "kopla txikia",
+      "_oharra": "zifra-talde bat baino gehiago lerro berean: akats bakarra",
+      "bertsoa": "Goizean goiz jaiki naiz\n2026an 3 kafe\nkalera irten eta\nlanera naiz sartu",
+      "ondo": false,
+      "akatsak": [
+        "2. lerroa: zenbakiak letraz idatzi behar dira",
+        "4. lerroa: ez du errimatzen (sartu)"
+      ],
+      "oharrak": [],
+      "akats_kopurua": 2
+    },
+    {
+      "izena": "kopla txikia",
+      "_oharra": "hitza puskatuta eta silabak okerrak lerro berean: akats bakarra zenbatzen da; potoa ez da akatsa",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea dut har-\nkalera irten eta\nkafea dut har-",
+      "ondo": false,
+      "akats_kopurua": 2
     }
   ]
 }

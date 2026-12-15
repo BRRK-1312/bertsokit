@@ -16,6 +16,13 @@ const DIPTONGOAK = new Set<string>(ARAUAK.diptongoak);
 const GORANZKOAK = new Set<string>(ARAUAK.goranzko_diptongoak);
 const IGOERAK = new Set<string>(ARAUAK.ahozko_igoerak);
 const KOSTUAK = ARAUAK.kostuak as unknown as Record<string, number>;
+// Lizentzia bakoitzaren naturaltasun-zigorra, pilaketa barne (berdinketak hausteko)
+const ZIGORRA: Record<string, number> = Object.fromEntries(
+  Object.entries(ARAUAK.ebaluazioa.lizentzia_zigorrak as Record<string, number>).map(([mota, z]) => [
+    mota,
+    z + ARAUAK.ebaluazioa.pilaketa_zigorra,
+  ]),
+);
 
 export type LoturaMota = "sinalefa" | "goranzko_diptongoa" | "ahozko_igoera" | "bokal_berdinak" | "diptongoa";
 
@@ -131,24 +138,35 @@ export function silabak(lerroa: string, { h = "isila", zorrotza = false }: Silab
     }
   });
 
-  // Batze-kopuru bakoitzerako aukerarik merkeena: lotura bakoitza batu ala bereizi
-  type Egoera = [kostua: number, batuak: Lotura[], hautsiak: Lotura[]];
-  let onenak = new Map<number, Egoera>([[0, [0, [], []]]]);
+  // Batze-kopuru bakoitzerako aukerarik onena: lotura bakoitza batu ala bereizi.
+  // Irizpideak: (1) kostu metriko txikiena, (2) naturaltasun-zigor txikiena (ebaluazioaren pisuak;
+  // lizentzia bakoitzak bere zigorra + pilaketa-zigorra, gehigarria), (3) lizentzia gutxien,
+  // (4) ordena determinista (lehenengoa).
+  type Egoera = [kostua: number, zigorra: number, kop: number, batuak: Lotura[], hautsiak: Lotura[]];
+  const hobea = (a: Egoera, b: Egoera) =>
+    a[0] !== b[0] ? a[0] < b[0] : a[1] !== b[1] ? a[1] < b[1] : a[2] < b[2];
+  let onenak = new Map<number, Egoera>([[0, [0, 0, 0, [], []]]]);
   for (const l of loturak) {
     const berriak = new Map<number, Egoera>();
-    for (const [batuak, [kostua, zein, hautsiak]] of onenak) {
-      const batu: Egoera = [kostua + l.kostua, l.mota !== "diptongoa" ? [...zein, l] : zein, hautsiak];
-      const bereizi: Egoera = [kostua + l.banatzeKostua, zein, l.mota === "diptongoa" ? [...hautsiak, l] : hautsiak];
+    for (const [batuak, [kostua, zigorra, kop, zein, hautsiak]] of onenak) {
+      let batu: Egoera, bereizi: Egoera;
+      if (l.mota === "diptongoa") {
+        batu = [kostua + l.kostua, zigorra, kop, zein, hautsiak];
+        bereizi = [kostua + l.banatzeKostua, zigorra + ZIGORRA.diptongo_haustea, kop + 1, zein, [...hautsiak, l]];
+      } else {
+        batu = [kostua + l.kostua, zigorra + ZIGORRA[l.mota], kop + 1, [...zein, l], hautsiak];
+        bereizi = [kostua + l.banatzeKostua, zigorra, kop, zein, hautsiak];
+      }
       for (const [n, hautagaia] of [[batuak + 1, batu], [batuak, bereizi]] as [number, Egoera][]) {
         const oraingoa = berriak.get(n);
-        if (!oraingoa || hautagaia[0] < oraingoa[0]) berriak.set(n, hautagaia);
+        if (!oraingoa || hobea(hautagaia, oraingoa)) berriak.set(n, hautagaia);
       }
     }
     onenak = berriak;
   }
 
   const aukerak = new Map<number, Aukera>();
-  for (const [n, [kostua, batuak, hautsiak]] of onenak) {
+  for (const [n, [kostua, , , batuak, hautsiak]] of onenak) {
     aukerak.set(oinarria - n, { silabak: oinarria - n, kostua, batuak, hautsiak });
   }
   return new Neurketa(lerroa, loturak, aukerak, oharrak);

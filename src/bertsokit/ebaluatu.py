@@ -1,20 +1,24 @@
-"""Bertsoen ebaluazio mailakatua (0.2.0).
+"""Bertsoen ebaluazio mailakatua (0.2.0; 0.2.1ean zuzendua).
 
 `neurria()` balidatzaile formala da (ondo / akatsak). `ebaluatu()`-k puntuazio azalgarri eta
 lerroz lerro banagarria ematen du, bertso-eskolarako (0–100) eta IArako (`saria`, 0–1).
 Pisuak eta zigorrak `data/arauak.json`-en daude ("ebaluazioa"), balio esperimentalak dira.
 
 Dimentsioak (0–100):
-- neurria: helburuko silaba-kopurura irits daitezkeen lerroen ehunekoa.
+- neurria: espero diren lerroetatik (2 × puntuak) zuzenak direnen ehunekoa, lerro kopuru handienaren
+  gainean (soberako lerroek ere zigortzen dute). Lerro bat zuzena da helburura irits badaiteke eta
+  lerro-akatsik ez badu (zenbakiak, hitz puskatua).
 - errima: erreferentziarekin eta elkarren artean errimatzen duten oinen ehunekoa.
 - naturaltasuna: neurtutako lerroen batez bestekoa; lerro bakoitza 100 · max(0, 1 − Z / eskala),
   Z = lizentzia bakoitzaren zigorra + pilaketa-zigorra lehenengoaz gaindiko lizentzia bakoitzeko.
-- aberastasuna: ondoz ondoko oinen aberastasunaren batez bestekoa (gehienezkoa = 100);
-  potoa diren bikoteek 0.
+- aberastasuna: oin-bikote guztien aberastasunaren batez bestekoa (gehienezkoa = 100), ordenarekiko
+  independentea; potoa diren edo errimatzen ez duten bikoteek 0; bi oin baino gutxiago → 0.
 - etena: 10eko lerroetan 5/5 etena dutenen ehunekoa (10eko lerrorik ez badago, ez da kontuan hartzen
   eta pisuak berrnormalizatzen dira).
-Puntuazioa = dimentsioen batez besteko haztatua × poto_faktorea^(poto kopurua). Oin bera hiru aldiz
-agertzeak bi errepikapen balio ditu.
+Puntuazioa = dimentsioen batez besteko haztatua × akats_faktorea^(akats kopurua)
+× poto_faktorea^(poto kopurua). Oin bera hiru aldiz agertzeak bi errepikapen balio ditu; potoak ez dira
+akats gisa berriz zenbatzen, eta lerro bakoitzak akats bakarra zenbatzen du. Bermea: `ondo` ez bada,
+puntuazioa ≤ ondo_gabeko_muga (99), beraz saria < 1.
 """
 
 from __future__ import annotations
@@ -36,7 +40,7 @@ class LerroEbaluazioa:
     testua: str
     helburua: int
     silabak: int  # kontaketa naturala
-    lortua: bool  # helburura irits daiteke
+    lortua: bool  # helburura irits daiteke eta lerro-akatsik ez (zenbakiak, hitz puskatua)
     kostua: int  # erabilitako lizentzien kostua (lortua bada)
     lizentziak: list[str]  # erabilitako lizentzia-motak
     naturaltasuna: float | None  # 0–100 (lortua ez bada, None)
@@ -52,6 +56,7 @@ class Ebaluazioa:
     naturaltasuna: float
     aberastasuna: float
     etena: float | None
+    akats_kopurua: int  # akats formalak, potoak kanpo
     poto_kopurua: int
     potoak: list[tuple[int, int]]
     kostua: int
@@ -106,19 +111,21 @@ def ebaluatu(bertsoa: str, izena: str, *, h: str = "isila", zorrotza: bool = Fal
     puntuak, _ = _moldea(izena)
 
     lerroak: list[LerroEbaluazioa] = []
-    for l in d.lerroak:
-        if l.aukera is not None:
+    for i, l in enumerate(d.lerroak, 1):
+        lortua = l.aukera is not None and not d.lerro_akatsa(i)
+        if lortua:
             lizentziak = [b.mota for b in l.aukera.batuak] + ["diptongo_haustea"] * len(l.aukera.hautsiak)
             naturaltasuna: float | None = _lerro_naturaltasuna(lizentziak)
             kostua = l.aukera.kostua
         else:
             lizentziak, naturaltasuna, kostua = [], None, 0
-        etena = _etena_dago(l.testua, 5, 5, h=h, zorrotza=zorrotza) if l.helburua == 10 and l.aukera else None
-        lerroak.append(LerroEbaluazioa(l.testua, l.helburua, l.neurketa.naturala, l.aukera is not None,
+        etena = _etena_dago(l.testua, 5, 5, h=h, zorrotza=zorrotza) if l.helburua == 10 and lortua else None
+        lerroak.append(LerroEbaluazioa(l.testua, l.helburua, l.neurketa.naturala, lortua,
                                        kostua, lizentziak, naturaltasuna, etena))
 
     # Neurria eta errima (lerro/oin kopuru okerra ere zigortzen da)
-    neurria_p = 100 * sum(l.lortua for l in lerroak) / max(len(lerroak), 2 * puntuak)
+    esperoak = 2 * puntuak
+    neurria_p = 100 * sum(l.lortua for l in lerroak[:esperoak]) / max(esperoak, len(lerroak))
     e = d.errima
     gatazkan = {i for bikotea in e.gatazkak for i in bikotea}
     onak = sum(1 for i in range(len(e.oinak)) if i not in e.okerrak and i not in gatazkan)
@@ -128,12 +135,13 @@ def ebaluatu(bertsoa: str, izena: str, *, h: str = "isila", zorrotza: bool = Fal
 
     potoak = set(e.potoak)
     aberastasunak = []
-    for j in range(1, len(e.oinak)):
-        if (j - 1, j) in potoak:
-            aberastasunak.append(0.0)  # errima errepikatua ez da saritzen
-        else:
-            balioa = _aberastasuna(e.oinak[j - 1].lerroa, e.oinak[j].lerroa)
-            aberastasunak.append(100 * min(1.0, balioa / _E["aberastasun_gehienezkoa"]))
+    for i in range(len(e.oinak)):
+        for j in range(i + 1, len(e.oinak)):
+            if (i, j) in potoak:
+                aberastasunak.append(0.0)  # errima errepikatua ez da saritzen
+            else:  # errimatzen ez badute, 0
+                balioa = _aberastasuna(e.oinak[i].lerroa, e.oinak[j].lerroa)
+                aberastasunak.append(100 * min(1.0, balioa / _E["aberastasun_gehienezkoa"]))
     aberastasuna_p = _batez_bestekoa(aberastasunak)
 
     etenak = [l.etena for l in lerroak if l.etena is not None]
@@ -148,13 +156,18 @@ def ebaluatu(bertsoa: str, izena: str, *, h: str = "isila", zorrotza: bool = Fal
             pisuak += _PISUAK[dim]
     oinarria = haztatua / pisuak
 
+    akats_kopurua = d.akats_kopurua
     poto_kopurua = _poto_kopurua(e.potoak)
     puntuazioa = oinarria
+    for _ in range(akats_kopurua):
+        puntuazioa *= _E["akats_faktorea"]
     for _ in range(poto_kopurua):
         puntuazioa *= _E["poto_faktorea"]
+    if not d.ondo:  # bermea: akats formala duen bertsoak ez du inoiz saria = 1 lortzen
+        puntuazioa = min(puntuazioa, _E["ondo_gabeko_muga"])
 
     return Ebaluazioa(d.ondo, puntuazioa, neurria_p, errima_p, naturaltasuna_p, aberastasuna_p, etena_p,
-                      poto_kopurua, list(e.potoak), d.kostua, d.akatsak, d.oharrak, lerroak, d)
+                      akats_kopurua, poto_kopurua, list(e.potoak), d.kostua, d.akatsak, d.oharrak, lerroak, d)
 
 
 @dataclass
@@ -169,10 +182,12 @@ def _normalizatu(testua: str) -> str:
 
 
 def sailkatu(hautagaiak: list[str], izena: str, *, top_k: int | None = None, ondo_bakarrik: bool = False,
-             errepikatuak_kendu: bool = False, h: str = "isila", zorrotza: bool = False) -> list[Hautagaia]:
+             errepikatuak_kendu: bool = False, ondo_lehenetsi: bool = True, h: str = "isila",
+             zorrotza: bool = False) -> list[Hautagaia]:
     """Hautagai-bertsoak ebaluatu eta ordenatu (onenetik txarrenera), modu egonkor eta deterministan.
 
-    Berdinketan: poto gutxiago, naturaltasun handiagoa, aberastasun handiagoa, kostu txikiagoa,
+    `ondo_lehenetsi` (lehenetsia): bertso formalki zuzenak lehenengo; ordenari bakarrik eragiten dio,
+    ez puntuazioari. Ondoren puntuazio handiagoa; berdinketan: poto gutxiago, naturaltasun handiagoa, aberastasun handiagoa, kostu txikiagoa,
     jatorrizko ordena.
     """
     emaitzak: list[Hautagaia] = []
@@ -187,7 +202,7 @@ def sailkatu(hautagaiak: list[str], izena: str, *, top_k: int | None = None, ond
         if ondo_bakarrik and not ev.ondo:
             continue
         emaitzak.append(Hautagaia(testua, i, ev))
-    emaitzak.sort(key=lambda x: (-x.ebaluazioa.puntuazioa, x.ebaluazioa.poto_kopurua,
+    emaitzak.sort(key=lambda x: (ondo_lehenetsi and not x.ebaluazioa.ondo, -x.ebaluazioa.puntuazioa, x.ebaluazioa.poto_kopurua,
                                  -x.ebaluazioa.naturaltasuna, -x.ebaluazioa.aberastasuna,
                                  x.ebaluazioa.kostua, x.indizea))
     return emaitzak if top_k is None else emaitzak[:top_k]

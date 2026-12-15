@@ -23,6 +23,16 @@ export interface Lerroa {
   aukera: Aukera | null; // null = ezin da helburura iritsi
 }
 
+export type AkatsMota = "lerro_kopurua" | "silabak" | "zenbakiak" | "puskatuta" | "errima" | "gatazka" | "potoa";
+
+export interface Akatsa {
+  mota: AkatsMota;
+  lerroak: number[]; // 1etik hasita; lerro_kopurua-n hutsik
+  mezua: string;
+}
+
+const LERRO_AKATSAK: ReadonlySet<AkatsMota> = new Set(["silabak", "zenbakiak", "puskatuta"]);
+
 export interface Diagnosia {
   neurria: string;
   ondo: boolean;
@@ -31,6 +41,23 @@ export interface Diagnosia {
   kostua: number; // erabilitako lizentziak (sinalefak…)
   akatsak: string[];
   oharrak: string[]; // abisuak: ez dute `ondo` aldatzen
+  akatsEgituratuak: Akatsa[];
+  /** Akats formalak, potoak kanpo: lerro bakoitzak akats bakarra (mezu eratorriak ez dira bikoizten). */
+  akatsKopurua: number;
+}
+
+/** i. lerroak (1etik) akats formalen bat du (silabak, zenbakiak, puskatuta)? */
+export function lerroAkatsa(d: Diagnosia, i: number): boolean {
+  return d.akatsEgituratuak.some((a) => LERRO_AKATSAK.has(a.mota) && a.lerroak.length === 1 && a.lerroak[0] === i);
+}
+
+function akatsKopurua(akatsak: Akatsa[]): number {
+  const gakoak = new Set<string>();
+  for (const a of akatsak) {
+    if (a.mota === "potoa") continue;
+    gakoak.add(JSON.stringify([LERRO_AKATSAK.has(a.mota) ? "lerroa" : a.mota, a.lerroak]));
+  }
+  return gakoak.size;
 }
 
 /** 'zortziko txikia', 'hamarreko handia', '6 puntuko handia'… → [puntuak, [luzea, laburra]]. */
@@ -62,32 +89,51 @@ export function etenaDago(testua: string, ezkerra: number, eskuina: number, auke
 export function neurria(bertsoa: string, izena: string, aukerak: SilabakAukerak = {}): Diagnosia {
   const [puntuak, [luzea, laburra]] = moldea(izena);
   const testuak = bertsoa.trim().split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-  const akatsak: string[] = [];
+  const akatsak: Akatsa[] = [];
   const oharrak: string[] = [];
-  if (testuak.length !== 2 * puntuak) akatsak.push(`${2 * puntuak} lerro behar dira, ${testuak.length} daude`);
+  const gehitu = (mota: AkatsMota, lerroak: number[], mezua: string) => akatsak.push({ mota, lerroak, mezua });
+  if (testuak.length !== 2 * puntuak)
+    gehitu("lerro_kopurua", [], `${2 * puntuak} lerro behar dira, ${testuak.length} daude`);
 
   const lerroak: Lerroa[] = testuak.map((testua, i) => {
     const helburua = i % 2 === 0 ? luzea : laburra;
     const n = silabak(testua, aukerak);
     const aukera = n.lortu(helburua);
-    if (!aukera) akatsak.push(`${i + 1}. lerroa: ${helburua} silaba behar, ${n.gutxienez}–${n.gehienez} ditu`);
-    if (aukera && helburua === 10 && !etenaDago(testua, 5, 5, aukerak))
+    const zenbakiak = /\d/.test(testua);
+    // zenbakiak: ezin da neurtu; behin-behineko kontaketak ez du akats gehigarririk sortzen
+    if (zenbakiak) gehitu("zenbakiak", [i + 1], `${i + 1}. lerroa: zenbakiak letraz idatzi behar dira`);
+    else if (!aukera)
+      gehitu("silabak", [i + 1], `${i + 1}. lerroa: ${helburua} silaba behar, ${n.gutxienez}–${n.gehienez} ditu`);
+    if (aukera && !zenbakiak && helburua === 10 && !etenaDago(testua, 5, 5, aukerak))
       oharrak.push(`${i + 1}. lerroa: ez dago etenik 5/5 (hitz baten erdian)`);
-    for (const o of n.oharrak) oharrak.push(`${i + 1}. lerroa: ${o}`); // adib. zenbakiak
-    if (testua.endsWith("-")) akatsak.push(`${i + 1}. lerroa: hitza puskatuta lerro-amaieran (3.9)`);
+    for (const o of n.oharrak) if (!(zenbakiak && o.startsWith("zenbakiak"))) oharrak.push(`${i + 1}. lerroa: ${o}`);
+    if (testua.endsWith("-")) gehitu("puskatuta", [i + 1], `${i + 1}. lerroa: hitza puskatuta lerro-amaieran (3.9)`);
     return { testua, helburua, neurketa: n, aukera };
   });
 
   const errima = errimak(testuak.filter((_, i) => i % 2 === 1));
-  for (const j of errima.okerrak) akatsak.push(`${2 * j + 2}. lerroa: ez du errimatzen (${errima.oinak[j].hitza})`);
+  for (const j of errima.okerrak)
+    gehitu("errima", [2 * j + 2], `${2 * j + 2}. lerroa: ez du errimatzen (${errima.oinak[j].hitza})`);
   for (const [a, b] of errima.gatazkak)
-    akatsak.push(
+    gehitu(
+      "gatazka",
+      [2 * a + 2, 2 * b + 2],
       `${2 * a + 2}. eta ${2 * b + 2}. lerroek ez dute elkarrekin errimatzen ` +
         `(${errima.oinak[a].hitza} / ${errima.oinak[b].hitza})`,
     );
   for (const [a, b] of errima.potoak)
-    akatsak.push(`poto posiblea: ${errima.oinak[a].hitza} (${2 * a + 2}. eta ${2 * b + 2}. lerroak)`);
+    gehitu("potoa", [2 * a + 2, 2 * b + 2], `poto posiblea: ${errima.oinak[a].hitza} (${2 * a + 2}. eta ${2 * b + 2}. lerroak)`);
 
   const kostua = lerroak.reduce((s, l) => s + (l.aukera ? l.aukera.kostua : 0), 0);
-  return { neurria: izena, ondo: akatsak.length === 0, lerroak, errima, kostua, akatsak, oharrak };
+  return {
+    neurria: izena,
+    ondo: akatsak.length === 0,
+    lerroak,
+    errima,
+    kostua,
+    akatsak: akatsak.map((a) => a.mezua),
+    oharrak,
+    akatsEgituratuak: akatsak,
+    akatsKopurua: akatsKopurua(akatsak),
+  };
 }

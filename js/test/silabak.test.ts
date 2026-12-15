@@ -11,6 +11,8 @@ describe("fixtures", () => {
       const n = silabak(k.testua, { h: k.h, zorrotza: k.zorrotza });
       expect(n.naturala).toBe(k.naturala);
       expect(n.gutxienez).toBe(k.gutxienez);
+      for (const [helburua, etiketak] of Object.entries(k.lortu ?? {}))
+        expect(n.lortu(Number(helburua))!.batuak.map((l) => l.etiketa)).toEqual(etiketak);
     },
   );
 });

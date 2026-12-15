@@ -30,6 +30,13 @@ class Lerroa:
 
 
 @dataclass
+class Akatsa:
+    mota: str  # lerro_kopurua | silabak | zenbakiak | puskatuta | errima | gatazka | potoa
+    lerroak: tuple[int, ...]  # 1etik hasita; lerro_kopurua-n hutsik
+    mezua: str
+
+
+@dataclass
 class Diagnosia:
     neurria: str
     ondo: bool
@@ -38,6 +45,21 @@ class Diagnosia:
     kostua: int  # erabilitako lizentziak (sinalefak…)
     akatsak: list[str] = field(default_factory=list)
     oharrak: list[str] = field(default_factory=list)  # abisuak: ez dute `ondo` aldatzen
+    akats_egituratuak: list[Akatsa] = field(default_factory=list)
+
+    @property
+    def akats_kopurua(self) -> int:
+        """Akats formalak, potoak kanpo: lerro bakoitzak akats bakarra (mezu eratorriak ez dira bikoizten)."""
+        gakoak = {("lerroa", a.lerroak) if a.mota in _LERRO_AKATSAK else (a.mota, a.lerroak)
+                  for a in self.akats_egituratuak if a.mota != "potoa"}
+        return len(gakoak)
+
+    def lerro_akatsa(self, i: int) -> bool:
+        """i. lerroak (1etik) akats formalen bat du (silabak, zenbakiak, puskatuta)?"""
+        return any(a.mota in _LERRO_AKATSAK and a.lerroak == (i,) for a in self.akats_egituratuak)
+
+
+_LERRO_AKATSAK = ("silabak", "zenbakiak", "puskatuta")
 
 
 def _moldea(izena: str) -> tuple[int, tuple[int, int]]:
@@ -67,9 +89,10 @@ def neurria(bertsoa: str, izena: str, *, h: str = "isila", zorrotza: bool = Fals
     """Bertsoa (lerro bat lerro-erdi bakoitzeko) `izena` neurrian dagoen egiaztatu."""
     puntuak, (luzea, laburra) = _moldea(izena)
     testuak = [l.strip() for l in bertsoa.strip().splitlines() if l.strip()]
-    akatsak, oharrak = [], []
+    akatsak: list[Akatsa] = []
+    oharrak: list[str] = []
     if len(testuak) != 2 * puntuak:
-        akatsak.append(f"{2 * puntuak} lerro behar dira, {len(testuak)} daude")
+        akatsak.append(Akatsa("lerro_kopurua", (), f"{2 * puntuak} lerro behar dira, {len(testuak)} daude"))
 
     lerroak = []
     for i, testua in enumerate(testuak):
@@ -77,22 +100,29 @@ def neurria(bertsoa: str, izena: str, *, h: str = "isila", zorrotza: bool = Fals
         n = silabak(testua, h=h, zorrotza=zorrotza)
         aukera = n.lortu(helburua)
         lerroak.append(Lerroa(testua, helburua, n, aukera))
-        if aukera is None:
-            akatsak.append(f"{i + 1}. lerroa: {helburua} silaba behar, {n.gutxienez}–{n.gehienez} ditu")
-        if aukera and helburua == 10 and not _etena_dago(testua, 5, 5, h=h, zorrotza=zorrotza):
+        zenbakiak = bool(re.search(r"\d", testua))
+        if zenbakiak:  # ezin da neurtu: behin-behineko kontaketak ez du akats gehigarririk sortzen
+            akatsak.append(Akatsa("zenbakiak", (i + 1,), f"{i + 1}. lerroa: zenbakiak letraz idatzi behar dira"))
+        elif aukera is None:
+            akatsak.append(Akatsa("silabak", (i + 1,),
+                                  f"{i + 1}. lerroa: {helburua} silaba behar, {n.gutxienez}–{n.gehienez} ditu"))
+        if aukera and not zenbakiak and helburua == 10 and not _etena_dago(testua, 5, 5, h=h, zorrotza=zorrotza):
             oharrak.append(f"{i + 1}. lerroa: ez dago etenik 5/5 (hitz baten erdian)")
-        oharrak += [f"{i + 1}. lerroa: {o}" for o in n.oharrak]  # adib. zenbakiak
+        oharrak += [f"{i + 1}. lerroa: {o}" for o in n.oharrak if not (zenbakiak and o.startswith("zenbakiak"))]
         if testua.endswith("-"):
-            akatsak.append(f"{i + 1}. lerroa: hitza puskatuta lerro-amaieran (3.9)")
+            akatsak.append(Akatsa("puskatuta", (i + 1,), f"{i + 1}. lerroa: hitza puskatuta lerro-amaieran (3.9)"))
 
     errima = errimak(testuak[1::2])
     for j in errima.okerrak:
-        akatsak.append(f"{2 * j + 2}. lerroa: ez du errimatzen ({errima.oinak[j].hitza})")
+        akatsak.append(Akatsa("errima", (2 * j + 2,),
+                              f"{2 * j + 2}. lerroa: ez du errimatzen ({errima.oinak[j].hitza})"))
     for a, b in errima.gatazkak:
-        akatsak.append(f"{2 * a + 2}. eta {2 * b + 2}. lerroek ez dute elkarrekin errimatzen "
-                       f"({errima.oinak[a].hitza} / {errima.oinak[b].hitza})")
+        akatsak.append(Akatsa("gatazka", (2 * a + 2, 2 * b + 2),
+                              f"{2 * a + 2}. eta {2 * b + 2}. lerroek ez dute elkarrekin errimatzen "
+                              f"({errima.oinak[a].hitza} / {errima.oinak[b].hitza})"))
     for a, b in errima.potoak:
-        akatsak.append(f"poto posiblea: {errima.oinak[a].hitza} ({2 * a + 2}. eta {2 * b + 2}. lerroak)")
+        akatsak.append(Akatsa("potoa", (2 * a + 2, 2 * b + 2),
+                              f"poto posiblea: {errima.oinak[a].hitza} ({2 * a + 2}. eta {2 * b + 2}. lerroak)"))
 
     kostua = sum(l.aukera.kostua for l in lerroak if l.aukera)
-    return Diagnosia(izena, not akatsak, lerroak, errima, kostua, akatsak, oharrak)
+    return Diagnosia(izena, not akatsak, lerroak, errima, kostua, [a.mezua for a in akatsak], oharrak, akatsak)

@@ -24,6 +24,9 @@ _DIPTONGOAK = set(_ARAUAK["diptongoak"])
 _GORANZKOAK = set(_ARAUAK["goranzko_diptongoak"])
 _IGOERAK = set(_ARAUAK["ahozko_igoerak"])
 _KOSTUAK = _ARAUAK["kostuak"]
+# Lizentzia bakoitzaren naturaltasun-zigorra, pilaketa barne (berdinketak hausteko)
+_ZIGORRA = {mota: z + _ARAUAK["ebaluazioa"]["pilaketa_zigorra"]
+            for mota, z in _ARAUAK["ebaluazioa"]["lizentzia_zigorrak"].items()}
 
 
 def _hiato_mota(bikotea: str) -> str | None:
@@ -128,18 +131,26 @@ def silabak(lerroa: str, *, h: str = "isila", zorrotza: bool = False) -> Neurket
             if hitza[-1] in _BOKALAK and hasiera and hasiera[0] in _BOKALAK:
                 loturak.append(Lotura("sinalefa", _KOSTUAK["sinalefa"], f"{hitza}‿{hurrengoa}"))
 
-    # Batze-kopuru bakoitzerako aukerarik merkeena: lotura bakoitza batu ala bereizi
-    onenak: dict[int, tuple[int, tuple[Lotura, ...], tuple[Lotura, ...]]] = {0: (0, (), ())}
+    # Batze-kopuru bakoitzerako aukerarik onena: lotura bakoitza batu ala bereizi.
+    # Irizpideak: (1) kostu metriko txikiena, (2) naturaltasun-zigor txikiena (ebaluazioaren pisuak;
+    # lizentzia bakoitzak bere zigorra + pilaketa-zigorra, gehigarria), (3) lizentzia gutxien,
+    # (4) ordena determinista (lehenengoa).
+    _Egoera = tuple[int, float, int, tuple[Lotura, ...], tuple[Lotura, ...]]
+    onenak: dict[int, _Egoera] = {0: (0, 0.0, 0, (), ())}
     for lotura in loturak:
-        berriak: dict[int, tuple[int, tuple[Lotura, ...], tuple[Lotura, ...]]] = {}
-        for batuak, (kostua, zein, hautsiak) in onenak.items():
-            batu = (kostua + lotura.kostua, zein + ((lotura,) if lotura.mota != "diptongoa" else ()), hautsiak)
-            bereizi = (kostua + lotura.banatze_kostua, zein,
-                       hautsiak + ((lotura,) if lotura.mota == "diptongoa" else ()))
+        berriak: dict[int, _Egoera] = {}
+        for batuak, (kostua, zigorra, kop, zein, hautsiak) in onenak.items():
+            if lotura.mota == "diptongoa":
+                batu = (kostua + lotura.kostua, zigorra, kop, zein, hautsiak)
+                bereizi = (kostua + lotura.banatze_kostua, zigorra + _ZIGORRA["diptongo_haustea"], kop + 1,
+                           zein, hautsiak + (lotura,))
+            else:
+                batu = (kostua + lotura.kostua, zigorra + _ZIGORRA[lotura.mota], kop + 1, zein + (lotura,), hautsiak)
+                bereizi = (kostua + lotura.banatze_kostua, zigorra, kop, zein, hautsiak)
             for n, hautagaia in ((batuak + 1, batu), (batuak, bereizi)):
-                if n not in berriak or hautagaia[0] < berriak[n][0]:
+                if n not in berriak or hautagaia[:3] < berriak[n][:3]:
                     berriak[n] = hautagaia
         onenak = berriak
 
-    aukerak = {oinarria - n: Aukera(oinarria - n, k, z, h_) for n, (k, z, h_) in onenak.items()}
+    aukerak = {oinarria - n: Aukera(oinarria - n, k, z, h_) for n, (k, _z, _l, z, h_) in onenak.items()}
     return Neurketa(lerroa, loturak, aukerak, oharrak)

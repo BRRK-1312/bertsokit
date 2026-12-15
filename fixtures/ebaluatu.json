@@ -7,12 +7,13 @@
       "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu\nkalera irten eta\nlanera naiz sartu\nBidean lagun batek\nagur bat botatu\neguna hasi da ta\npozez dut kantatu",
       "espero": {
         "ondo": true,
-        "puntuazioa": 97.36842105263158,
+        "puntuazioa": 94.73684210526316,
         "neurria": 100.0,
         "errima": 100.0,
         "naturaltasuna": 100.0,
-        "aberastasuna": 83.33333333333333,
+        "aberastasuna": 66.66666666666667,
         "etena": null,
+        "akats_kopurua": 0,
         "poto_kopurua": 0,
         "kostua": 0,
         "lerroak": [
@@ -81,12 +82,13 @@
       "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu\nkalera irten naiz eta\nlanera naiz sartu\nBidean lagun batek\nagur bat botatu\neguna hasi da ta\npozez dut kantatu",
       "espero": {
         "ondo": true,
-        "puntuazioa": 96.92982456140352,
+        "puntuazioa": 94.2982456140351,
         "neurria": 100.0,
         "errima": 100.0,
         "naturaltasuna": 97.91666666666667,
-        "aberastasuna": 83.33333333333333,
+        "aberastasuna": 66.66666666666667,
         "etena": null,
+        "akats_kopurua": 0,
         "poto_kopurua": 0,
         "kostua": 1,
         "lerroak": [
@@ -157,12 +159,13 @@
       "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu\nkalera irten eta\nlanera naiz sartu\nBidean lagun batek\nagur bat botatu\neguna hasi da ta\nkafea dut hartu",
       "espero": {
         "ondo": false,
-        "puntuazioa": 66.3157894736842,
+        "puntuazioa": 65.39473684210526,
         "neurria": 100.0,
         "errima": 100.0,
         "naturaltasuna": 100.0,
-        "aberastasuna": 66.66666666666667,
+        "aberastasuna": 58.333333333333336,
         "etena": null,
+        "akats_kopurua": 0,
         "poto_kopurua": 1,
         "kostua": 0,
         "lerroak": [
@@ -231,12 +234,13 @@
       "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu\nkalera irten eta\nkafea dut hartu\nBidean lagun batek\nagur bat botatu\neguna hasi da ta\nkafea dut hartu",
       "espero": {
         "ondo": false,
-        "puntuazioa": 43.84210526315789,
+        "puntuazioa": 43.19736842105263,
         "neurria": 100.0,
         "errima": 100.0,
         "naturaltasuna": 100.0,
-        "aberastasuna": 33.333333333333336,
+        "aberastasuna": 25.0,
         "etena": null,
+        "akats_kopurua": 0,
         "poto_kopurua": 2,
         "kostua": 0,
         "lerroak": [
@@ -305,12 +309,13 @@
       "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu\nkalera atera naiz eta\nlanera naiz sartu\nBidean lagun batek\nagurtu ninduen\neguna hasi da ta\npozez dut kantatu",
       "espero": {
         "ondo": false,
-        "puntuazioa": 77.63157894736842,
+        "puntuazioa": 56.088815789473685,
         "neurria": 87.5,
         "errima": 75.0,
         "naturaltasuna": 100.0,
         "aberastasuna": 33.333333333333336,
         "etena": null,
+        "akats_kopurua": 2,
         "poto_kopurua": 0,
         "kostua": 0,
         "lerroak": [
@@ -379,12 +384,13 @@
       "bertsoa": "gaur goizean etxetik irten naiz\nbidean ez dut inor ikusi\nHamaika aldiz egoten zinen\nzuk ere ez ninduzun ikusi",
       "espero": {
         "ondo": false,
-        "puntuazioa": 47.25,
+        "puntuazioa": 34.138124999999995,
         "neurria": 50.0,
         "errima": 100.0,
         "naturaltasuna": 100.0,
         "aberastasuna": 0.0,
         "etena": 50.0,
+        "akats_kopurua": 2,
         "poto_kopurua": 1,
         "kostua": 0,
         "lerroak": [
@@ -425,12 +431,13 @@
       "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu",
       "espero": {
         "ondo": false,
-        "puntuazioa": 36.8421052631579,
+        "puntuazioa": 31.315789473684212,
         "neurria": 25.0,
         "errima": 25.0,
         "naturaltasuna": 100.0,
         "aberastasuna": 0.0,
         "etena": null,
+        "akats_kopurua": 1,
         "poto_kopurua": 0,
         "kostua": 0,
         "lerroak": [
@@ -463,6 +470,7 @@
         "naturaltasuna": 83.33333333333334,
         "aberastasuna": 100.0,
         "etena": null,
+        "akats_kopurua": 0,
         "poto_kopurua": 0,
         "kostua": 2,
         "lerroak": [
@@ -498,6 +506,266 @@
           }
         ]
       }
+    },
+    {
+      "_oharra": "berrikuslea 3: bosgarren lerro zuzena soberan",
+      "izena": "kopla txikia",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu\nkalera irten eta\nlanera naiz sartu\ngoizean goiz jaiki naiz",
+      "espero": {
+        "ondo": false,
+        "puntuazioa": 79.63157894736842,
+        "neurria": 80.0,
+        "errima": 100.0,
+        "naturaltasuna": 100.0,
+        "aberastasuna": 100.0,
+        "etena": null,
+        "akats_kopurua": 1,
+        "poto_kopurua": 0,
+        "kostua": 0,
+        "lerroak": [
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          }
+        ]
+      }
+    },
+    {
+      "_oharra": "berrikuslea 3: hitza puskatuta (gidoia) silabak ondo",
+      "izena": "kopla txikia",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu-\nkalera irten eta\nlanera naiz sartu",
+      "espero": {
+        "ondo": false,
+        "puntuazioa": 78.28947368421052,
+        "neurria": 75.0,
+        "errima": 100.0,
+        "naturaltasuna": 100.0,
+        "aberastasuna": 100.0,
+        "etena": null,
+        "akats_kopurua": 1,
+        "poto_kopurua": 0,
+        "kostua": 0,
+        "lerroak": [
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": false,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": null,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          }
+        ]
+      }
+    },
+    {
+      "_oharra": "berrikuslea 3: zenbakiak lerroan",
+      "izena": "kopla txikia",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea dut 2 hartu\nkalera irten eta\nlanera naiz sartu",
+      "espero": {
+        "ondo": false,
+        "puntuazioa": 78.28947368421052,
+        "neurria": 75.0,
+        "errima": 100.0,
+        "naturaltasuna": 100.0,
+        "aberastasuna": 100.0,
+        "etena": null,
+        "akats_kopurua": 1,
+        "poto_kopurua": 0,
+        "kostua": 0,
+        "lerroak": [
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": false,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": null,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          }
+        ]
+      }
+    },
+    {
+      "_oharra": "berrikuslea 3: lizentzia naturalena (bidea‿eta, ez bide‿a)",
+      "izena": "kopla txikia",
+      "bertsoa": "bidea eta gero ni\nkafea dut hartu\nkalera irten eta\nlanera naiz sartu",
+      "espero": {
+        "ondo": true,
+        "puntuazioa": 99.12280701754388,
+        "neurria": 100.0,
+        "errima": 100.0,
+        "naturaltasuna": 95.83333333333334,
+        "aberastasuna": 100.0,
+        "etena": null,
+        "akats_kopurua": 0,
+        "poto_kopurua": 0,
+        "kostua": 1,
+        "lerroak": [
+          {
+            "lortua": true,
+            "kostua": 1,
+            "lizentziak": [
+              "sinalefa"
+            ],
+            "naturaltasuna": 83.33333333333334,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          }
+        ]
+      }
+    },
+    {
+      "_oharra": "berrikuslea 3: hartu/sartu/hartu — ez-ondoz ondoko potoak aberastasuna jaisten du",
+      "izena": "3 puntuko txikia",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu\nkalera irten eta\nlanera naiz sartu\nbazkaria jan ondoren\nogia dut hartu",
+      "espero": {
+        "ondo": false,
+        "puntuazioa": 65.7017543859649,
+        "neurria": 100.0,
+        "errima": 100.0,
+        "naturaltasuna": 95.83333333333333,
+        "aberastasuna": 66.66666666666667,
+        "etena": null,
+        "akats_kopurua": 0,
+        "poto_kopurua": 1,
+        "kostua": 1,
+        "lerroak": [
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 1,
+            "lizentziak": [
+              "goranzko_diptongoa"
+            ],
+            "naturaltasuna": 75.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          }
+        ]
+      }
     }
   ],
   "sailkatu": {
@@ -516,8 +784,8 @@
           1,
           3,
           2,
-          4,
-          0
+          0,
+          4
         ]
       },
       {
@@ -527,8 +795,8 @@
         "ordena": [
           1,
           2,
-          4,
-          0
+          0,
+          4
         ]
       },
       {
@@ -548,6 +816,47 @@
         "ordena": [
           1,
           3
+        ]
+      }
+    ]
+  },
+  "sailkatu_ondo": {
+    "_oharra": "berrikuslea 3: zuzenak lehenengo (ondo_lehenetsi); 2. hautagaia zuzena da baina puntuazio txikiagoa du (lau diptongo-hauste)",
+    "izena": "kopla txikia",
+    "hautagaiak": [
+      "Goizean goiz jaiki naiz\nkafea dut hartu\nkalera irten eta\nlanera naiz sartu\ngoizean goiz jaiki naiz",
+      "Goizean goiz jaiki naiz\nkafea dut hartu-\nkalera irten eta\nlanera naiz sartu",
+      "gaur bai lagunekin\ngaur ez nindoan\nbeira hau etxera\nlau aldiz esan",
+      "Goizean goiz jaiki naiz\nkafea dut hartu\nkalera irten eta\nlanera naiz sartu"
+    ],
+    "kasuak": [
+      {
+        "aukerak": {},
+        "ordena": [
+          3,
+          2,
+          0,
+          1
+        ]
+      },
+      {
+        "aukerak": {
+          "ondo_lehenetsi": false
+        },
+        "ordena": [
+          3,
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "aukerak": {
+          "ondo_bakarrik": true
+        },
+        "ordena": [
+          3,
+          2
         ]
       }
     ]

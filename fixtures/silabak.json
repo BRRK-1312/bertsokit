@@ -164,5 +164,16 @@
     "testua": "",
     "naturala": 0,
     "gutxienez": 0
+  },
+  {
+    "testua": "bidea eta gero ni",
+    "naturala": 8,
+    "gutxienez": 6,
+    "lortu": {
+      "7": [
+        "bidea‿eta"
+      ]
+    },
+    "_oharra": "kostu bera (1): lizentzia naturalena (sinalefa 0,5 < ahozko igoera 0,75) (berrikuslea 3)"
   }
 ]

@@ -1,5 +1,19 @@
 # Aldaketak
 
+## 0.2.1 — 2026-12-15
+
+Hirugarren kanpo-berrikuspenaren zuzenketak (Python eta TypeScript, emaitza berdinak). Helburua: akats formala duen bertso batek ez du inoiz sari osoa lortzen (*reward hacking*-a saihesteko).
+
+- `ebaluatu()`: akats formal bakoitzak × 0,85 (`akats_faktorea`); lerro bakoitzak akats bakarra zenbatzen du, eta potoak ez dira berriz zenbatzen. `ondo` ez bada, puntuazioa ≤ 99 (`ondo_gabeko_muga`), beraz `saria` < 1. Eremu berria: `akats_kopurua`.
+- `ebaluatu()`: neurriak egitura ere kontuan hartzen du (espero diren lerroak / max(espero, jasoak)): lerro bat soberan izateak zigortzen du. Hitz puskatua edo zifrak dituen lerroa ez da zuzentzat hartzen.
+- `ebaluatu()`: aberastasuna oin-bikote **guztien** gainean, ordenarekiko independentea; potoa diren edo errimatzen ez duten bikoteek 0 (lehen, ez-ondoz ondoko potoak aberastasuna 100ean uzten zuen).
+- `neurria()`: zifrak dituen lerroa **akatsa** da ("N. lerroa: zenbakiak letraz idatzi behar dira"), lerro bakoitzeko bat, silaba-akats eratorririk gabe. `silabak()`-ek abisua ematen jarraitzen du.
+- `neurria()`: akats egituratuak (`akats_egituratuak`: mota, lerroak, mezua) eta `akats_kopurua`; `Akatsa` esportatuta.
+- `sailkatu()`: `ondo_lehenetsi=True` (lehenetsia): zuzenak lehenengo; ordenari bakarrik eragiten dio, ez puntuazioari.
+- `silabak()`: kostu bereko aukeren artean, naturalena hautatzen da (naturaltasun-zigor txikiena, gero lizentzia gutxien, gero ordena): *bidea eta gero ni* → *bidea‿eta* (sinalefa), ez *bide‿a*. Kopuruak eta kostuak ez dira aldatzen.
+- `arauak.json`: `akats_faktorea` 0,85 eta `ondo_gabeko_muga` 99.
+- `docs/ebaluazioa.md`: zifra eguneratuak, 6. atala (puntuazioen banaketa eta bermea), eta zehaztapenak: "akats argiak beti detektatzen dira" definizioz gertatzen da, eta metrikak mutazio sintetikoen gainekoak dira.
+
 ## 0.2.0 — 2026-12-15
 
 Ebaluazio mailakatua (Python eta TypeScript, emaitza berdinak):

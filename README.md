@@ -35,7 +35,7 @@ d.akatsak     # ['3. lerroa: 7 silaba behar, 8–10 ditu',
               #  'poto posiblea: hartu (2. eta 8. lerroak)']
 d.oharrak     # abisuak, ez akatsak: ['1. lerroa: ez dago etenik 5/5 (hitz baten erdian)', …]
 
-# Ebaluazio mailakatua (0.2.0): bertso-eskolarako eta IArako
+# Ebaluazio mailakatua (0.2.0+): bertso-eskolarako eta IArako
 from bertsokit import ebaluatu, sailkatu
 
 e = ebaluatu(bertsoa, "zortziko txikia")
@@ -43,6 +43,7 @@ e.puntuazioa  # 0–100, adib. 96.9
 e.saria       # 0–1 (IArako saria)
 e.neurria, e.errima, e.naturaltasuna, e.aberastasuna, e.etena   # dimentsioak, 0–100
 e.lerroak[2].lizentziak                                          # ['sinalefa']
+e.akats_kopurua, e.poto_kopurua                                  # akats formalak, potoak
 
 onenak = sailkatu(hautagaiak, "zortziko txikia", top_k=10, ondo_bakarrik=True, errepikatuak_kendu=True)
 onenak[0].testua, onenak[0].ebaluazioa.puntuazioa
@@ -71,15 +72,15 @@ API bera da; izen konposatuak camelCase-n (`errimatzenDute`, `banatzeKostua`) et
 
 | Dimentsioa | Pisua | Zer neurtzen du |
 |---|---|---|
-| neurria | 30 | helburuko silaba-kopurura irits daitezkeen lerroak |
+| neurria | 30 | espero diren lerroetatik zuzenak (helburura irits daitezke, zifrarik eta hitz puskaturik gabe), lerro kopuru handienaren gainean (soberako lerroek ere zigortzen dute) |
 | errima | 30 | erreferentziarekin eta elkarren artean errimatzen duten oinak |
 | naturaltasuna | 20 | lizentzien zigorra lerroko (sinalefa 0,5, bokal berdinak 0,5, goranzko diptongoa 0,75, ea/oa 0,75, diptongo-haustea 2, pilaketa +0,5) |
-| aberastasuna | 15 | ondoz ondoko oinen `aberastasuna()` (4 = 100); potoek 0 |
+| aberastasuna | 15 | oin-bikote guztien `aberastasuna()` (4 = 100), ordenarekiko independentea; potoek eta errimatzen ez dutenek 0 |
 | etena | 5 | 10eko lerroetan 5/5 etena (ez badago 10eko lerrorik, pisuak berrnormalizatzen dira) |
 
-Potoa zigor bereizia da: puntuazioa × 0,7 errepikapen bakoitzeko (oin bera hiru aldiz = bi errepikapen). Pisu eta zigor guztiak `arauak.json`-en daude ("ebaluazioa"), eta balio esperimentalak dira, bertsolariekin kalibratzeko.
+Akats formal bakoitzak puntuazioa × 0,85 (lerro bakoitzak akats bakarra zenbatzen du; potoak ez dira akats gisa zenbatzen), eta potoak × 0,7 errepikapen bakoitzeko (oin bera hiru aldiz = bi errepikapen). **Bermea**: `ondo` ez bada, puntuazioa ≤ 99, beraz `saria` < 1; akats formala duen bertso batek ez du inoiz sari osoa lortzen. Pisu eta zigor guztiak `arauak.json`-en daude ("ebaluazioa"), eta balio esperimentalak dira, bertsolariekin kalibratzeko.
 
-`sailkatu()`-k hautagaiak ordenatzen ditu (adib. hizkuntza-eredu batek sortuak): `top_k`, `ondo_bakarrik`, `errepikatuak_kendu`. Berdinketan: poto gutxiago, naturaltasun handiagoa, aberastasun handiagoa, kostu txikiagoa, jatorrizko ordena. Ez du inongo IA-eredurik behar.
+`sailkatu()`-k hautagaiak ordenatzen ditu (adib. hizkuntza-eredu batek sortuak): `top_k`, `ondo_bakarrik`, `errepikatuak_kendu`, `ondo_lehenetsi` (lehenetsia `True`: zuzenak lehenengo; ordenari bakarrik eragiten dio, ez puntuazioari). Ondoren puntuazio handiagoa; berdinketan: poto gutxiago, naturaltasun handiagoa, aberastasun handiagoa, kostu txikiagoa, jatorrizko ordena. Ez du inongo IA-eredurik behar.
 
 ## Arauak
 

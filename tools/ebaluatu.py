@@ -18,7 +18,7 @@ import re
 import sys
 from contextlib import contextmanager
 
-from bertsokit import errima, neurria, silabak
+from bertsokit import ebaluatu, errima, neurria, silabak
 from bertsokit.silabak import _garbitu
 
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
@@ -305,6 +305,30 @@ def main(kalibrazioa: str, independentea: str) -> None:
     print("\n\"Akats argia\": ezin da helburura iritsi inolako lizentziarekin (beti detektatzen da). "
           "\"Kostu bera edo txikiagoa\": mutazioak ez du lerroa okertzen (adib. jatorrizkoak sinalefa behar zuen eta "
           "orain ez); ez da benetako akats bat.")
+
+    # 6. ebaluatu(): puntuazioen banaketa eta bermea (saria < 1 ondo ez bada)
+    print("\n## 6. ebaluatu(): puntuazioen banaketa\n")
+    egiturazkoak = []  # berrikuslea 3: lerro bat soberan, hitza puskatuta, zenbakiak
+    for izena, testua in oinarria:
+        lerroak = testua.splitlines()
+        j = rng.randrange(len(lerroak))
+        egiturazkoak += [(izena, "\n".join(lerroak + [lerroak[0]])),
+                         (izena, "\n".join(lerroak[:j] + [lerroak[j] + "-"] + lerroak[j + 1:])),
+                         (izena, "\n".join(lerroak[:j] + [lerroak[j] + " 7"] + lerroak[j + 1:]))]
+    multzoak = {
+        "jatorrizkoak, ondo": [e for e in (ebaluatu(t, i) for i, t in ind) if e.ondo],
+        "jatorrizkoak, ez ondo": [e for e in (ebaluatu(t, i) for i, t in ind) if not e.ondo],
+        "akats txertatuak (2. atala)": [ebaluatu(t, i) for _, i, t, _ in mutazioak],
+        "egiturazkoak (lerroa soberan, -, zifrak)": [ebaluatu(t, i) for i, t in egiturazkoak],
+    }
+    print("| Multzoa | Kasuak | ondo | Batez bestekoa | Min. | Max. | ondo ez eta saria = 1 |")
+    print("|---|---|---|---|---|---|---|")
+    for izena, ebak in multzoak.items():
+        p_ = [e.puntuazioa for e in ebak]
+        hutsak = sum(not e.ondo and e.saria >= 1 for e in ebak)
+        print(f"| {izena} | {len(ebak)} | {sum(e.ondo for e in ebak)} | {sum(p_) / len(p_):.1f} | {min(p_):.1f} "
+              f"| {max(p_):.1f} | {hutsak} |")
+    print("\n\"akats txertatuak\" multzoko ondo direnak lizentziek xurgatutako mutazioak dira (2. eta 5. atalak).")
 
 if __name__ == "__main__":
     main(sys.argv[1], sys.argv[2])

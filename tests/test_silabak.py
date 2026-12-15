@@ -14,6 +14,8 @@ def test_fixtures(kasua):
     n = silabak(kasua["testua"], **aukerak)
     assert n.naturala == kasua["naturala"]
     assert n.gutxienez == kasua["gutxienez"]
+    for helburua, etiketak in kasua.get("lortu", {}).items():
+        assert [l.etiketa for l in n.lortu(int(helburua)).batuak] == etiketak
 
 
 def test_lortu_ematen_du_sinalefa_merkeena():

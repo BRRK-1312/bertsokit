@@ -11,6 +11,7 @@ it.each((F.kasuak as any[]).map((k) => [k._oharra ?? "ondo", k]))("%s", (_, k) =
   if ("kostua" in k) expect(d.kostua).toBe(k.kostua);
   if ("akatsak" in k) expect(d.akatsak).toEqual(k.akatsak);
   if ("oharrak" in k) expect(d.oharrak).toEqual(k.oharrak);
+  if ("akats_kopurua" in k) expect(d.akatsKopurua).toBe(k.akats_kopurua);
 });
 
 it.each([
