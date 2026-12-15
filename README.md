@@ -133,6 +133,33 @@ aberastasun_doitua("etxea", "jatetxea")
 
 Datuen lizentzia **CC BY-SA 4.0** da (Hermit Dave, FrequencyWords); hiztegi eratorriak aitortza, iturria eta aldaketak `metadatuak`-en gordetzen ditu, eta ez da bertsokit-en paketeetan banatzen. Hiztegi propioak eta pribatuak ere erabil daitezke formatu berarekin.
 
+## Morfologia (0.4.0, esperimentala)
+
+Motor propio arina (MIT, lineaz kanpo, Python eta TS emaitza berdinekin): atzizki bat kendu (deklinabidea, aditz-izena, partizipioa, forma jokatu ohikoenak) eta lema-hautagaiak lema-lexiko batean egiaztatu. Arauak `arauak.json`-en ("morfologia"). Lexikoa kanpokoa da:
+
+```bash
+python tools/lexikoa_prestatu.py   # Open Data Euskadi (CC BY 4.0) → hiztegiak/opendata-euskadi-lexikoa.json (46.890 lema)
+```
+
+```python
+from bertsokit import Lexikoa, morfologia, ahaidetasuna, neurria, errimak_bilatu
+
+lexikoa = Lexikoa.kargatu("hiztegiak/opendata-euskadi-lexikoa.json")
+m = morfologia("etxeetatik", lexikoa)
+m.lema, m.kategoria, m.atzizkiak, m.osagaiak, m.anbiguoa      # 'etxe', 'IZE', ['etatik'], [], False
+morfologia("jatetxea", lexikoa).osagaiak                      # ['jat', 'etxe']
+
+ahaidetasuna("etxea", "jatetxea", lexikoa)
+# Ahaidetasuna(lema_bera=False, osagai_komuna='etxe', atzizki_komuna='a', hitz_elkartua=True,
+#              kointzidentzia_grafikoa=False, poto_posiblea=False, egoera='egiaztatua', barne_errepikapena=True)
+ahaidetasuna("antza", "konfiantza", lexikoa).kointzidentzia_grafikoa   # True: ez da errepikapena
+```
+
+- `egoera="zehaztugabea"`: bietako bat lexikoan ez dago (adib. laguntzaile ez-ohikoak); orduan ez da ezer ondorioztatzen.
+- **`lexikoa=` aukerakoa** `neurria()`, `errimak()`, `aberastasun_doitua()`, `errimak_bilatu()` eta `oinak_sortu()`-n: barne-errepikapena morfologikoa da (lema bera edo baten lema bestearen osagaia; zehaztugabea bada, zigorrik ez), atzizkiak oinarria lexikoan badago bakarrik (*hartzera* bai, *atzera* ez), eta `neurria()`-k abisuak ematen ditu ("lema bera", "osagai komuna"). `ebaluatu()` ez da aldatzen.
+- Ebaluazioa (UD Basque-BDT test, 12.229 izen/izenondo/aditz/adberbio; Open Data Euskadi lexikoa): lema zuzena hautagaien artean **%90,9**, lehena **%86,4** (Apertium: %85,3). BDBn, barne-errepikapen abisuak ahapaldien %18,6tik %2,3ra. Xehetasunak: [docs/ebaluazioa.md](docs/ebaluazioa.md).
+- `tools/apertium_konparatu.py`: Apertium-ekin alderatzeko (GPL, kanpoko tresna; ez da paketean sartzen).
+
 ## Arauak
 
 Bertsozale Elkartearen *Epaitzeko irizpideak* (Txapelketa Nagusia 2017) jarraitzen ditu, BDBko 300 bertsorekin doituta eta EKE eta ahozkoliteratura.eus-en arauekin osatuta:

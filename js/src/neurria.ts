@@ -5,7 +5,8 @@
  * 7/6 (3.1), berdinetan 8/8. Puntu bakoitzaren amaierak errimatu behar du (4.1).
  * Handikoen 10eko lerroek etena dute 5/5; doinuaren araberakoa denez (3.4), abisua da.
  */
-import { type ErrimaEmaitza, errimak } from "./errima.js";
+import { batDatoz, type ErrimaEmaitza, errimak } from "./errima.js";
+import { ahaidetasuna, type Lexikoa } from "./morfologia.js";
 import { type Aukera, type Neurketa, puskatuta, type SilabakAukerak, silabak, zifrakDitu } from "./silabak.js";
 
 const MOLDEAK: Record<string, [number, number]> = { handia: [10, 8], txikia: [7, 6], berdina: [8, 8] };
@@ -86,7 +87,13 @@ export function etenaDago(testua: string, ezkerra: number, eskuina: number, auke
 }
 
 /** Bertsoa (lerro bat lerro-erdi bakoitzeko) `izena` neurrian dagoen egiaztatu. */
-export function neurria(bertsoa: string, izena: string, aukerak: SilabakAukerak = {}): Diagnosia {
+export interface NeurriaAukerak extends SilabakAukerak {
+  /** Aukerakoa (0.4.0): abisu morfologikoak (lema bera, osagai komuna); ez du `ondo` aldatzen. */
+  lexikoa?: Lexikoa | null;
+}
+
+export function neurria(bertsoa: string, izena: string, aukerak: NeurriaAukerak = {}): Diagnosia {
+  const lexikoa = aukerak.lexikoa ?? null;
   const [puntuak, [luzea, laburra]] = moldea(izena);
   const testuak = bertsoa.trim().split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
   const akatsak: Akatsa[] = [];
@@ -111,7 +118,7 @@ export function neurria(bertsoa: string, izena: string, aukerak: SilabakAukerak 
     return { testua, helburua, neurketa: n, aukera };
   });
 
-  const errima = errimak(testuak.filter((_, i) => i % 2 === 1));
+  const errima = errimak(testuak.filter((_, i) => i % 2 === 1), lexikoa);
   for (const j of errima.okerrak)
     gehitu("errima", [2 * j + 2], `${2 * j + 2}. lerroa: ez du errimatzen (${errima.oinak[j].hitza})`);
   for (const [a, b] of errima.gatazkak)
@@ -126,6 +133,18 @@ export function neurria(bertsoa: string, izena: string, aukerak: SilabakAukerak 
   // kalitate-abisua (0.3.1): ez du `ondo` aldatzen
   for (const [atzizkia, kideak] of errima.atzizkiErrepikapenak)
     oharrak.push(`atzizki bera ${kideak.length} oinetan (-${atzizkia}): ${kideak.map((k) => errima.oinak[k].hitza).join(" / ")}`);
+  if (lexikoa) {
+    // abisu morfologikoak (0.4.0): errimatzen duten eta poto ez diren bikoteetan
+    const o = errima.oinak;
+    for (let a = 0; a < o.length; a++)
+      for (let b = a + 1; b < o.length; b++) {
+        if (errima.potoak.some(([x, y]) => x === a && y === b) || !batDatoz(o[a].gakoa, o[b].gakoa)) continue;
+        const ah = ahaidetasuna(o[a].hitza, o[b].hitza, lexikoa);
+        const zein = `${2 * a + 2}. eta ${2 * b + 2}. lerroak`;
+        if (ah.potoPosiblea) oharrak.push(`${zein}: lema bera (${o[a].hitza} / ${o[b].hitza})`);
+        else if (ah.barneErrepikapena) oharrak.push(`${zein}: osagai komuna, -${ah.osagaiKomuna} (${o[a].hitza} / ${o[b].hitza})`);
+      }
+  }
 
   const kostua = lerroak.reduce((s, l) => s + (l.aukera ? l.aukera.kostua : 0), 0);
   return {

@@ -1,5 +1,18 @@
 # Aldaketak
 
+## 0.4.0 — garapenean
+
+Analisi morfologikoa (motor propioa, Python eta TS emaitza berdinekin, lineaz kanpo). `ebaluatu()` ez da aldatzen.
+
+- `Lexikoa` (`kargatu`, `irakurri`, `sortu`, `datuak`): lemak eta kategoriak (IZE, ADJ, ADI, ADB…).
+- `morfologia(hitza, lexikoa)`: analisiak (lema, kategoriak, atzizkia, mota, osagaiak), ordena deterministan; `lema`, `kategoria`, `atzizkiak`, `osagaiak`, `anbiguoa`, `ezaguna`. Arauak `arauak.json`-en ("morfologia"): izen-atzizkiak, aditz-izenak (*-tzea*, *-tea*…), partizipioak (*-ko*, *-go*, *-ta*, *-dako*), aditz-erroak eta forma jokatu ohikoenak (zerrenda itxia).
+- `osagaiak(lema, lexikoa)`: hitz elkartuak (aurrea + osagai nagusia; izena edo izenondoa).
+- `ahaidetasuna(a, b, lexikoa)`: lema bera, osagai komuna, atzizki komuna, kointzidentzia grafikoa, poto posiblea, `barne_errepikapena` eta `egoera` (egiaztatua / zehaztugabea).
+- `lexikoa=` aukerakoa `neurria()`, `errimak()`, `aberastasun_doitua()`, `errimak_bilatu()` eta `oinak_sortu()`-n: barne-errepikapena morfologikoa, atzizkiak oinarria lexikoan badago, eta `neurria()`-n abisuak (lema bera, osagai komuna).
+- `tools/lexikoa_prestatu.py`: Open Data Euskadi-ko lexikoak (CC BY 4.0) → 46.890 lema, aitortzarekin; biltegitik kanpo.
+- `tools/apertium_konparatu.py`: Apertium-ekin alderaketa (GPL, kanpoko tresna).
+- Ebaluazioa (UD Basque-BDT): lema hautagaietan %90,9, lehena %86,4; Apertium %85,3; biak %95,3. BDBn barne-errepikapen abisuak %18,6 → %2,3.
+
 ## 0.3.1 — garapenean
 
 Errimaren kalitatea (esperimentala, `arauak.json` → `errima_kalitatea`). Irizpideak 4.3: atzizkiak eta hitz-elkarketa errima-baliabide onartuak dira, beraz ez dira akatsak: `ondo` ez da aldatzen.

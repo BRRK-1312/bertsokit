@@ -1,4 +1,4 @@
-# Ebaluazioa — bertsokit 0.3.1
+# Ebaluazioa — bertsokit 0.4.0
 
 2026-12-15. Script-a: `tools/ebaluatu.py`. Corpusa ez dago biltegian (BDB, Bertsozaleren baimenarekin); erreproduzitzeko, jaitsi bi lagin `tools/bdb_bildu.py`-rekin (ikus beherago).
 
@@ -129,12 +129,37 @@ Atalase zorrotzenarekin ere, gehienak kasualitatezkoak dira. Ondorioa: testutik 
 
 Atzizki-zerrenda zabaldu da FrequencyWords-en ohikoenak zirenekin: *-tzea*, *-aritza*, *-laritza*, *-etaraino* (*-alak* atzeratuta). BDBn *-tzea* da orain ohikoena (12 ahapaldi). Taulako zifrak zerrenda berriarekin daude.
 
+## 8. Morfologia (0.4.0)
+
+Erreferentzia: UD Basque-BDT (IXA, UPV/EHU; CC BY-NC-SA 3.0, ebaluaziorako bakarrik). Izen, izenondo, aditz eta adberbio alfabetikoak. Lexikoa: Open Data Euskadi (46.890 lema, UDtik independentea). "Hautagaietan": erreferentziako lema analisien artean dago; "lehena": hautatutako analisiarena da.
+
+| Kategoria (test) | Kasuak | bertsokit hautagaietan | bertsokit lehena | Apertium hautagaietan | Biak batera |
+|---|---|---|---|---|---|
+| Izena | 5.923 | 93,6% | 88,2% | 82,0% | 95,3% |
+| Izenondoa | 1.369 | 86,8% | 82,1% | 80,9% | 94,3% |
+| Aditza | 3.836 | 87,8% | 84,3% | 91,8% | 95,2% |
+| Adberbioa | 1.101 | 91,9% | 89,3% | 86,3% | 96,9% |
+| **Guztira** | 12.229 | **90,9%** | **86,4%** | 85,3% | 95,3% |
+
+Dev multzoan (11.889): %90,8 / %86,2 / Apertium %85,1 / biak %95,1. Forma jokatuen zerrenda itxia test-eko akatsak ikusita osatu zen; horregatik dev-ean ere neurtu da (emaitza berdina). Lema lexikotik kanpo: %3,3.
+
+### Barne-errepikapena BDBn
+
+| Irizpidea | Abisua duten ahapaldiak (1.373tik) |
+|---|---|
+| Testu-katea (0.3.1, ≥ 4 letra, ≥ 2 silaba) | 256 (%18,6) |
+| Morfologia (0.4.0, Open Data Euskadi) | 31 (%2,3) |
+
+0.3.1eko 327 bikote bakarretatik, morfologiarekin: 14 "benetako" ahaidetasuna. Erdia inguru zuzenak dira (*konponbide / bide*, *helburu / buru*, *gizarte / arte*, *alderdi / erdi*, *aldarte / arte*, *zenuen / nuen* lema bera); beste erdia elkartu faltsuak (*estrategia / egia*, *erretira / tira*, *arrakasta / kasta*, *madarikatua / katua*). Gainerakoak kointzidentzia grafiko gisa (*antza / konfiantza*, *kondena / dena*) edo zehaztugabe gisa (lexikoan ez dagoen hitzen bat) sailkatzen dira. Horregatik abisu eta bilaketa-irizpide gisa bakarrik erabiltzen da, ez `ebaluatu()`-n.
+
 ## Erreproduzitzeko
 
 ```bash
 python tools/bdb_bildu.py --muga 300 --ausaz --irteera corpus/lagina.jsonl
 python tools/bdb_bildu.py --muga 300 --ausaz --baztertu corpus/lagina.jsonl --irteera corpus/independentea.jsonl
 python tools/ebaluatu.py corpus/lagina.jsonl corpus/independentea.jsonl
+python tools/lexikoa_prestatu.py
+python tools/apertium_konparatu.py eu_bdt-ud-test.conllu hiztegiak/opendata-euskadi-lexikoa.json
 ```
 
 Ausazko hazia finkoa da (1312), baina BDBko sitemap-a aldatzen bada laginak ere alda daitezke.

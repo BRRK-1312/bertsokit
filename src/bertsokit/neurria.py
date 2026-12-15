@@ -85,8 +85,11 @@ def _etena_dago(testua: str, ezkerra: int, eskuina: int, **kw) -> bool:
                for k in range(1, len(hitzak)))
 
 
-def neurria(bertsoa: str, izena: str, *, h: str = "isila", zorrotza: bool = False) -> Diagnosia:
-    """Bertsoa (lerro bat lerro-erdi bakoitzeko) `izena` neurrian dagoen egiaztatu."""
+def neurria(bertsoa: str, izena: str, *, h: str = "isila", zorrotza: bool = False, lexikoa=None) -> Diagnosia:
+    """Bertsoa (lerro bat lerro-erdi bakoitzeko) `izena` neurrian dagoen egiaztatu.
+
+    `lexikoa` (aukerakoa, 0.4.0): abisu morfologikoak (lema bera, osagai komuna) eta atzizki-errepikapena
+    morfologikoki egiaztatuta. Ez du `ondo` aldatzen."""
     puntuak, (luzea, laburra) = _moldea(izena)
     testuak = [l.strip() for l in bertsoa.strip().splitlines() if l.strip()]
     akatsak: list[Akatsa] = []
@@ -112,7 +115,7 @@ def neurria(bertsoa: str, izena: str, *, h: str = "isila", zorrotza: bool = Fals
         if _puskatuta(testua):
             akatsak.append(Akatsa("puskatuta", (i + 1,), f"{i + 1}. lerroa: hitza puskatuta lerro-amaieran (3.9)"))
 
-    errima = errimak(testuak[1::2])
+    errima = errimak(testuak[1::2], lexikoa)
     for j in errima.okerrak:
         akatsak.append(Akatsa("errima", (2 * j + 2,),
                               f"{2 * j + 2}. lerroa: ez du errimatzen ({errima.oinak[j].hitza})"))
@@ -126,6 +129,20 @@ def neurria(bertsoa: str, izena: str, *, h: str = "isila", zorrotza: bool = Fals
     for atzizkia, kideak in errima.atzizki_errepikapenak:  # kalitate-abisua (0.3.1): ez du `ondo` aldatzen
         oharrak.append(f"atzizki bera {len(kideak)} oinetan (-{atzizkia}): "
                        + " / ".join(errima.oinak[k].hitza for k in kideak))
+    if lexikoa is not None:  # abisu morfologikoak (0.4.0): errimatzen duten eta poto ez diren bikoteetan
+        from .errima import _bat_datoz
+        from .morfologia import ahaidetasuna
+        o = errima.oinak
+        for a in range(len(o)):
+            for b in range(a + 1, len(o)):
+                if (a, b) in errima.potoak or not _bat_datoz(o[a].gakoa, o[b].gakoa):
+                    continue
+                ah = ahaidetasuna(o[a].hitza, o[b].hitza, lexikoa)
+                lerroak_ = f"{2 * a + 2}. eta {2 * b + 2}. lerroak"
+                if ah.poto_posiblea:
+                    oharrak.append(f"{lerroak_}: lema bera ({o[a].hitza} / {o[b].hitza})")
+                elif ah.barne_errepikapena:
+                    oharrak.append(f"{lerroak_}: osagai komuna, -{ah.osagai_komuna} ({o[a].hitza} / {o[b].hitza})")
 
     kostua = sum(l.aukera.kostua for l in lerroak if l.aukera)
     return Diagnosia(izena, not akatsak, lerroak, errima, kostua, [a.mezua for a in akatsak], oharrak, akatsak)

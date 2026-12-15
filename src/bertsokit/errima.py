@@ -161,8 +161,9 @@ def errimatzen_dute(a: str, b: str) -> bool:
     return _bat_datoz(oina(a).gakoa, oina(b).gakoa)
 
 
-def errimak(lerroak: list[str]) -> ErrimaEmaitza:
-    """Puntu-amaierako lerroek elkarrekin errimatzen duten eta potorik dagoen egiaztatu."""
+def errimak(lerroak: list[str], lexikoa=None) -> ErrimaEmaitza:
+    """Puntu-amaierako lerroek elkarrekin errimatzen duten eta potorik dagoen egiaztatu.
+    `lexikoa` (aukerakoa, 0.4.0): atzizki-errepikapena morfologikoki egiaztatzeko."""
     oinak = [oina(l) for l in lerroak]
     # Erreferentzia: beste oin gehienekin errimatzen duena (bateragarritasuna ez da iragankorra)
     aingura = max(oinak, key=lambda o: sum(_bat_datoz(o.gakoa, x.gakoa) for x in oinak), default=None)
@@ -173,7 +174,7 @@ def errimak(lerroak: list[str]) -> ErrimaEmaitza:
     gatazkak = [(i, j) for i in range(len(oinak)) for j in range(i + 1, len(oinak))
                 if i not in okerrak and j not in okerrak and not _bat_datoz(oinak[i].gakoa, oinak[j].gakoa)]
     return ErrimaEmaitza(oinak, not okerrak and not gatazkak, gakoa, okerrak, potoak, gatazkak,
-                         _atzizki_taldeak([o.hitza for o in oinak]))
+                         _atzizki_taldeak([o.hitza for o in oinak], lexikoa))
 
 
 def aberastasuna(a: str, b: str) -> float:
@@ -234,9 +235,17 @@ def _atzizkia(hitza: str) -> tuple[str, ...]:
     return tuple(a for a in _ATZIZKIAK if len(hitza) > len(a) and hitza.endswith(a))
 
 
-def _atzizki_komuna(a: str, b: str) -> str | None:
-    bb = set(_atzizkia(b))
-    return next((x for x in _atzizkia(a) if x in bb), None)
+def _atzizkiak(hitza: str, lexikoa=None) -> tuple[str, ...]:
+    """Zerrendako atzizkiak; lexikoarekin, oinarria lexikoan dagoenean bakarrik (hartzera bai, atzera ez)."""
+    if lexikoa is None:
+        return _atzizkia(hitza)
+    from .morfologia import oinarria_badago
+    return tuple(a for a in _atzizkia(hitza) if oinarria_badago(hitza, a, lexikoa))
+
+
+def _atzizki_komuna(a: str, b: str, lexikoa=None) -> str | None:
+    bb = set(_atzizkiak(b, lexikoa))
+    return next((x for x in _atzizkiak(a, lexikoa) if x in bb), None)
 
 
 def _atzizki_faktorea(kopurua: int) -> float:
@@ -247,14 +256,22 @@ def _atzizki_faktorea(kopurua: int) -> float:
 _ATZ_FAKTORE_MAX = max(_ATZ_FAKTOREAK[2:] or _ATZ_FAKTOREAK[-1:])
 
 
-def _doitu(a: str, b: str, balioa: float, kopurua: int | None, barnea: bool = True) -> AberastasunDoitua:
+def _doitu(a: str, b: str, balioa: float, kopurua: int | None, barnea: bool = True,
+           lexikoa=None) -> AberastasunDoitua:
     """a, b: oin-hitzak (garbituak); balioa: aberastasun fonetikoa; kopurua: atzizki komuna duten
     oinak multzoan (bikote soil batean 2). None: goi-muga, edozein multzotan (bilaketa mugatzeko).
-    barnea=False: barne-errepikapena ez da aplikatzen (ebaluatu(): analisi morfologikoa arte)."""
+    barnea=False: barne-errepikapena ez da aplikatzen (ebaluatu()). lexikoa (0.4.0): barne-errepikapena
+    morfologikoa (lema bera edo osagaia, ahaidetasuna()); zehaztugabea bada, ez da zigortzen."""
     if a and a == b:
         return AberastasunDoitua(balioa, 0.0, False, None, True, 0.0)
-    barne = barnea and _barne_errepikapena(a, b)
-    atzizkia = _atzizki_komuna(a, b)
+    if not barnea:
+        barne = False
+    elif lexikoa is not None:
+        from .morfologia import ahaidetasuna
+        barne = ahaidetasuna(a, b, lexikoa).barne_errepikapena
+    else:
+        barne = _barne_errepikapena(a, b)
+    atzizkia = _atzizki_komuna(a, b, lexikoa)
     doitua = balioa
     if balioa > 0 and barne:
         doitua = balioa * _BARNE["faktorea"]
@@ -265,28 +282,31 @@ def _doitu(a: str, b: str, balioa: float, kopurua: int | None, barnea: bool = Tr
     return AberastasunDoitua(balioa, doitua, barne, atzizkia, False, doitua / balioa if balioa > 0 else 1.0)
 
 
-def aberastasun_doitua(a: str, b: str) -> AberastasunDoitua:
+def aberastasun_doitua(a: str, b: str, lexikoa=None) -> AberastasunDoitua:
     """Aberastasuna, barne-errepikapena eta atzizki-errepikapena kontuan hartuta (esperimentala).
 
     `aberastasuna()` fonetikoa aldatu gabe dago. Barne-errepikapena (hitz bat bestearen amaieran
     osorik, etxea / jatetxea): guztia × 0,6. Atzizki komuna (-tzera, -arentzat…): atzizkiaren zatia
     bakarrik × faktorea (bikote batean, 2 oin → 0,85); atzizkiaren aurreko bat-etortzeak bere balioa
     gordetzen du. Potoa (oin bera): 0.
+
+    `lexikoa` (0.4.0): barne-errepikapena morfologikoki (etxea / jatetxea bai; antza / konfiantza ez)
+    eta atzizkiak oinarria lexikoan dagoenean bakarrik.
     """
     oa, ob = oina(a), oina(b)
-    return _doitu(oa.hitza, ob.hitza, aberastasuna(a, b), 2)
+    return _doitu(oa.hitza, ob.hitza, aberastasuna(a, b), 2, lexikoa=lexikoa)
 
 
-def _atzizki_taldeak(hitzak: list[str]) -> list[tuple[str, list[int]]]:
+def _atzizki_taldeak(hitzak: list[str], lexikoa=None) -> list[tuple[str, list[int]]]:
     """Atzizki bera duten oinak (≥2), atzizki luzeenetik; multzo bera behin bakarrik."""
     taldeak, ikusiak = [], []
     for a in _ATZIZKIAK:
-        kideak = [i for i, h in enumerate(hitzak) if a in _atzizkia(h)]
+        kideak = [i for i, h in enumerate(hitzak) if a in _atzizkiak(h, lexikoa)]
         if len(kideak) >= 2 and kideak not in ikusiak:
             taldeak.append((a, kideak))
             ikusiak.append(kideak)
     return taldeak
 
 
-def _atzizki_kopurua(hitzak: list[str], atzizkia: str | None) -> int:
-    return sum(atzizkia in _atzizkia(h) for h in hitzak) if atzizkia else 0
+def _atzizki_kopurua(hitzak: list[str], atzizkia: str | None, lexikoa=None) -> int:
+    return sum(atzizkia in _atzizkiak(h, lexikoa) for h in hitzak) if atzizkia else 0

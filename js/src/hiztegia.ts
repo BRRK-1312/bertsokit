@@ -9,6 +9,7 @@
  */
 import { aberastasuna, atzizkiKomuna, atzizkiKopurua, batDatoz, doitu, type Gakoa, oina } from "./errima.js";
 import { moldea } from "./neurria.js";
+import type { Lexikoa } from "./morfologia.js";
 import { garbitu, type Neurketa, silabak as neurtu } from "./silabak.js";
 
 export interface Sarrera {
@@ -177,6 +178,8 @@ export interface ErrimakBilatuAukerak {
   topK?: number | null;
   /** true (lehenetsia): aberastasun doituaren arabera; false: fonetikoaren arabera (alderatzeko). */
   kalitateIragazkia?: boolean;
+  /** Aukerakoa (0.4.0): barne-errepikapena eta atzizkiak morfologikoki. */
+  lexikoa?: Lexikoa | null;
 }
 
 /**
@@ -187,7 +190,7 @@ export interface ErrimakBilatuAukerak {
 export function errimakBilatu(
   hitza: string,
   hiztegia: Hiztegia,
-  { silabak = null, lizentziak = false, aberastasunaMin = 0, topK = null, kalitateIragazkia = true }: ErrimakBilatuAukerak = {},
+  { silabak = null, lizentziak = false, aberastasunaMin = 0, topK = null, kalitateIragazkia = true, lexikoa = null }: ErrimakBilatuAukerak = {},
 ): ErrimaHautagaia[] {
   const o = oina(hitza);
   const emaitzak: ErrimaHautagaia[] = [];
@@ -198,7 +201,7 @@ export function errimakBilatu(
     const ab = aberastasuna(o.hitza, s.hitza);
     if (ab < aberastasunaMin) continue;
     const n = s.neurketa;
-    const dt = doitu(o.hitza, s.hitza, ab, 2);
+    const dt = doitu(o.hitza, s.hitza, ab, 2, true, lexikoa);
     emaitzak.push({
       hitza: s.hitza, maiztasuna: s.maiztasuna, naturala: n.naturala, gutxienez: n.gutxienez, gehienez: n.gehienez,
       kostua: e[0], lizentziak: e[1], aberastasuna: ab, aberastasunDoitua: dt.aberastasunDoitua,
@@ -221,6 +224,8 @@ export interface OinakSortuAukerak {
   hautagaiMuga?: number | null;
   /** true (lehenetsia): aberastasun doituaren arabera; false: fonetikoaren arabera (alderatzeko). */
   kalitateIragazkia?: boolean;
+  /** Aukerakoa (0.4.0): barne-errepikapena eta atzizkiak morfologikoki. */
+  lexikoa?: Lexikoa | null;
 }
 
 type Gakoa5 = [number, number, number, number, string[]];
@@ -245,7 +250,7 @@ function gakoaAlderatu(a: Gakoa5, b: Gakoa5): number {
 export function oinakSortu(
   hitzak: Hiztegia | Iterable<HitzSarrera>,
   neurria: string,
-  { azkenOina = null, silabak = null, lizentziak = false, topK = 10, hautagaiMuga = 200, kalitateIragazkia = true }: OinakSortuAukerak = {},
+  { azkenOina = null, silabak = null, lizentziak = false, topK = 10, hautagaiMuga = 200, kalitateIragazkia = true, lexikoa = null }: OinakSortuAukerak = {},
 ): OinMultzoa[] {
   const hiztegia = hitzak instanceof Hiztegia ? hitzak : Hiztegia.sortu(hitzak);
   const [puntuak, [, laburra]] = moldea(neurria);
@@ -276,7 +281,7 @@ export function oinakSortu(
     }
     hautagaiak.sort((a, b) => a[1] - b[1] || b[0].maiztasuna - a[0].maiztasuna || alderatu(a[0].hitza, b[0].hitza));
     if (hautagaiMuga !== null) hautagaiak = hautagaiak.slice(0, hautagaiMuga);
-    bilatu(hautagaiak, aingura, ainguraKostua, puntuak, topK, onenak, kalitateIragazkia);
+    bilatu(hautagaiak, aingura, ainguraKostua, puntuak, topK, onenak, kalitateIragazkia, lexikoa);
   }
   return onenak.map(([, m]) => m);
 }
@@ -290,6 +295,7 @@ function bilatu(
   topK: number,
   onenak: [Gakoa5, OinMultzoa][],
   kalitatea = true,
+  lexikoa: Lexikoa | null = null,
 ): void {
   const behar = k - (aingura ? 1 : 0);
   if (hautagaiak.length < behar || topK <= 0) return;
@@ -303,9 +309,9 @@ function bilatu(
   // Goi-muga doitua bikote bakoitzeko (edozein multzotan doitua ≤ hau): bilaketa mugatzeko
   // (kalitatea false: fonetikoa, muga = balio gordina)
   const u = kalitatea
-    ? w.map((errenkada, i) => errenkada.map((x, j) => (x === null ? null : doitu(hitzak[i], hitzak[j], x, null).aberastasunDoitua)))
+    ? w.map((errenkada, i) => errenkada.map((x, j) => (x === null ? null : doitu(hitzak[i], hitzak[j], x, null, true, lexikoa).aberastasunDoitua)))
     : w;
-  const ua = wa && aingura ? (kalitatea ? wa.map((x, i) => doitu(hitzak[i], aingura.hitza, x, null).aberastasunDoitua) : wa) : null;
+  const ua = wa && aingura ? (kalitatea ? wa.map((x, i) => doitu(hitzak[i], aingura.hitza, x, null, true, lexikoa).aberastasunDoitua) : wa) : null;
   const maxw = hitzak.map((_, i) => {
     const balioak = [...(u[i].filter((x) => x !== null) as number[]), ...(ua ? [ua[i]] : [])];
     return balioak.length ? Math.max(...balioak) : -1;
@@ -332,7 +338,8 @@ function bilatu(
         const ix = indizeak[x] as number;
         const iy = indizeak[y];
         const gordina = iy !== null ? (w[ix][iy] as number) : wa![ix];
-        balioak.push(doitu(oinak[x], oinak[y], gordina, atzizkiKopurua(oinak, atzizkiKomuna(oinak[x], oinak[y]))).aberastasunDoitua);
+        balioak.push(doitu(oinak[x], oinak[y], gordina, atzizkiKopurua(oinak, atzizkiKomuna(oinak[x], oinak[y], lexikoa), lexikoa),
+          true, lexikoa).aberastasunDoitua);
       }
     return [balioak.reduce((s, v) => s + v, 0), Math.min(...balioak)];
   };

@@ -11,6 +11,7 @@
  * hitzek errimatzen ez badute (4.11).
  */
 import { ARAUAK } from "./arauak.js";
+import { ahaidetasuna, type Lexikoa, oinarriaBadago } from "./morfologia.js";
 import { garbitu, silabak as neurtu } from "./silabak.js";
 
 const E = ARAUAK.errima;
@@ -173,8 +174,11 @@ export function errimatzenDute(a: string, b: string): boolean {
   return batDatoz(oina(a).gakoa, oina(b).gakoa);
 }
 
-/** Puntu-amaierako lerroek elkarrekin errimatzen duten eta potorik dagoen egiaztatu. */
-export function errimak(lerroak: string[]): ErrimaEmaitza {
+/**
+ * Puntu-amaierako lerroek elkarrekin errimatzen duten eta potorik dagoen egiaztatu.
+ * `lexikoa` (aukerakoa, 0.4.0): atzizki-errepikapena morfologikoki egiaztatzeko.
+ */
+export function errimak(lerroak: string[], lexikoa: Lexikoa | null = null): ErrimaEmaitza {
   const oinak = lerroak.map(oina);
   // Erreferentzia: beste oin gehienekin errimatzen duena (lehena, berdinketan)
   let aingura: Oina | null = null;
@@ -198,7 +202,7 @@ export function errimak(lerroak: string[]): ErrimaEmaitza {
         gatazkak.push([i, j]);
   return {
     oinak, ondo: okerrak.length === 0 && gatazkak.length === 0, gakoa, okerrak, potoak, gatazkak,
-    atzizkiErrepikapenak: atzizkiTaldeak(oinak.map((o) => o.hitza)),
+    atzizkiErrepikapenak: atzizkiTaldeak(oinak.map((o) => o.hitza), lexikoa),
   };
 }
 
@@ -255,15 +259,20 @@ export function atzizkiak(hitza: string): string[] {
   return r;
 }
 
+/** Zerrendako atzizkiak; lexikoarekin, oinarria lexikoan dagoenean bakarrik (hartzera bai, atzera ez). */
+function atzizkiakLex(hitza: string, lexikoa: Lexikoa | null): string[] {
+  return lexikoa === null ? atzizkiak(hitza) : atzizkiak(hitza).filter((a) => oinarriaBadago(hitza, a, lexikoa));
+}
+
 /** @internal */
-export function atzizkiKomuna(a: string, b: string): string | null {
-  const bb = new Set(atzizkiak(b));
-  return atzizkiak(a).find((x) => bb.has(x)) ?? null;
+export function atzizkiKomuna(a: string, b: string, lexikoa: Lexikoa | null = null): string | null {
+  const bb = new Set(atzizkiakLex(b, lexikoa));
+  return atzizkiakLex(a, lexikoa).find((x) => bb.has(x)) ?? null;
 }
 
 /** @internal Atzizki bera duten oinak multzoan. */
-export function atzizkiKopurua(hitzak: string[], atzizkia: string | null): number {
-  return atzizkia ? hitzak.filter((h) => atzizkiak(h).includes(atzizkia)).length : 0;
+export function atzizkiKopurua(hitzak: string[], atzizkia: string | null, lexikoa: Lexikoa | null = null): number {
+  return atzizkia ? hitzak.filter((h) => atzizkiakLex(h, lexikoa).includes(atzizkia)).length : 0;
 }
 
 // Goi-muga (bilaketarako): atzizki komuna duen bikote bat multzo batean ≥ 2 oinetan dago beti
@@ -274,10 +283,13 @@ const ATZ_FAKTORE_MAX = Math.max(...(ATZ_FAKTOREAK.length > 2 ? ATZ_FAKTOREAK.sl
  * null: goi-muga, edozein multzotan (bilaketa mugatzeko). barnea=false: barne-errepikapena ez da aplikatzen
  * (ebaluatu(): analisi morfologikoa arte).
  */
-export function doitu(a: string, b: string, balioa: number, kopurua: number | null, barnea = true): AberastasunDoitua {
+export function doitu(
+  a: string, b: string, balioa: number, kopurua: number | null, barnea = true, lexikoa: Lexikoa | null = null,
+): AberastasunDoitua {
   if (a && a === b) return { aberastasuna: balioa, aberastasunDoitua: 0, barneErrepikapena: false, atzizkiKomuna: null, potoa: true, faktorea: 0 };
-  const barne = barnea && barneErrepikapena(a, b);
-  const atzizkia = atzizkiKomuna(a, b);
+  // lexikoarekin (0.4.0): barne-errepikapena morfologikoa; zehaztugabea bada, ez da zigortzen
+  const barne = !barnea ? false : lexikoa !== null ? ahaidetasuna(a, b, lexikoa).barneErrepikapena : barneErrepikapena(a, b);
+  const atzizkia = atzizkiKomuna(a, b, lexikoa);
   let doitua = balioa;
   if (balioa > 0 && barne) doitua = balioa * BARNE.faktorea;
   else if (balioa > 0 && atzizkia) {
@@ -295,17 +307,18 @@ export function doitu(a: string, b: string, balioa: number, kopurua: number | nu
  * Aberastasuna, barne-errepikapena eta atzizki-errepikapena kontuan hartuta (esperimentala).
  * `aberastasuna()` fonetikoa aldatu gabe. Barne-errepikapena (etxea / jatetxea): guztia × 0,6.
  * Atzizki komuna (-tzera, -arentzat…): atzizkiaren zatia bakarrik × faktorea (bikotean 0,85). Potoa: 0.
+ * `lexikoa` (0.4.0): barne-errepikapena morfologikoki (etxea / jatetxea bai; antza / konfiantza ez).
  */
-export function aberastasunDoitua(a: string, b: string): AberastasunDoitua {
-  return doitu(oina(a).hitza, oina(b).hitza, aberastasuna(a, b), 2);
+export function aberastasunDoitua(a: string, b: string, lexikoa: Lexikoa | null = null): AberastasunDoitua {
+  return doitu(oina(a).hitza, oina(b).hitza, aberastasuna(a, b), 2, true, lexikoa);
 }
 
 /** Atzizki bera duten oinak (≥2), atzizki luzeenetik; multzo bera behin bakarrik. */
-function atzizkiTaldeak(hitzak: string[]): [string, number[]][] {
+function atzizkiTaldeak(hitzak: string[], lexikoa: Lexikoa | null): [string, number[]][] {
   const taldeak: [string, number[]][] = [];
   const ikusiak = new Set<string>();
   for (const a of ATZIZKIAK) {
-    const kideak = hitzak.flatMap((h, i) => (atzizkiak(h).includes(a) ? [i] : []));
+    const kideak = hitzak.flatMap((h, i) => (atzizkiakLex(h, lexikoa).includes(a) ? [i] : []));
     const g = kideak.join(",");
     if (kideak.length >= 2 && !ikusiak.has(g)) {
       taldeak.push([a, kideak]);

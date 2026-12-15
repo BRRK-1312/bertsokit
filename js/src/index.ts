@@ -4,7 +4,11 @@ export {
   oina, errimak, errimatzenDute, aberastasuna, aberastasunDoitua, BokalMultzoa,
   type Oina, type ErrimaEmaitza, type Gakoa, type AberastasunDoitua,
 } from "./errima.js";
-export { neurria, moldea, type Diagnosia, type Lerroa, type Akatsa, type AkatsMota } from "./neurria.js";
+export {
+  Lexikoa, morfologia, osagaiak, ahaidetasuna, oinarriaBadago,
+  type Morfologia, type Analisia, type Ahaidetasuna, type LexikoDatuak, type LexikoSarrera,
+} from "./morfologia.js";
+export { neurria, moldea, type NeurriaAukerak, type Diagnosia, type Lerroa, type Akatsa, type AkatsMota } from "./neurria.js";
 export {
   ebaluatu, sailkatu,
   type Ebaluazioa, type LerroEbaluazioa, type Hautagaia, type SailkatuAukerak,

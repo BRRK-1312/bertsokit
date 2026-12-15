@@ -37,9 +37,16 @@ const hiztegia = await Hiztegia.kargatu("frequencywords-eu-50k.json"); // Node; 
 errimakBilatu("bakoitza", hiztegia, { silabak: 3, aberastasunaMin: 2, topK: 20 });
 oinakSortu(hiztegia, "zortziko txikia", { azkenOina: "bizitza", topK: 10 }); // amaieratik planifikatu
 oinakSortu(["hartu", "sartu", "lortu", "sortu"], "kopla txikia");          // esplorazio librea
+
+// Morfologia (0.4.0). Lexikoa: tools/lexikoa_prestatu.py (Open Data Euskadi, CC BY 4.0)
+import { Lexikoa, morfologia, ahaidetasuna } from "bertsokit";
+const lexikoa = await Lexikoa.kargatu("opendata-euskadi-lexikoa.json");
+morfologia("etxeetatik", lexikoa).lema;                 // "etxe"
+ahaidetasuna("etxea", "jatetxea", lexikoa).osagaiKomuna;  // "etxe"
+neurria(bertsoa, "zortziko txikia", { lexikoa });       // abisu morfologikoak
 ```
 
-Hiztegiak prestatzeko (FrequencyWords, CC BY-SA 4.0): `tools/hiztegia_prestatu.py` biltegian.
+Hiztegiak prestatzeko (FrequencyWords, CC BY-SA 4.0; Open Data Euskadi, CC BY 4.0): `tools/` biltegian.
 
 Aukerak: `{ h: "isila" | "aspiratua", zorrotza: boolean }`.
 
