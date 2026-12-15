@@ -198,6 +198,14 @@
     [
       "ba",
       "da"
+    ],
+    [
+      "mina",
+      "miña"
+    ],
+    [
+      "andereño",
+      "txikiño"
     ]
   ],
   "ez_dute_errimatzen": [
@@ -256,6 +264,18 @@
     [
       "umila",
       "zabala"
+    ],
+    [
+      "...",
+      "123"
+    ],
+    [
+      "hitza",
+      "hotza"
+    ],
+    [
+      "123",
+      "123"
     ]
   ],
   "potoak": [
@@ -290,6 +310,32 @@
           1
         ]
       ]
+    },
+    {
+      "lerroak": [
+        "hartu du",
+        "hartu du"
+      ],
+      "bikoteak": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "lerroak": [
+        "hitza da",
+        "bakoitza da"
+      ],
+      "bikoteak": []
+    },
+    {
+      "lerroak": [
+        "mina",
+        "miña"
+      ],
+      "bikoteak": []
     }
   ],
   "aberastasuna": [
@@ -332,6 +378,36 @@
       "ondotik",
       "kafetik",
       3.0
+    ],
+    [
+      "mina",
+      "miña",
+      3.5
     ]
+  ],
+  "gatazkak": [
+    {
+      "lerroak": [
+        "hitza",
+        "bakoitza",
+        "hotza"
+      ],
+      "ondo": false,
+      "gatazkak": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "lerroak": [
+        "hitza",
+        "bakoitza",
+        "bizitza"
+      ],
+      "ondo": true,
+      "gatazkak": []
+    }
   ]
 }

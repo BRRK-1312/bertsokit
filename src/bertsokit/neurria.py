@@ -81,12 +81,16 @@ def neurria(bertsoa: str, izena: str, *, h: str = "isila", zorrotza: bool = Fals
             akatsak.append(f"{i + 1}. lerroa: {helburua} silaba behar, {n.gutxienez}–{n.gehienez} ditu")
         if aukera and helburua == 10 and not _etena_dago(testua, 5, 5, h=h, zorrotza=zorrotza):
             oharrak.append(f"{i + 1}. lerroa: ez dago etenik 5/5 (hitz baten erdian)")
+        oharrak += [f"{i + 1}. lerroa: {o}" for o in n.oharrak]  # adib. zenbakiak
         if testua.endswith("-"):
             akatsak.append(f"{i + 1}. lerroa: hitza puskatuta lerro-amaieran (3.9)")
 
     errima = errimak(testuak[1::2])
     for j in errima.okerrak:
         akatsak.append(f"{2 * j + 2}. lerroa: ez du errimatzen ({errima.oinak[j].hitza})")
+    for a, b in errima.gatazkak:
+        akatsak.append(f"{2 * a + 2}. eta {2 * b + 2}. lerroek ez dute elkarrekin errimatzen "
+                       f"({errima.oinak[a].hitza} / {errima.oinak[b].hitza})")
     for a, b in errima.potoak:
         akatsak.append(f"poto posiblea: {errima.oinak[a].hitza} ({2 * a + 2}. eta {2 * b + 2}. lerroak)")
 

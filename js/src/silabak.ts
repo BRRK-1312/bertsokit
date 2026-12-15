@@ -70,10 +70,10 @@ export class Neurketa {
   }
 }
 
-/** @internal Hitzak: minuskulaz, azentu-markarik gabe (ñ → n), letrak bakarrik. */
+/** @internal Hitzak: minuskulaz, azentu-markarik gabe (ñ gordeta), letrak bakarrik. */
 export function garbitu(testua: string): string[] {
-  const t = testua.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
-  return t.match(/[a-z]+/g) ?? [];
+  const t = testua.toLowerCase().replaceAll("ñ", "\0").normalize("NFD").replace(/\p{M}/gu, "").replaceAll("\0", "ñ");
+  return t.match(/[a-zñ]+/g) ?? []; // ñ kontsonante propioa da (andereño, Iñaki)
 }
 
 function hiatoMota(bikotea: string): LoturaMota | null {

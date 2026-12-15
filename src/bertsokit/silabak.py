@@ -80,9 +80,9 @@ class Neurketa:
 
 
 def _garbitu(testua: str) -> list[str]:
-    testua = unicodedata.normalize("NFD", testua.lower())
-    testua = "".join(k for k in testua if not unicodedata.combining(k))
-    return re.findall(r"[a-z]+", testua)
+    testua = unicodedata.normalize("NFD", testua.lower().replace("ñ", "\x00"))
+    testua = "".join(k for k in testua if not unicodedata.combining(k)).replace("\x00", "ñ")
+    return re.findall(r"[a-zñ]+", testua)  # ñ kontsonante propioa da (andereño, Iñaki)
 
 
 def silabak(lerroa: str, *, h: str = "isila", zorrotza: bool = False) -> Neurketa:

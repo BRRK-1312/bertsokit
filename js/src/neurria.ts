@@ -73,12 +73,18 @@ export function neurria(bertsoa: string, izena: string, aukerak: SilabakAukerak 
     if (!aukera) akatsak.push(`${i + 1}. lerroa: ${helburua} silaba behar, ${n.gutxienez}–${n.gehienez} ditu`);
     if (aukera && helburua === 10 && !etenaDago(testua, 5, 5, aukerak))
       oharrak.push(`${i + 1}. lerroa: ez dago etenik 5/5 (hitz baten erdian)`);
+    for (const o of n.oharrak) oharrak.push(`${i + 1}. lerroa: ${o}`); // adib. zenbakiak
     if (testua.endsWith("-")) akatsak.push(`${i + 1}. lerroa: hitza puskatuta lerro-amaieran (3.9)`);
     return { testua, helburua, neurketa: n, aukera };
   });
 
   const errima = errimak(testuak.filter((_, i) => i % 2 === 1));
   for (const j of errima.okerrak) akatsak.push(`${2 * j + 2}. lerroa: ez du errimatzen (${errima.oinak[j].hitza})`);
+  for (const [a, b] of errima.gatazkak)
+    akatsak.push(
+      `${2 * a + 2}. eta ${2 * b + 2}. lerroek ez dute elkarrekin errimatzen ` +
+        `(${errima.oinak[a].hitza} / ${errima.oinak[b].hitza})`,
+    );
   for (const [a, b] of errima.potoak)
     akatsak.push(`poto posiblea: ${errima.oinak[a].hitza} (${2 * a + 2}. eta ${2 * b + 2}. lerroak)`);
 

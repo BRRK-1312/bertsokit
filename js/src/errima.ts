@@ -51,6 +51,7 @@ export interface ErrimaEmaitza {
   gakoa: Gakoa | null; // erreferentziako gakoa
   okerrak: number[]; // erreferentziarekin errimatzen ez duten oinen indizeak
   potoak: [number, number][]; // oin bera duten lerro-bikoteak (poto posibleak)
+  gatazkak: [number, number][]; // erreferentziarekin bai, baina elkarrekin errimatzen ez duten bikoteak
 }
 
 /** @internal */
@@ -101,6 +102,7 @@ const saila = (u: string[]) => u.map((x) => SAILA.get(x) ?? x);
 
 function hitzarenGakoa(hitza: string): Gakoa {
   const [erasoa, gunea, koda, aurrekoGunea] = silabakAmaieratik(hitza);
+  if (!gunea) return []; // bokalik gabe ez dago errimarik
   if (gunea === "a" && (koda.length === 0 || (koda.length === 1 && koda[0] === "k"))) {
     // gogoa / aroa / hegoa (4.2); azken-aurreko diptongoak bere edozein bokalekin: hitza / bakoitza
     const aurrekoa = aurrekoGunea ? new BokalMultzoa(new Set(aurrekoGunea)) : null;
@@ -124,7 +126,7 @@ function berdinak(a: unknown, b: unknown): boolean {
 
 /** Gakoak alderatu; bokal-multzoek bokal bat partekatzea nahikoa dute. */
 function batDatoz(a: Gakoa, b: Gakoa): boolean {
-  if (a.length !== b.length) return false;
+  if (!a.length || !b.length || a.length !== b.length) return false; // bokalik gabeko oinak ("…", "123")
   return a.every((x, i) => {
     const y = b[i];
     if (x instanceof BokalMultzoa && y instanceof BokalMultzoa) return [...x.bokalak].some((v) => y.bokalak.has(v));
@@ -149,7 +151,10 @@ export function oina(lerroa: string): Oina {
 /** Oin bera; laguntzaile monosilaboa bada, aurreko hitzek errimatzen ez badute bakarrik (4.11). */
 function potoa(a: Oina, b: Oina): boolean {
   if (!a.hitza || a.hitza !== b.hitza) return false;
-  if (a.aurrekoa && b.aurrekoa) return !berdinak(hitzarenGakoa(a.aurrekoa), hitzarenGakoa(b.aurrekoa));
+  if (a.aurrekoa && b.aurrekoa) {
+    if (a.aurrekoa === b.aurrekoa) return true; // "hartu du" / "hartu du": errepikapen osoa
+    return !batDatoz(hitzarenGakoa(a.aurrekoa), hitzarenGakoa(b.aurrekoa));
+  }
   return true;
 }
 
@@ -175,7 +180,12 @@ export function errimak(lerroak: string[]): ErrimaEmaitza {
   const potoak: [number, number][] = [];
   for (let i = 0; i < oinak.length; i++)
     for (let j = i + 1; j < oinak.length; j++) if (potoa(oinak[i], oinak[j])) potoak.push([i, j]);
-  return { oinak, ondo: okerrak.length === 0, gakoa, okerrak, potoak };
+  const gatazkak: [number, number][] = [];
+  for (let i = 0; i < oinak.length; i++)
+    for (let j = i + 1; j < oinak.length; j++)
+      if (!okerrak.includes(i) && !okerrak.includes(j) && !batDatoz(oinak[i].gakoa, oinak[j].gakoa))
+        gatazkak.push([i, j]);
+  return { oinak, ondo: okerrak.length === 0 && gatazkak.length === 0, gakoa, okerrak, potoak, gatazkak };
 }
 
 /**

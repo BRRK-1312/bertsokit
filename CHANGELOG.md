@@ -1,5 +1,16 @@
 # Aldaketak
 
+## 0.1.2 — 2026-12-15
+
+Kanpoko berrikuspen batean aurkitutako akatsak zuzenduta (Python eta TypeScript):
+
+- Errimak: bikote guztiak egiaztatzen dira. Azken-aurreko diptongoaren arauak errima ez-iragankorra egiten du (hitza / bakoitza / hotza), eta orain elkarrekin errimatzen ez duten bikoteak `gatazkak` gisa itzultzen dira eta `neurria()`-k akats gisa ematen ditu.
+- Potoa: errepikapen osoa laguntzailearekin ("hartu du" / "hartu du") potoa da.
+- Potoa: laguntzailearen aurreko hitzak errimarako irizpide berarekin alderatzen dira ("hitza da" / "bakoitza da" ez da potoa).
+- Bokalik gabeko oinek ("…", "123") ez dute errimatzen.
+- ñ gordetzen da (lehen n bihurtzen zen): N-M familian dago, beraz mina / miña errimatzen dute baina ez dira poto.
+- Lerroen abisuak (adib. zenbakiak letraz idatzi gabe) `neurria()`-ren `oharrak`-era igotzen dira.
+
 ## 0.1.1 — 2026-12-15
 
 - README: bertsio-oharra zuzenduta (0.x), PyPI eta npm estekak, argitaratzeko urratsak.

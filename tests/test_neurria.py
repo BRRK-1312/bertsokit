@@ -16,6 +16,8 @@ def test_kasuak(kasua):
         assert d.kostua == kasua["kostua"]
     if "akatsak" in kasua:
         assert d.akatsak == kasua["akatsak"]
+    if "oharrak" in kasua:
+        assert d.oharrak == kasua["oharrak"]
 
 
 @pytest.mark.parametrize("izena", ["kopla handia", "hamarreko txikia", "6 puntuko handia", "Zortziko Handia", "Sei puntuko handia",

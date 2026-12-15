@@ -28,3 +28,9 @@ it.each((F.aberastasuna as [string, string, number][]).map((k) => [`${k[0]} / ${
     expect(aberastasuna(a, b)).toBe(balioa);
   },
 );
+
+it.each((F.gatazkak as any[]).map((k) => [k.lerroak.join(" / "), k]))("gatazkak: %s", (_, k) => {
+  const e = errimak(k.lerroak);
+  expect(e.ondo).toBe(k.ondo);
+  expect(e.gatazkak).toEqual(k.gatazkak);
+});

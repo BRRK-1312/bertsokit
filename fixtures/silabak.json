@@ -1,29 +1,168 @@
 [
-  {"testua": "gaur", "naturala": 1, "gutxienez": 1, "_oharra": "diptongoa ez da hausten (3.10)"},
-  {"testua": "euskara", "naturala": 3, "gutxienez": 3},
-  {"testua": "zuek", "naturala": 2, "gutxienez": 1, "_oharra": "goranzko diptongoa: lizentzia"},
-  {"testua": "zuek", "zorrotza": true, "naturala": 2, "gutxienez": 2, "_oharra": "hiatoa ez da desegiten (3.10)"},
-  {"testua": "jainkoa", "naturala": 3, "gutxienez": 2, "_oharra": "oa → ua (2.1)"},
-  {"testua": "jainkoa", "zorrotza": true, "naturala": 3, "gutxienez": 3},
-  {"testua": "joan", "naturala": 2, "gutxienez": 1, "_oharra": "joan → jun (BDB)"},
-  {"testua": "lehen", "naturala": 2, "gutxienez": 1, "_oharra": "lehen → len (BDB)"},
-  {"testua": "lehen", "h": "aspiratua", "naturala": 2, "gutxienez": 2},
-  {"testua": "urteetan", "naturala": 4, "gutxienez": 3},
-  {"testua": "ahal", "naturala": 2, "gutxienez": 1},
-  {"testua": "ahal", "zorrotza": true, "naturala": 2, "gutxienez": 2},
-  {"testua": "nahi", "naturala": 1, "gutxienez": 1, "_oharra": "h isila: nai (BDB)"},
-  {"testua": "nahi", "h": "aspiratua", "naturala": 2, "gutxienez": 2},
-  {"testua": "intuizio", "zorrotza": true, "naturala": 5, "gutxienez": 5, "_oharra": "ui hiatoa (BDB)"},
-  {"testua": "oihan beltzean ehiztari", "zorrotza": true, "naturala": 8, "gutxienez": 8, "_oharra": "oi-han; h isila: eiz-ta-ri"},
-  {"testua": "oihan beltzean ehiztari", "h": "aspiratua", "zorrotza": true, "naturala": 9, "gutxienez": 9},
-  {"testua": "Hamaika aldiz egoten zine", "naturala": 10, "gutxienez": 9, "_oharra": "irizpideen 3.9 adibidea"},
-  {"testua": "Kaixo, lagun!", "naturala": 4, "gutxienez": 4},
-  {"testua": "zure etxea", "zorrotza": true, "naturala": 5, "gutxienez": 4, "_oharra": "sinalefa bakarra: re‿e"},
-  {"testua": "zure etxea", "naturala": 5, "gutxienez": 3, "_oharra": "+ etxea → etxia"},
-  {"testua": "ama ikusi dut", "naturala": 6, "gutxienez": 5},
-  {"testua": "nire ama hemen", "naturala": 6, "gutxienez": 4, "_oharra": "h isila: ama‿hemen"},
-  {"testua": "nire ama hemen", "h": "aspiratua", "naturala": 6, "gutxienez": 5},
-  {"testua": "mendian", "naturala": 3, "gutxienez": 2},
-  {"testua": "mendian", "zorrotza": true, "naturala": 3, "gutxienez": 3},
-  {"testua": "", "naturala": 0, "gutxienez": 0}
+  {
+    "testua": "gaur",
+    "naturala": 1,
+    "gutxienez": 1,
+    "_oharra": "diptongoa ez da hausten (3.10)"
+  },
+  {
+    "testua": "euskara",
+    "naturala": 3,
+    "gutxienez": 3
+  },
+  {
+    "testua": "zuek",
+    "naturala": 2,
+    "gutxienez": 1,
+    "_oharra": "goranzko diptongoa: lizentzia"
+  },
+  {
+    "testua": "zuek",
+    "zorrotza": true,
+    "naturala": 2,
+    "gutxienez": 2,
+    "_oharra": "hiatoa ez da desegiten (3.10)"
+  },
+  {
+    "testua": "jainkoa",
+    "naturala": 3,
+    "gutxienez": 2,
+    "_oharra": "oa → ua (2.1)"
+  },
+  {
+    "testua": "jainkoa",
+    "zorrotza": true,
+    "naturala": 3,
+    "gutxienez": 3
+  },
+  {
+    "testua": "joan",
+    "naturala": 2,
+    "gutxienez": 1,
+    "_oharra": "joan → jun (BDB)"
+  },
+  {
+    "testua": "lehen",
+    "naturala": 2,
+    "gutxienez": 1,
+    "_oharra": "lehen → len (BDB)"
+  },
+  {
+    "testua": "lehen",
+    "h": "aspiratua",
+    "naturala": 2,
+    "gutxienez": 2
+  },
+  {
+    "testua": "urteetan",
+    "naturala": 4,
+    "gutxienez": 3
+  },
+  {
+    "testua": "ahal",
+    "naturala": 2,
+    "gutxienez": 1
+  },
+  {
+    "testua": "ahal",
+    "zorrotza": true,
+    "naturala": 2,
+    "gutxienez": 2
+  },
+  {
+    "testua": "nahi",
+    "naturala": 1,
+    "gutxienez": 1,
+    "_oharra": "h isila: nai (BDB)"
+  },
+  {
+    "testua": "nahi",
+    "h": "aspiratua",
+    "naturala": 2,
+    "gutxienez": 2
+  },
+  {
+    "testua": "intuizio",
+    "zorrotza": true,
+    "naturala": 5,
+    "gutxienez": 5,
+    "_oharra": "ui hiatoa (BDB)"
+  },
+  {
+    "testua": "oihan beltzean ehiztari",
+    "zorrotza": true,
+    "naturala": 8,
+    "gutxienez": 8,
+    "_oharra": "oi-han; h isila: eiz-ta-ri"
+  },
+  {
+    "testua": "oihan beltzean ehiztari",
+    "h": "aspiratua",
+    "zorrotza": true,
+    "naturala": 9,
+    "gutxienez": 9
+  },
+  {
+    "testua": "Hamaika aldiz egoten zine",
+    "naturala": 10,
+    "gutxienez": 9,
+    "_oharra": "irizpideen 3.9 adibidea"
+  },
+  {
+    "testua": "Kaixo, lagun!",
+    "naturala": 4,
+    "gutxienez": 4
+  },
+  {
+    "testua": "zure etxea",
+    "zorrotza": true,
+    "naturala": 5,
+    "gutxienez": 4,
+    "_oharra": "sinalefa bakarra: re‿e"
+  },
+  {
+    "testua": "zure etxea",
+    "naturala": 5,
+    "gutxienez": 3,
+    "_oharra": "+ etxea → etxia"
+  },
+  {
+    "testua": "ama ikusi dut",
+    "naturala": 6,
+    "gutxienez": 5
+  },
+  {
+    "testua": "nire ama hemen",
+    "naturala": 6,
+    "gutxienez": 4,
+    "_oharra": "h isila: ama‿hemen"
+  },
+  {
+    "testua": "nire ama hemen",
+    "h": "aspiratua",
+    "naturala": 6,
+    "gutxienez": 5
+  },
+  {
+    "testua": "mendian",
+    "naturala": 3,
+    "gutxienez": 2
+  },
+  {
+    "testua": "mendian",
+    "zorrotza": true,
+    "naturala": 3,
+    "gutxienez": 3
+  },
+  {
+    "testua": "andereño",
+    "naturala": 4,
+    "gutxienez": 4,
+    "_oharra": "ñ kontsonantea da (berrikuslea)"
+  },
+  {
+    "testua": "",
+    "naturala": 0,
+    "gutxienez": 0
+  }
 ]

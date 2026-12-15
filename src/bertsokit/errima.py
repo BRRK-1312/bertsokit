@@ -17,7 +17,7 @@ beraz "poto posiblea" gisa ohartarazten da.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from .silabak import _ARAUAK, _DIPTONGOAK, _garbitu
 
@@ -46,6 +46,8 @@ class ErrimaEmaitza:
     gakoa: tuple | None  # gehiengoaren gakoa
     okerrak: list[int]  # gehiengoarekin errimatzen ez duten oinen indizeak
     potoak: list[tuple[int, int]]  # oin bera duten lerro-bikoteak (poto posibleak)
+    gatazkak: list[tuple[int, int]] = field(default_factory=list)  # erreferentziarekin bai, baina
+    # elkarrekin errimatzen ez duten bikoteak (hitza / bakoitza / hotza: bateragarritasuna ez da iragankorra)
 
 
 def _unitateak(hitza: str) -> list[str]:
@@ -96,6 +98,8 @@ def _saila(unitateak: list[str]) -> tuple[str, ...]:
 
 def _hitzaren_gakoa(hitza: str) -> tuple:
     erasoa, gunea, koda, aurreko_gunea = _silabak_amaieratik(hitza)
+    if not gunea:
+        return ()  # bokalik gabe ez dago errimarik
     if gunea == "a" and koda in ([], ["k"]):
         # gogoa / aroa / hegoa (4.2). Azken-aurreko diptongoak bere edozein bokalekin: hitza / bakoitza.
         # Beste bokalekin -k ez: BDBn -ik libreki errimatzen da (eskutik / hortik); ondotik / gogotik
@@ -126,13 +130,15 @@ def _potoa(a: Oina, b: Oina) -> bool:
     if not a.hitza or a.hitza != b.hitza:
         return False
     if a.aurrekoa and b.aurrekoa:
-        return _hitzaren_gakoa(a.aurrekoa) != _hitzaren_gakoa(b.aurrekoa)
+        if a.aurrekoa == b.aurrekoa:  # "hartu du" / "hartu du": errepikapen osoa
+            return True
+        return not _bat_datoz(_hitzaren_gakoa(a.aurrekoa), _hitzaren_gakoa(b.aurrekoa))
     return True
 
 
 def _bat_datoz(a: tuple, b: tuple) -> bool:
     """Gakoak alderatu; bokal-multzoek (frozenset) bokal bat partekatzea nahikoa dute."""
-    if len(a) != len(b):
+    if not a or not b or len(a) != len(b):  # bokalik gabeko oinak ("…", "123") ez dute errimatzen
         return False
     return all(x & y if isinstance(x, frozenset) and isinstance(y, frozenset) else x == y
                for x, y in zip(a, b))
@@ -151,7 +157,9 @@ def errimak(lerroak: list[str]) -> ErrimaEmaitza:
     okerrak = [i for i, o in enumerate(oinak) if not _bat_datoz(o.gakoa, gakoa)]
     potoak = [(i, j) for i in range(len(oinak)) for j in range(i + 1, len(oinak))
               if _potoa(oinak[i], oinak[j])]
-    return ErrimaEmaitza(oinak, not okerrak, gakoa, okerrak, potoak)
+    gatazkak = [(i, j) for i in range(len(oinak)) for j in range(i + 1, len(oinak))
+                if i not in okerrak and j not in okerrak and not _bat_datoz(oinak[i].gakoa, oinak[j].gakoa)]
+    return ErrimaEmaitza(oinak, not okerrak and not gatazkak, gakoa, okerrak, potoak, gatazkak)
 
 
 def aberastasuna(a: str, b: str) -> float:

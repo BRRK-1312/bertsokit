@@ -31,3 +31,10 @@ def test_okerrak_seinalatzen_ditu():
 @pytest.mark.parametrize("a,b,balioa", F["aberastasuna"], ids=lambda x: str(x))
 def test_aberastasuna(a, b, balioa):
     assert aberastasuna(a, b) == balioa
+
+
+@pytest.mark.parametrize("kasua", F["gatazkak"], ids=lambda k: "/".join(k["lerroak"]))
+def test_gatazkak(kasua):
+    e = errimak(kasua["lerroak"])
+    assert e.ondo == kasua["ondo"]
+    assert e.gatazkak == [tuple(b) for b in kasua["gatazkak"]]

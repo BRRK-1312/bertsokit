@@ -21,7 +21,7 @@
       "PTK": ["p", "t", "k"],
       "BDGR": ["b", "d", "g", "r", "rr"],
       "S-X-Z-TS-TX-TZ": ["s", "x", "z", "ts", "tx", "tz"],
-      "N-M": ["n", "m"],
+      "N-M": ["n", "m", "ñ"],
       "L-LL": ["l", "ll"]
     },
     "familia_hertsiak": {
@@ -30,7 +30,7 @@
       "BDGR": ["b", "d", "g", "r"],
       "TS-TX-TZ": ["ts", "tx", "tz"],
       "S-X-Z": ["s", "x", "z"],
-      "N-M": ["n", "m"]
+      "N-M": ["n", "m", "ñ"]
     },
     "laguntzaile_monosilaboak": ["da", "du", "dut", "naiz", "zen", "bat", "bi"],
     "klitikoak": ["ta", "ba"]
