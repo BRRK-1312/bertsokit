@@ -85,6 +85,10 @@ def _etena_dago(testua: str, ezkerra: int, eskuina: int, **kw) -> bool:
                for k in range(1, len(hitzak)))
 
 
+def _bukaera(o) -> str:
+    return f"{o.aurrekoa} {o.hitza}" if o.aurrekoa else o.hitza
+
+
 def neurria(bertsoa: str, izena: str, *, h: str = "isila", zorrotza: bool = False, lexikoa=None) -> Diagnosia:
     """Bertsoa (lerro bat lerro-erdi bakoitzeko) `izena` neurrian dagoen egiaztatu.
 
@@ -137,12 +141,13 @@ def neurria(bertsoa: str, izena: str, *, h: str = "isila", zorrotza: bool = Fals
             for b in range(a + 1, len(o)):
                 if (a, b) in errima.potoak or not _bat_datoz(o[a].gakoa, o[b].gakoa):
                     continue
-                ah = ahaidetasuna(o[a].hitza, o[b].hitza, lexikoa)
+                ah = ahaidetasuna(o[a].lerroa, o[b].lerroa, lexikoa)  # lerro osoa: laguntzaileak (4.11)
                 lerroak_ = f"{2 * a + 2}. eta {2 * b + 2}. lerroak"
+                bikotea = f"{_bukaera(o[a])} / {_bukaera(o[b])}"
                 if ah.abisua and ah.erlazioa == "lema_bera":
-                    oharrak.append(f"{lerroak_}: lema bera, {ah.lema} ({o[a].hitza} / {o[b].hitza})")
+                    oharrak.append(f"{lerroak_}: lema bera, {ah.lema} ({bikotea})")
                 elif ah.abisua and ah.erlazioa == "elkartu_egiaztatua":
-                    oharrak.append(f"{lerroak_}: osagai errepikatua, {ah.lema} ({o[a].hitza} / {o[b].hitza})")
+                    oharrak.append(f"{lerroak_}: osagai errepikatua, {ah.lema} ({bikotea})")
 
     kostua = sum(l.aukera.kostua for l in lerroak if l.aukera)
     return Diagnosia(izena, not akatsak, lerroak, errima, kostua, [a.mezua for a in akatsak], oharrak, akatsak)

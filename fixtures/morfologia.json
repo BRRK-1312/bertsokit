@@ -2182,6 +2182,54 @@
     "potoa": false,
     "faktorea": 1.0
    }
+  },
+  {
+   "a": "etxea da",
+   "b": "jatetxea da",
+   "espero": {
+    "aberastasuna": 2.0,
+    "aberastasun_doitua": 1.2,
+    "barne_errepikapena": true,
+    "atzizki_komuna": null,
+    "potoa": false,
+    "faktorea": 0.6
+   }
+  },
+  {
+   "a": "bidea da",
+   "b": "konponbidea da",
+   "espero": {
+    "aberastasuna": 2.0,
+    "aberastasun_doitua": 1.2,
+    "barne_errepikapena": true,
+    "atzizki_komuna": null,
+    "potoa": false,
+    "faktorea": 0.6
+   }
+  },
+  {
+   "a": "umea da",
+   "b": "putakumea da",
+   "espero": {
+    "aberastasuna": 2.0,
+    "aberastasun_doitua": 1.2,
+    "barne_errepikapena": true,
+    "atzizki_komuna": null,
+    "potoa": false,
+    "faktorea": 0.6
+   }
+  },
+  {
+   "a": "jatetxea da",
+   "b": "etxea da",
+   "espero": {
+    "aberastasuna": 2.0,
+    "aberastasun_doitua": 1.2,
+    "barne_errepikapena": true,
+    "atzizki_komuna": null,
+    "potoa": false,
+    "faktorea": 0.6
+   }
   }
  ],
  "neurria": [
@@ -2214,6 +2262,15 @@
    "ondo": false,
    "oharrak": [
     "2. eta 4. lerroak: lema bera, ibili (nabil / dabil)"
+   ],
+   "oharrak_lexikorik_gabe": []
+  },
+  {
+   "bertsoa": "Goizean goiz jaiki naiz\nhori etxea da\nkalera irten eta\nhau jatetxea da",
+   "izena": "kopla txikia",
+   "ondo": true,
+   "oharrak": [
+    "2. eta 4. lerroak: osagai errepikatua, etxe (etxea da / jatetxea da)"
    ],
    "oharrak_lexikorik_gabe": []
   }

@@ -257,22 +257,24 @@ _ATZ_FAKTORE_MAX = max(_ATZ_FAKTOREAK[2:] or _ATZ_FAKTOREAK[-1:])
 
 
 def _doitu(a: str, b: str, balioa: float, kopurua: int | None, barnea: bool = True,
-           lexikoa=None, potoa: bool | None = None) -> AberastasunDoitua:
+           lexikoa=None, potoa: bool | None = None, aurrekoak: tuple | None = None) -> AberastasunDoitua:
     """a, b: oin-hitzak (garbituak); balioa: aberastasun fonetikoa; kopurua: atzizki komuna duten
     oinak multzoan (bikote soil batean 2). None: goi-muga, edozein multzotan (bilaketa mugatzeko).
     barnea=False: barne-errepikapena ez da aplikatzen (ebaluatu()). lexikoa (0.4.0): barne-errepikapena
-    morfologikoa: ahaidetasuna().zigorra (elkartu egiaztatuak bakarrik, 0.4.1)."""
+    morfologikoa: ahaidetasuna().zigorra (elkartu egiaztatuak bakarrik, 0.4.1). aurrekoak (0.4.1): lerro-bukaerak
+    laguntzaile berarekin (poto gabe), barne-errepikapena aurreko hitzetan epaitzen da (etxea da / jatetxea da)."""
     if potoa is None:  # hitz soilak: forma bera = potoa. Lerroekin, deitzaileak _potoa() (4.11) ematen du
         potoa = bool(a) and a == b
     if potoa:
         return AberastasunDoitua(balioa, 0.0, False, None, True, 0.0)
-    if not barnea or a == b:  # laguntzaile bera, aurreko hitz desberdinekin: ez da barne-errepikapena
+    ba, bb = (aurrekoak if a == b and aurrekoak and all(aurrekoak) else (a, b))
+    if not barnea or ba == bb:  # laguntzaile bera eta aurreko hitzik ez: ez da barne-errepikapena
         barne = False
     elif lexikoa is not None:
         from .morfologia import ahaidetasuna
-        barne = ahaidetasuna(a, b, lexikoa).zigorra
+        barne = ahaidetasuna(ba, bb, lexikoa).zigorra
     else:
-        barne = _barne_errepikapena(a, b)
+        barne = _barne_errepikapena(ba, bb)
     atzizkia = _atzizki_komuna(a, b, lexikoa)
     doitua = balioa
     if balioa > 0 and barne:
@@ -296,7 +298,8 @@ def aberastasun_doitua(a: str, b: str, lexikoa=None) -> AberastasunDoitua:
     eta atzizkiak oinarria lexikoan dagoenean bakarrik.
     """
     oa, ob = oina(a), oina(b)
-    return _doitu(oa.hitza, ob.hitza, aberastasuna(a, b), 2, lexikoa=lexikoa, potoa=_potoa(oa, ob))
+    return _doitu(oa.hitza, ob.hitza, aberastasuna(a, b), 2, lexikoa=lexikoa, potoa=_potoa(oa, ob),
+                  aurrekoak=(oa.aurrekoa, ob.aurrekoa))
 
 
 def _atzizki_taldeak(hitzak: list[str], lexikoa=None) -> list[tuple[str, list[int]]]:

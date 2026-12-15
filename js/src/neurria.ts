@@ -92,6 +92,8 @@ export interface NeurriaAukerak extends SilabakAukerak {
   lexikoa?: Lexikoa | null;
 }
 
+const bukaera = (o: { hitza: string; aurrekoa?: string | null }) => (o.aurrekoa ? `${o.aurrekoa} ${o.hitza}` : o.hitza);
+
 export function neurria(bertsoa: string, izena: string, aukerak: NeurriaAukerak = {}): Diagnosia {
   const lexikoa = aukerak.lexikoa ?? null;
   const [puntuak, [luzea, laburra]] = moldea(izena);
@@ -139,11 +141,11 @@ export function neurria(bertsoa: string, izena: string, aukerak: NeurriaAukerak 
     for (let a = 0; a < o.length; a++)
       for (let b = a + 1; b < o.length; b++) {
         if (errima.potoak.some(([x, y]) => x === a && y === b) || !batDatoz(o[a].gakoa, o[b].gakoa)) continue;
-        const ah = ahaidetasuna(o[a].hitza, o[b].hitza, lexikoa);
+        const ah = ahaidetasuna(o[a].lerroa, o[b].lerroa, lexikoa); // lerro osoa: laguntzaileak (4.11)
         const zein = `${2 * a + 2}. eta ${2 * b + 2}. lerroak`;
-        if (ah.abisua && ah.erlazioa === "lema_bera") oharrak.push(`${zein}: lema bera, ${ah.lema} (${o[a].hitza} / ${o[b].hitza})`);
-        else if (ah.abisua && ah.erlazioa === "elkartu_egiaztatua")
-          oharrak.push(`${zein}: osagai errepikatua, ${ah.lema} (${o[a].hitza} / ${o[b].hitza})`);
+        const bik = `${bukaera(o[a])} / ${bukaera(o[b])}`;
+        if (ah.abisua && ah.erlazioa === "lema_bera") oharrak.push(`${zein}: lema bera, ${ah.lema} (${bik})`);
+        else if (ah.abisua && ah.erlazioa === "elkartu_egiaztatua") oharrak.push(`${zein}: osagai errepikatua, ${ah.lema} (${bik})`);
       }
   }
 
