@@ -1,5 +1,15 @@
 # Aldaketak
 
+## 0.2.0 — 2026-12-15
+
+Ebaluazio mailakatua (Python eta TypeScript, emaitza berdinak):
+
+- `ebaluatu()`: puntuazioa 0–100 eta `saria` 0–1, bost dimentsiorekin (neurria, errima, naturaltasuna, aberastasuna, etena), lerroz lerroko xehetasunarekin (silabak, lizentziak, kostua, naturaltasuna, etena).
+- Potoa zigor bereizia: × 0,7 errepikapen bakoitzeko (oin bera hiru aldiz = bi errepikapen); errima errepikatuaren aberastasuna ez da saritzen.
+- `sailkatu()`: hautagaiak ordenatu (`top_k`, `ondo_bakarrik`, `errepikatuak_kendu`), berdinketa-irizpide deterministekin.
+- Pisuak eta zigorrak `arauak.json`-en ("ebaluazioa"), balio esperimentalak.
+- Ebaluazio-tresna (`tools/ebaluatu.py`): multzo independentea, akats txertatuak, ñ aldaerak, lizentzien atalasea eta silaba-mutazioen sailkapena (`docs/ebaluazioa.md`).
+
 ## 0.1.2 — 2026-12-15
 
 Kanpoko berrikuspen batean aurkitutako akatsak zuzenduta (Python eta TypeScript):

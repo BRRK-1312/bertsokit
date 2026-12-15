@@ -34,6 +34,18 @@ d.akatsak     # ['3. lerroa: 7 silaba behar, 8–10 ditu',
               #  '6. lerroa: ez du errimatzen (ninduen)',
               #  'poto posiblea: hartu (2. eta 8. lerroak)']
 d.oharrak     # abisuak, ez akatsak: ['1. lerroa: ez dago etenik 5/5 (hitz baten erdian)', …]
+
+# Ebaluazio mailakatua (0.2.0): bertso-eskolarako eta IArako
+from bertsokit import ebaluatu, sailkatu
+
+e = ebaluatu(bertsoa, "zortziko txikia")
+e.puntuazioa  # 0–100, adib. 96.9
+e.saria       # 0–1 (IArako saria)
+e.neurria, e.errima, e.naturaltasuna, e.aberastasuna, e.etena   # dimentsioak, 0–100
+e.lerroak[2].lizentziak                                          # ['sinalefa']
+
+onenak = sailkatu(hautagaiak, "zortziko txikia", top_k=10, ondo_bakarrik=True, errepikatuak_kendu=True)
+onenak[0].testua, onenak[0].ebaluazioa.puntuazioa
 ```
 
 ### JavaScript / TypeScript
@@ -52,6 +64,22 @@ neurria(bertsoa, "zortziko txikia", { zorrotza: false }).akatsak;
 ```
 
 API bera da; izen konposatuak camelCase-n (`errimatzenDute`, `banatzeKostua`) eta aukerak objektu batean (`{ h, zorrotza }`).
+
+## Ebaluazio mailakatua
+
+`neurria()` balidatzaile formala da (ondo / akatsak). `ebaluatu()`-k puntuazio azalgarria ematen du, dimentsioka eta lerroz lerro:
+
+| Dimentsioa | Pisua | Zer neurtzen du |
+|---|---|---|
+| neurria | 30 | helburuko silaba-kopurura irits daitezkeen lerroak |
+| errima | 30 | erreferentziarekin eta elkarren artean errimatzen duten oinak |
+| naturaltasuna | 20 | lizentzien zigorra lerroko (sinalefa 0,5, bokal berdinak 0,5, goranzko diptongoa 0,75, ea/oa 0,75, diptongo-haustea 2, pilaketa +0,5) |
+| aberastasuna | 15 | ondoz ondoko oinen `aberastasuna()` (4 = 100); potoek 0 |
+| etena | 5 | 10eko lerroetan 5/5 etena (ez badago 10eko lerrorik, pisuak berrnormalizatzen dira) |
+
+Potoa zigor bereizia da: puntuazioa × 0,7 errepikapen bakoitzeko (oin bera hiru aldiz = bi errepikapen). Pisu eta zigor guztiak `arauak.json`-en daude ("ebaluazioa"), eta balio esperimentalak dira, bertsolariekin kalibratzeko.
+
+`sailkatu()`-k hautagaiak ordenatzen ditu (adib. hizkuntza-eredu batek sortuak): `top_k`, `ondo_bakarrik`, `errepikatuak_kendu`. Berdinketan: poto gutxiago, naturaltasun handiagoa, aberastasun handiagoa, kostu txikiagoa, jatorrizko ordena. Ez du inongo IA-eredurik behar.
 
 ## Arauak
 

@@ -5,3 +5,7 @@ export {
   type Oina, type ErrimaEmaitza, type Gakoa,
 } from "./errima.js";
 export { neurria, moldea, type Diagnosia, type Lerroa } from "./neurria.js";
+export {
+  ebaluatu, sailkatu,
+  type Ebaluazioa, type LerroEbaluazioa, type Hautagaia, type SailkatuAukerak,
+} from "./ebaluatu.js";

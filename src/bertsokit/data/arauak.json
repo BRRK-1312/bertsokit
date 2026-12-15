@@ -34,5 +34,20 @@
     },
     "laguntzaile_monosilaboak": ["da", "du", "dut", "naiz", "zen", "bat", "bi"],
     "klitikoak": ["ta", "ba"]
+  },
+  "ebaluazioa": {
+    "_oharra": "ebaluatu()-ren balio esperimentalak (berrikuspena, 2026-12-15); bertsolariekin kalibratzeko.",
+    "pisuak": {"neurria": 30, "errima": 30, "naturaltasuna": 20, "aberastasuna": 15, "etena": 5},
+    "lizentzia_zigorrak": {
+      "sinalefa": 0.5,
+      "bokal_berdinak": 0.5,
+      "goranzko_diptongoa": 0.75,
+      "ahozko_igoera": 0.75,
+      "diptongo_haustea": 2
+    },
+    "pilaketa_zigorra": 0.5,
+    "naturaltasun_eskala": 3,
+    "aberastasun_gehienezkoa": 4,
+    "poto_faktorea": 0.7
   }
 }
