@@ -7,6 +7,10 @@ import pytest
 from bertsokit import Hiztegia, Lexikoa, aberastasun_doitua, ahaidetasuna, errimak_bilatu, morfologia, neurria, oinak_sortu, osagaiak
 from bertsokit.morfologia import oinarria_badago
 
+def _json(x):
+    return json.loads(json.dumps(asdict(x), ensure_ascii=False))
+
+
 _DIR = os.path.join(os.path.dirname(__file__), "..", "fixtures")
 F = json.load(open(os.path.join(_DIR, "morfologia.json"), encoding="utf-8"))
 L = Lexikoa.irakurri(F["lexikoa"])
@@ -27,8 +31,7 @@ def test_morfologia(k):
     e = k["espero"]
     assert (m.lema, m.kategoria, m.atzizkiak, m.osagaiak, m.anbiguoa, m.ezaguna) == (
         e["lema"], e["kategoria"], e["atzizkiak"], e["osagaiak"], e["anbiguoa"], e["ezaguna"])
-    assert [asdict(a) for a in m.analisiak] == [{**a, "kategoriak": tuple(a["kategoriak"]), "osagaiak": tuple(a["osagaiak"])}
-                                                for a in e["analisiak"]]
+    assert [_json(a) for a in m.analisiak] == e["analisiak"]
 
 
 @pytest.mark.parametrize("k", F["osagaiak"], ids=lambda k: k["lema"])
@@ -38,7 +41,7 @@ def test_osagaiak(k):
 
 @pytest.mark.parametrize("k", F["ahaidetasuna"], ids=lambda k: f"{k['a']}/{k['b']}")
 def test_ahaidetasuna(k):
-    assert asdict(ahaidetasuna(k["a"], k["b"], L)) == k["espero"]
+    assert _json(ahaidetasuna(k["a"], k["b"], L)) == k["espero"]
 
 
 @pytest.mark.parametrize("k", F["oinarria_badago"], ids=lambda k: f"{k['hitza']}-{k['atzizkia']}")
@@ -48,10 +51,10 @@ def test_oinarria_badago(k):
 
 @pytest.mark.parametrize("k", F["aberastasun_doitua"], ids=lambda k: f"{k['a']}/{k['b']}")
 def test_aberastasun_doitua_lexikoarekin(k):
-    assert asdict(aberastasun_doitua(k["a"], k["b"], L)) == k["espero"]
+    assert _json(aberastasun_doitua(k["a"], k["b"], L)) == k["espero"]
 
 
-@pytest.mark.parametrize("k", F["neurria"], ids=lambda k: k["bertsoa"].splitlines()[5])
+@pytest.mark.parametrize("k", F["neurria"], ids=lambda k: k["bertsoa"].splitlines()[-1])
 def test_neurria_abisu_morfologikoak(k):
     d = neurria(k["bertsoa"], k["izena"], lexikoa=L)
     assert d.ondo == k["ondo"] and d.oharrak == k["oharrak"]
@@ -60,9 +63,40 @@ def test_neurria_abisu_morfologikoak(k):
 
 @pytest.mark.parametrize("k", F["errimak_bilatu"], ids=lambda k: k["hitza"])
 def test_errimak_bilatu_lexikoarekin(k):
-    assert [asdict(e) for e in errimak_bilatu(k["hitza"], H, lexikoa=L, **k["aukerak"])] == k["espero"]
+    assert [_json(e) for e in errimak_bilatu(k["hitza"], H, lexikoa=L, **k["aukerak"])] == k["espero"]
 
 
 @pytest.mark.parametrize("k", F["oinak_sortu"], ids=lambda k: json.dumps(k["aukerak"]))
 def test_oinak_sortu_lexikoarekin(k):
-    assert [asdict(m) for m in oinak_sortu(H, k["neurria"], lexikoa=L, **k["aukerak"])] == k["espero"]
+    assert [_json(m) for m in oinak_sortu(H, k["neurria"], lexikoa=L, **k["aukerak"])] == k["espero"]
+
+
+def test_ahaidetasuna_simetrikoa():
+    hitzak = F["simetria"]
+    for a in hitzak:
+        for b in hitzak:
+            x, y = _json(ahaidetasuna(a, b, L)), _json(ahaidetasuna(b, a, L))
+            y["analisia_a"], y["analisia_b"] = y["analisia_b"], y["analisia_a"]
+            assert x == y, (a, b)
+
+
+def test_cachea_aldaezina():
+    m = morfologia("etxea", L)
+    with pytest.raises((AttributeError, TypeError)):
+        m.analisiak.clear()
+    with pytest.raises(Exception):
+        m.analisiak = ()
+    assert morfologia("etxea", L).lema == "etxe"
+
+
+def test_lexikoak_zenbakidunak_baztertzen_ditu():
+    lex = Lexikoa.sortu([("MP3", "IZE"), ("80/20 arau", "IZE"), ("arau", "IZE"), ("½", "IZE")])
+    assert list(lex.lemak) == ["arau"]
+
+
+def test_elkartu_egiaztatuak_bakarrik_zigortzen_dute():
+    # elkartu-zerrenda hutsarekin, etxea / jatetxea ez da zigortzen (ondorioztatua bakarrik)
+    hutsa = Lexikoa.irakurri(F["lexikoa"], elkartuak={})
+    ah = ahaidetasuna("etxea", "jatetxea", hutsa)
+    assert (ah.erlazioa, ah.egoera, ah.zigorra, ah.abisua) == ("elkartu_ondorioztatua", "posiblea", False, False)
+    assert ahaidetasuna("etxea", "jatetxea", L).zigorra

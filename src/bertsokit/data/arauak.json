@@ -60,8 +60,9 @@
     "erro_bukaerak": ["tu", "du", "i", "n", ""],
     "elkarketa_formak": {"jat":  "jan", "ikas":  "ikasi", "eri":  "eri"},
     "osagaia": {
-      "_oharra": "Elkartua eta haren osagai nagusia (eskuinekoa) izena edo izenondoa dira (sail-katu ez); kategoriarik gabeko lexikoetan, edozein.",
+      "_oharra": "Elkartua eta haren osagai nagusia (eskuinekoa) izena edo izenondoa dira (sail-katu ez); kategoriarik gabeko lexikoetan, edozein. atzizki_buruak: atzizki eratorleak; horietan amaitzen den lema eratorria da, ez elkartua (mai-tasun, ari-keta, etor-kizun).",
       "kategoriak": ["IZE", "ADJ"],
+      "atzizki_buruak": ["tasun", "keta", "kizun", "keria", "garri", "tzaile", "kuntza"],
       "letra_min": 4,
       "silaba_min": 2,
       "aurrea_min": 3

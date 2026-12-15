@@ -88,7 +88,7 @@ def _etena_dago(testua: str, ezkerra: int, eskuina: int, **kw) -> bool:
 def neurria(bertsoa: str, izena: str, *, h: str = "isila", zorrotza: bool = False, lexikoa=None) -> Diagnosia:
     """Bertsoa (lerro bat lerro-erdi bakoitzeko) `izena` neurrian dagoen egiaztatu.
 
-    `lexikoa` (aukerakoa, 0.4.0): abisu morfologikoak (lema bera, osagai komuna) eta atzizki-errepikapena
+    `lexikoa` (aukerakoa, 0.4.0): abisu morfologikoak (lema bera egiaztatua, elkartu egiaztatua) eta atzizki-errepikapena
     morfologikoki egiaztatuta. Ez du `ondo` aldatzen."""
     puntuak, (luzea, laburra) = _moldea(izena)
     testuak = [l.strip() for l in bertsoa.strip().splitlines() if l.strip()]
@@ -139,10 +139,10 @@ def neurria(bertsoa: str, izena: str, *, h: str = "isila", zorrotza: bool = Fals
                     continue
                 ah = ahaidetasuna(o[a].hitza, o[b].hitza, lexikoa)
                 lerroak_ = f"{2 * a + 2}. eta {2 * b + 2}. lerroak"
-                if ah.poto_posiblea:
-                    oharrak.append(f"{lerroak_}: lema bera ({o[a].hitza} / {o[b].hitza})")
-                elif ah.barne_errepikapena:
-                    oharrak.append(f"{lerroak_}: osagai komuna, -{ah.osagai_komuna} ({o[a].hitza} / {o[b].hitza})")
+                if ah.abisua and ah.erlazioa == "lema_bera":
+                    oharrak.append(f"{lerroak_}: lema bera, {ah.lema} ({o[a].hitza} / {o[b].hitza})")
+                elif ah.abisua and ah.erlazioa == "elkartu_egiaztatua":
+                    oharrak.append(f"{lerroak_}: osagai errepikatua, {ah.lema} ({o[a].hitza} / {o[b].hitza})")
 
     kostua = sum(l.aukera.kostua for l in lerroak if l.aukera)
     return Diagnosia(izena, not akatsak, lerroak, errima, kostua, [a.mezua for a in akatsak], oharrak, akatsak)

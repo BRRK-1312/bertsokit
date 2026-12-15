@@ -1,0 +1,377 @@
+{
+ "_oharra": "Ahaidetasun morfologikoaren erregresio-multzoa: bertsokit 0.4.0ren 74 bikote, erabiltzaileak eskuz epaituak (2026-12-15). Hitzak BDBko errimetatik (bertso-lerrorik gabe) eta berrikuslearen kasuetatik. Epaiak: errepikapena (zigortu), lema_bera (abisua), elkartua_beste_adiera (ez zigortu), erlaziorik_ez. Kontuz: elkartu_egiaztatuak.json multzo honetatik sortu da, beraz ez da doitasun-neurketa independentea.",
+ "epaileak": "bertsokit-en egilea",
+ "data": "2026-12-15",
+ "bikoteak": [
+  {
+   "a": "aldarte",
+   "b": "arte",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "erretira",
+   "b": "tira",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "alderdia",
+   "b": "erdia",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "egia",
+   "b": "estrategia",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "haserrean",
+   "b": "errean",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "tira",
+   "b": "erretira",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "katua",
+   "b": "madarikatua",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "bidea",
+   "b": "konponbidea",
+   "epaia": "errepikapena"
+  },
+  {
+   "a": "gizarte",
+   "b": "arte",
+   "epaia": "elkartua_beste_adiera"
+  },
+  {
+   "a": "helburu",
+   "b": "buru",
+   "epaia": "elkartua_beste_adiera"
+  },
+  {
+   "a": "arrakastan",
+   "b": "kastan",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "erremedio",
+   "b": "medio",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "helburua",
+   "b": "burua",
+   "epaia": "elkartua_beste_adiera"
+  },
+  {
+   "a": "nabil",
+   "b": "dabil",
+   "epaia": "lema_bera"
+  },
+  {
+   "a": "bada",
+   "b": "gara",
+   "epaia": "lema_bera"
+  },
+  {
+   "a": "dituzu",
+   "b": "duzu",
+   "epaia": "lema_bera"
+  },
+  {
+   "a": "ditut",
+   "b": "dut",
+   "epaia": "lema_bera"
+  },
+  {
+   "a": "zenuen",
+   "b": "nuen",
+   "epaia": "lema_bera"
+  },
+  {
+   "a": "zenuen",
+   "b": "duen",
+   "epaia": "lema_bera"
+  },
+  {
+   "a": "nuen",
+   "b": "duen",
+   "epaia": "lema_bera"
+  },
+  {
+   "a": "dela",
+   "b": "direla",
+   "epaia": "lema_bera"
+  },
+  {
+   "a": "den",
+   "b": "diren",
+   "epaia": "lema_bera"
+  },
+  {
+   "a": "nago",
+   "b": "dago",
+   "epaia": "lema_bera"
+  },
+  {
+   "a": "doan",
+   "b": "joan",
+   "epaia": "lema_bera"
+  },
+  {
+   "a": "du",
+   "b": "dugu",
+   "epaia": "lema_bera"
+  },
+  {
+   "a": "gara",
+   "b": "bada",
+   "epaia": "lema_bera"
+  },
+  {
+   "a": "zaude",
+   "b": "gaude",
+   "epaia": "lema_bera"
+  },
+  {
+   "a": "zara",
+   "b": "gara",
+   "epaia": "lema_bera"
+  },
+  {
+   "a": "dago",
+   "b": "nago",
+   "epaia": "lema_bera"
+  },
+  {
+   "a": "ordea",
+   "b": "gordea",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "maisu",
+   "b": "su",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "ona",
+   "b": "sakona",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "ekin",
+   "b": "markarekin",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "drama",
+   "b": "ama",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "maitasunean",
+   "b": "unean",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "umea",
+   "b": "xumea",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "ukatu",
+   "b": "bukatu",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "bizi",
+   "b": "lehenbizi",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "adio",
+   "b": "dio",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "ke",
+   "b": "tanke",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "umea",
+   "b": "putakumea",
+   "epaia": "errepikapena"
+  },
+  {
+   "a": "nik",
+   "b": "dakit",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "erantzuna",
+   "b": "duzuna",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "itzazu",
+   "b": "zu",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "ziprixtindu",
+   "b": "agindu",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "arriskua",
+   "b": "montecristua",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "azala",
+   "b": "nazala",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "genduan",
+   "b": "moduan",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "aizu",
+   "b": "nauzu",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "oraindikan",
+   "b": "ahotsagatikan",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "baxu",
+   "b": "jatsu",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "bertatik",
+   "b": "beretik",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "maitasuna",
+   "b": "nortasuna",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "maitasuna",
+   "b": "anaitasuna",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "ariketa",
+   "b": "berriketa",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "iradokizuna",
+   "b": "etorkizuna",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "partzela",
+   "b": "kartzela",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "astebete",
+   "b": "asebete",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "nintzen",
+   "b": "sentitzen",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "baldintza",
+   "b": "hitza",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "tinko",
+   "b": "itxiko",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "serio",
+   "b": "balio",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "beroan",
+   "b": "ahoan",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "txarto",
+   "b": "kanpo",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "askorekin",
+   "b": "egin",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "eusten",
+   "b": "ikusten",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "garrasika",
+   "b": "josita",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "araba",
+   "b": "hartara",
+   "epaia": "erlaziorik_ez"
+  },
+  {
+   "a": "hartu",
+   "b": "hartzera",
+   "epaia": "lema_bera"
+  },
+  {
+   "a": "etxe",
+   "b": "etxeko",
+   "epaia": "lema_bera"
+  },
+  {
+   "a": "estrategia",
+   "b": "egia",
+   "epaia": "elkartua_beste_adiera"
+  },
+  {
+   "a": "etxea",
+   "b": "jatetxea",
+   "epaia": "errepikapena"
+  },
+  {
+   "a": "pilotaleku",
+   "b": "topaleku",
+   "epaia": "elkartua_beste_adiera"
+  },
+  {
+   "a": "apurtu",
+   "b": "lapurtu",
+   "epaia": "erlaziorik_ez"
+  }
+ ]
+}

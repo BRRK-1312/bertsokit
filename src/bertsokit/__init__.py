@@ -13,4 +13,4 @@ __all__ = ["silabak", "Neurketa", "Aukera", "Lotura",
     "Lexikoa", "morfologia", "Morfologia", "Analisia", "osagaiak", "ahaidetasuna", "Ahaidetasuna",
     "Hiztegia", "Sarrera", "errimak_bilatu", "ErrimaHautagaia", "oinak_sortu", "OinMultzoa",
            "ebaluatu", "sailkatu", "Ebaluazioa", "LerroEbaluazioa", "Hautagaia"]
-__version__ = "0.4.0"
+__version__ = "0.4.1"

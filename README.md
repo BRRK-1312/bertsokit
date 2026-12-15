@@ -138,7 +138,7 @@ Datuen lizentzia **CC BY-SA 4.0** da (Hermit Dave, FrequencyWords); hiztegi erat
 Motor propio arina (MIT, lineaz kanpo, Python eta TS emaitza berdinekin): atzizki bat kendu (deklinabidea, aditz-izena, partizipioa, forma jokatu ohikoenak) eta lema-hautagaiak lema-lexiko batean egiaztatu. Arauak `arauak.json`-en ("morfologia"). Lexikoa kanpokoa da:
 
 ```bash
-python tools/lexikoa_prestatu.py   # Open Data Euskadi (CC BY 4.0) → hiztegiak/opendata-euskadi-lexikoa.json (46.890 lema)
+python tools/lexikoa_prestatu.py   # Open Data Euskadi (CC BY 4.0) → hiztegiak/opendata-euskadi-lexikoa.json (46.889 lema)
 ```
 
 ```python
@@ -147,17 +147,30 @@ from bertsokit import Lexikoa, morfologia, ahaidetasuna, neurria, errimak_bilatu
 lexikoa = Lexikoa.kargatu("hiztegiak/opendata-euskadi-lexikoa.json")
 m = morfologia("etxeetatik", lexikoa)
 m.lema, m.kategoria, m.atzizkiak, m.osagaiak, m.anbiguoa      # 'etxe', 'IZE', ['etatik'], [], False
-morfologia("jatetxea", lexikoa).osagaiak                      # ['jat', 'etxe']
+morfologia("jatetxea", lexikoa).osagaiak                      # ['jan', 'etxe'] (egiaztatua)
 
-ahaidetasuna("etxea", "jatetxea", lexikoa)
-# Ahaidetasuna(lema_bera=False, osagai_komuna='etxe', atzizki_komuna='a', hitz_elkartua=True,
-#              kointzidentzia_grafikoa=False, poto_posiblea=False, egoera='egiaztatua', barne_errepikapena=True)
-ahaidetasuna("antza", "konfiantza", lexikoa).kointzidentzia_grafikoa   # True: ez da errepikapena
+ah = ahaidetasuna("etxea", "jatetxea", lexikoa)
+ah.erlazioa, ah.egoera, ah.abisua, ah.zigorra, ah.lema           # 'elkartu_egiaztatua', 'egiaztatua', True, True, 'etxe'
+ah.arrazoia, ah.analisia_a, ah.analisia_b                      # 'elkartu_egiaztatuak:jatetxe' + erabilitako analisiak
+ahaidetasuna("hartu", "hartzera", lexikoa).egoera              # 'posiblea' (hartzera: hartz / hartu / hartze)
+ahaidetasuna("estrategia", "egia", lexikoa).zigorra            # False: elkartu ondorioztatua, ez egiaztatua
 ```
 
-- `egoera="zehaztugabea"`: bietako bat lexikoan ez dago (adib. laguntzaile ez-ohikoak); orduan ez da ezer ondorioztatzen.
-- **`lexikoa=` aukerakoa** `neurria()`, `errimak()`, `aberastasun_doitua()`, `errimak_bilatu()` eta `oinak_sortu()`-n: barne-errepikapena morfologikoa da (lema bera edo baten lema bestearen osagaia; zehaztugabea bada, zigorrik ez), atzizkiak oinarria lexikoan badago bakarrik (*hartzera* bai, *atzera* ez), eta `neurria()`-k abisuak ematen ditu ("lema bera", "osagai komuna"). `ebaluatu()` ez da aldatzen.
-- Ebaluazioa (UD Basque-BDT test, 12.229 izen/izenondo/aditz/adberbio; Open Data Euskadi lexikoa): lema zuzena hautagaien artean **%90,9**, lehena **%86,4** (Apertium: %85,3). BDBn, barne-errepikapen abisuak ahapaldien %18,6tik %2,3ra. Xehetasunak: [docs/ebaluazioa.md](docs/ebaluazioa.md).
+`ahaidetasuna()` (0.4.1) analisi guztiak kontuan hartzen ditu, simetrikoa da, eta **ahaidetasuna eta zigorra bereizten ditu**:
+
+| Erlazioa | Abisua (`neurria`) | Zigorra (bilaketa) |
+|---|---|---|
+| Potoa zehatza | bai | bai |
+| Elkartu egiaztatua (`elkartu_egiaztatuak.json`), bi hitzen lehen analisian | bai | bai |
+| Lema bera, lema bakarrarekin (*nabil / dabil*) | bai | ez |
+| Lema bera posiblea (beste lema-hautagai batzuk: *bada*, *hartzera*) | ez (informazioa) | ez |
+| Erregelaz ondorioztatutako elkartua, osagai komuna | ez (informazioa) | ez |
+| Kointzidentzia grafikoa (*antza / konfiantza*), erlaziorik ez, zehaztugabea | ez | ez |
+
+- `egoera`: `egiaztatua`, `posiblea`, `ez` edo `zehaztugabea` (bietako bat lexikoan ez dago).
+- **Egiaztatutako elkartuak** fitxategi deklaratibo batean daude, iturriarekin (`src/bertsokit/data/elkartu_egiaztatuak.json`: *jatetxe*, *konponbide*, *putakume*); zerrenda propioa ere eman daiteke: `Lexikoa.kargatu(bidea, elkartuak={...})`.
+- **`lexikoa=` aukerakoa** `neurria()`, `errimak()`, `aberastasun_doitua()`, `errimak_bilatu()` eta `oinak_sortu()`-n: bilaketan `zigorra` duten bikoteak bakarrik zigortzen dira; atzizkiak oinarria lexikoan badago bakarrik (*hartzera* bai, *atzera* ez); `neurria()`-k abisuak ematen ditu ("lema bera", "osagai errepikatua"). `ebaluatu()` ez da aldatzen.
+- Ebaluazioa (UD Basque-BDT test, 12.229 izen/izenondo/aditz/adberbio; Open Data Euskadi lexikoa): lema zuzena hautagaien artean **%90,9**, lehena **%86,4** (Apertium: %85,3). Eskuz epaitutako 74 bikote (`docs/datuak/`, `tools/morfologia_berrikuspena.py`): 74/74 ados. BDBn, abisuak ahapaldien %1,1ean, eta 2 bikote zigortuak bakarrik. Xehetasunak: [docs/ebaluazioa.md](docs/ebaluazioa.md).
 - `tools/apertium_konparatu.py`: Apertium-ekin alderatzeko (GPL, kanpoko tresna; ez da paketean sartzen).
 
 ## Arauak

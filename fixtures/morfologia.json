@@ -306,6 +306,42 @@
     "kategoriak": [
      "IZE"
     ]
+   },
+   {
+    "lema": "puta",
+    "kategoriak": [
+     "IZE"
+    ]
+   },
+   {
+    "lema": "kume",
+    "kategoriak": [
+     "IZE"
+    ]
+   },
+   {
+    "lema": "putakume",
+    "kategoriak": [
+     "IZE"
+    ]
+   },
+   {
+    "lema": "ume",
+    "kategoriak": [
+     "IZE"
+    ]
+   },
+   {
+    "lema": "maitasun",
+    "kategoriak": [
+     "IZE"
+    ]
+   },
+   {
+    "lema": "asun",
+    "kategoriak": [
+     "IZE"
+    ]
    }
   ]
  },
@@ -329,7 +365,8 @@
       ],
       "atzizkia": "etatik",
       "mota": "izena",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -353,7 +390,8 @@
       ],
       "atzizkia": "a",
       "mota": "izena",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -377,7 +415,8 @@
       ],
       "atzizkia": "an",
       "mota": "izena",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -401,7 +440,8 @@
       ],
       "atzizkia": "ra",
       "mota": "izena",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -415,7 +455,7 @@
      "a"
     ],
     "osagaiak": [
-     "jat",
+     "jan",
      "etxe"
     ],
     "anbiguoa": false,
@@ -429,9 +469,10 @@
       "atzizkia": "a",
       "mota": "izena",
       "osagaiak": [
-       "jat",
+       "jan",
        "etxe"
-      ]
+      ],
+      "elkarketa": "egiaztatua"
      }
     ]
    }
@@ -455,7 +496,8 @@
       ],
       "atzizkia": "etan",
       "mota": "izena",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -477,7 +519,8 @@
       ],
       "atzizkia": "",
       "mota": "oina",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      },
      {
       "lema": "neska",
@@ -486,7 +529,8 @@
       ],
       "atzizkia": "a",
       "mota": "izena",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -510,7 +554,8 @@
       ],
       "atzizkia": "a",
       "mota": "izena",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      },
      {
       "lema": "lur",
@@ -519,7 +564,8 @@
       ],
       "atzizkia": "ra",
       "mota": "izena",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -543,7 +589,8 @@
       ],
       "atzizkia": "a",
       "mota": "izena",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      },
      {
       "lema": "ur",
@@ -552,7 +599,8 @@
       ],
       "atzizkia": "ra",
       "mota": "izena",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -576,7 +624,8 @@
       ],
       "atzizkia": "tzera",
       "mota": "aditza",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      },
      {
       "lema": "hartze",
@@ -585,7 +634,8 @@
       ],
       "atzizkia": "ra",
       "mota": "izena",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -609,7 +659,8 @@
       ],
       "atzizkia": "tzen",
       "mota": "aditza",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      },
      {
       "lema": "hartze",
@@ -618,7 +669,8 @@
       ],
       "atzizkia": "n",
       "mota": "izena",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -642,7 +694,8 @@
       ],
       "atzizkia": "ten",
       "mota": "aditza",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      },
      {
       "lema": "egite",
@@ -651,7 +704,8 @@
       ],
       "atzizkia": "n",
       "mota": "izena",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -675,7 +729,8 @@
       ],
       "atzizkia": "tea",
       "mota": "aditza",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      },
      {
       "lema": "egite",
@@ -684,7 +739,8 @@
       ],
       "atzizkia": "a",
       "mota": "izena",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -708,7 +764,8 @@
       ],
       "atzizkia": "tea",
       "mota": "aditza",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -732,7 +789,8 @@
       ],
       "atzizkia": "go",
       "mota": "partizipioa",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -756,7 +814,8 @@
       ],
       "atzizkia": "ko",
       "mota": "izena",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -780,7 +839,8 @@
       ],
       "atzizkia": "ta",
       "mota": "partizipioa",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -804,7 +864,8 @@
       ],
       "atzizkia": "dako",
       "mota": "partizipioa",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -826,7 +887,8 @@
       ],
       "atzizkia": "",
       "mota": "jokatua",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -848,7 +910,8 @@
       ],
       "atzizkia": "",
       "mota": "jokatua",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -870,7 +933,8 @@
       ],
       "atzizkia": "",
       "mota": "jokatua",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -892,7 +956,8 @@
       ],
       "atzizkia": "",
       "mota": "jokatua",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -914,7 +979,8 @@
       ],
       "atzizkia": "",
       "mota": "oina",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      },
      {
       "lema": "atzera",
@@ -923,7 +989,8 @@
       ],
       "atzizkia": "a",
       "mota": "izena",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      },
      {
       "lema": "atze",
@@ -932,7 +999,8 @@
       ],
       "atzizkia": "ra",
       "mota": "izena",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -954,7 +1022,8 @@
       ],
       "atzizkia": "",
       "mota": "oina",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      },
      {
       "lema": "konfiantza",
@@ -963,7 +1032,8 @@
       ],
       "atzizkia": "a",
       "mota": "izena",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -985,7 +1055,8 @@
       ],
       "atzizkia": "",
       "mota": "oina",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      },
      {
       "lema": "antza",
@@ -994,7 +1065,8 @@
       ],
       "atzizkia": "a",
       "mota": "izena",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      },
      {
       "lema": "antz",
@@ -1003,7 +1075,8 @@
       ],
       "atzizkia": "a",
       "mota": "izena",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -1027,7 +1100,8 @@
       ],
       "atzizkia": "arekin",
       "mota": "izena",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -1051,7 +1125,8 @@
       ],
       "atzizkia": "ek",
       "mota": "izena",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -1087,7 +1162,8 @@
       ],
       "atzizkia": "ra",
       "mota": "izena",
-      "osagaiak": []
+      "osagaiak": [],
+      "elkarketa": ""
      }
     ]
    }
@@ -1103,13 +1179,81 @@
     "ezaguna": false,
     "analisiak": []
    }
+  },
+  {
+   "hitza": "putakumea",
+   "espero": {
+    "lema": "putakume",
+    "kategoria": "IZE",
+    "atzizkiak": [
+     "a"
+    ],
+    "osagaiak": [
+     "puta",
+     "kume"
+    ],
+    "anbiguoa": false,
+    "ezaguna": true,
+    "analisiak": [
+     {
+      "lema": "putakume",
+      "kategoriak": [
+       "IZE"
+      ],
+      "atzizkia": "a",
+      "mota": "izena",
+      "osagaiak": [
+       "puta",
+       "kume"
+      ],
+      "elkarketa": "egiaztatua"
+     }
+    ]
+   }
+  },
+  {
+   "hitza": "maitasuna",
+   "espero": {
+    "lema": "maitasun",
+    "kategoria": "IZE",
+    "atzizkiak": [
+     "a"
+    ],
+    "osagaiak": [],
+    "anbiguoa": false,
+    "ezaguna": true,
+    "analisiak": [
+     {
+      "lema": "maitasun",
+      "kategoriak": [
+       "IZE"
+      ],
+      "atzizkia": "a",
+      "mota": "izena",
+      "osagaiak": [],
+      "elkarketa": ""
+     }
+    ]
+   }
+  },
+  {
+   "hitza": "mp",
+   "espero": {
+    "lema": null,
+    "kategoria": null,
+    "atzizkiak": [],
+    "osagaiak": [],
+    "anbiguoa": false,
+    "ezaguna": false,
+    "analisiak": []
+   }
   }
  ],
  "osagaiak": [
   {
    "lema": "jatetxe",
    "espero": [
-    "jat",
+    "jan",
     "etxe"
    ]
   },
@@ -1144,7 +1288,7 @@
   {
    "lema": "konponbide",
    "espero": [
-    "konpon",
+    "konpondu",
     "bide"
    ]
   },
@@ -1163,6 +1307,17 @@
   {
    "lema": "kondena",
    "espero": []
+  },
+  {
+   "lema": "putakume",
+   "espero": [
+    "puta",
+    "kume"
+   ]
+  },
+  {
+   "lema": "maitasun",
+   "espero": []
   }
  ],
  "ahaidetasuna": [
@@ -1170,168 +1325,554 @@
    "a": "etxea",
    "b": "jatetxea",
    "espero": {
-    "lema_bera": false,
+    "erlazioa": "elkartu_egiaztatua",
+    "egoera": "egiaztatua",
+    "abisua": true,
+    "zigorra": true,
+    "lema": "etxe",
     "osagai_komuna": "etxe",
     "atzizki_komuna": "a",
-    "hitz_elkartua": true,
-    "kointzidentzia_grafikoa": false,
-    "poto_posiblea": false,
-    "egoera": "egiaztatua",
-    "barne_errepikapena": true
+    "arrazoia": "elkartu_egiaztatuak:jatetxe",
+    "analisia_a": {
+     "lema": "etxe",
+     "kategoriak": [
+      "IZE"
+     ],
+     "atzizkia": "a",
+     "mota": "izena",
+     "osagaiak": [],
+     "elkarketa": ""
+    },
+    "analisia_b": {
+     "lema": "jatetxe",
+     "kategoriak": [
+      "IZE"
+     ],
+     "atzizkia": "a",
+     "mota": "izena",
+     "osagaiak": [
+      "jan",
+      "etxe"
+     ],
+     "elkarketa": "egiaztatua"
+    }
    }
   },
   {
    "a": "antza",
    "b": "konfiantza",
    "espero": {
-    "lema_bera": false,
+    "erlazioa": "kointzidentzia",
+    "egoera": "ez",
+    "abisua": false,
+    "zigorra": false,
+    "lema": null,
     "osagai_komuna": null,
     "atzizki_komuna": null,
-    "hitz_elkartua": false,
-    "kointzidentzia_grafikoa": true,
-    "poto_posiblea": false,
-    "egoera": "egiaztatua",
-    "barne_errepikapena": false
+    "arrazoia": "kointzidentzia_grafikoa",
+    "analisia_a": {
+     "lema": "antza",
+     "kategoriak": [
+      "ADB"
+     ],
+     "atzizkia": "",
+     "mota": "oina",
+     "osagaiak": [],
+     "elkarketa": ""
+    },
+    "analisia_b": {
+     "lema": "konfiantza",
+     "kategoriak": [
+      "IZE"
+     ],
+     "atzizkia": "",
+     "mota": "oina",
+     "osagaiak": [],
+     "elkarketa": ""
+    }
    }
   },
   {
    "a": "ditu",
    "b": "aditu",
    "espero": {
-    "lema_bera": false,
+    "erlazioa": "zehaztugabea",
+    "egoera": "zehaztugabea",
+    "abisua": false,
+    "zigorra": false,
+    "lema": null,
     "osagai_komuna": null,
     "atzizki_komuna": null,
-    "hitz_elkartua": false,
-    "kointzidentzia_grafikoa": false,
-    "poto_posiblea": false,
-    "egoera": "zehaztugabea",
-    "barne_errepikapena": false
+    "arrazoia": "analisirik_ez",
+    "analisia_a": {
+     "lema": "ukan",
+     "kategoriak": [
+      "ADI"
+     ],
+     "atzizkia": "",
+     "mota": "jokatua",
+     "osagaiak": [],
+     "elkarketa": ""
+    },
+    "analisia_b": null
    }
   },
   {
    "a": "kondena",
    "b": "dena",
    "espero": {
-    "lema_bera": false,
+    "erlazioa": "kointzidentzia",
+    "egoera": "ez",
+    "abisua": false,
+    "zigorra": false,
+    "lema": null,
     "osagai_komuna": null,
     "atzizki_komuna": null,
-    "hitz_elkartua": false,
-    "kointzidentzia_grafikoa": true,
-    "poto_posiblea": false,
-    "egoera": "egiaztatua",
-    "barne_errepikapena": false
+    "arrazoia": "kointzidentzia_grafikoa",
+    "analisia_a": {
+     "lema": "kondena",
+     "kategoriak": [
+      "IZE"
+     ],
+     "atzizkia": "",
+     "mota": "oina",
+     "osagaiak": [],
+     "elkarketa": ""
+    },
+    "analisia_b": {
+     "lema": "dena",
+     "kategoriak": [
+      "DET"
+     ],
+     "atzizkia": "",
+     "mota": "oina",
+     "osagaiak": [],
+     "elkarketa": ""
+    }
    }
   },
   {
    "a": "pilotaleku",
    "b": "topaleku",
    "espero": {
-    "lema_bera": false,
+    "erlazioa": "osagai_komuna",
+    "egoera": "posiblea",
+    "abisua": false,
+    "zigorra": false,
+    "lema": null,
     "osagai_komuna": "leku",
     "atzizki_komuna": null,
-    "hitz_elkartua": true,
-    "kointzidentzia_grafikoa": false,
-    "poto_posiblea": false,
-    "egoera": "egiaztatua",
-    "barne_errepikapena": false
+    "arrazoia": "osagai_komuna",
+    "analisia_a": {
+     "lema": "pilotaleku",
+     "kategoriak": [
+      "IZE"
+     ],
+     "atzizkia": "",
+     "mota": "oina",
+     "osagaiak": [
+      "pilota",
+      "leku"
+     ],
+     "elkarketa": "ondorioztatua"
+    },
+    "analisia_b": {
+     "lema": "topaleku",
+     "kategoriak": [
+      "IZE"
+     ],
+     "atzizkia": "",
+     "mota": "oina",
+     "osagaiak": [
+      "topa",
+      "leku"
+     ],
+     "elkarketa": "ondorioztatua"
+    }
    }
   },
   {
    "a": "apurtu",
    "b": "lapurtu",
    "espero": {
-    "lema_bera": false,
+    "erlazioa": "kointzidentzia",
+    "egoera": "ez",
+    "abisua": false,
+    "zigorra": false,
+    "lema": null,
     "osagai_komuna": null,
     "atzizki_komuna": null,
-    "hitz_elkartua": false,
-    "kointzidentzia_grafikoa": true,
-    "poto_posiblea": false,
-    "egoera": "egiaztatua",
-    "barne_errepikapena": false
+    "arrazoia": "kointzidentzia_grafikoa",
+    "analisia_a": {
+     "lema": "apurtu",
+     "kategoriak": [
+      "ADI"
+     ],
+     "atzizkia": "",
+     "mota": "oina",
+     "osagaiak": [],
+     "elkarketa": ""
+    },
+    "analisia_b": {
+     "lema": "lapurtu",
+     "kategoriak": [
+      "ADI"
+     ],
+     "atzizkia": "",
+     "mota": "oina",
+     "osagaiak": [],
+     "elkarketa": ""
+    }
    }
   },
   {
    "a": "etxea",
    "b": "etxean",
    "espero": {
-    "lema_bera": true,
+    "erlazioa": "lema_bera",
+    "egoera": "egiaztatua",
+    "abisua": true,
+    "zigorra": false,
+    "lema": "etxe",
     "osagai_komuna": null,
     "atzizki_komuna": null,
-    "hitz_elkartua": false,
-    "kointzidentzia_grafikoa": false,
-    "poto_posiblea": true,
-    "egoera": "egiaztatua",
-    "barne_errepikapena": true
+    "arrazoia": "lema_bakarra",
+    "analisia_a": {
+     "lema": "etxe",
+     "kategoriak": [
+      "IZE"
+     ],
+     "atzizkia": "a",
+     "mota": "izena",
+     "osagaiak": [],
+     "elkarketa": ""
+    },
+    "analisia_b": {
+     "lema": "etxe",
+     "kategoriak": [
+      "IZE"
+     ],
+     "atzizkia": "an",
+     "mota": "izena",
+     "osagaiak": [],
+     "elkarketa": ""
+    }
    }
   },
   {
    "a": "leku",
    "b": "pilotaleku",
    "espero": {
-    "lema_bera": false,
+    "erlazioa": "elkartu_ondorioztatua",
+    "egoera": "posiblea",
+    "abisua": false,
+    "zigorra": false,
+    "lema": "leku",
     "osagai_komuna": "leku",
     "atzizki_komuna": null,
-    "hitz_elkartua": true,
-    "kointzidentzia_grafikoa": false,
-    "poto_posiblea": false,
-    "egoera": "egiaztatua",
-    "barne_errepikapena": true
+    "arrazoia": "elkartu_erregela",
+    "analisia_a": {
+     "lema": "leku",
+     "kategoriak": [
+      "IZE"
+     ],
+     "atzizkia": "",
+     "mota": "oina",
+     "osagaiak": [],
+     "elkarketa": ""
+    },
+    "analisia_b": {
+     "lema": "pilotaleku",
+     "kategoriak": [
+      "IZE"
+     ],
+     "atzizkia": "",
+     "mota": "oina",
+     "osagaiak": [
+      "pilota",
+      "leku"
+     ],
+     "elkarketa": "ondorioztatua"
+    }
    }
   },
   {
    "a": "buru",
    "b": "helburu",
    "espero": {
-    "lema_bera": false,
+    "erlazioa": "elkartu_ondorioztatua",
+    "egoera": "posiblea",
+    "abisua": false,
+    "zigorra": false,
+    "lema": "buru",
     "osagai_komuna": "buru",
     "atzizki_komuna": null,
-    "hitz_elkartua": true,
-    "kointzidentzia_grafikoa": false,
-    "poto_posiblea": false,
-    "egoera": "egiaztatua",
-    "barne_errepikapena": true
+    "arrazoia": "elkartu_erregela",
+    "analisia_a": {
+     "lema": "buru",
+     "kategoriak": [
+      "IZE"
+     ],
+     "atzizkia": "",
+     "mota": "oina",
+     "osagaiak": [],
+     "elkarketa": ""
+    },
+    "analisia_b": {
+     "lema": "helburu",
+     "kategoriak": [
+      "IZE"
+     ],
+     "atzizkia": "",
+     "mota": "oina",
+     "osagaiak": [
+      "hel",
+      "buru"
+     ],
+     "elkarketa": "ondorioztatua"
+    }
    }
   },
   {
    "a": "etxea",
    "b": "banketxea",
    "espero": {
-    "lema_bera": false,
+    "erlazioa": "elkartu_ondorioztatua",
+    "egoera": "posiblea",
+    "abisua": false,
+    "zigorra": false,
+    "lema": "etxe",
     "osagai_komuna": "etxe",
     "atzizki_komuna": "a",
-    "hitz_elkartua": true,
-    "kointzidentzia_grafikoa": false,
-    "poto_posiblea": false,
-    "egoera": "egiaztatua",
-    "barne_errepikapena": true
+    "arrazoia": "elkartu_erregela",
+    "analisia_a": {
+     "lema": "etxe",
+     "kategoriak": [
+      "IZE"
+     ],
+     "atzizkia": "a",
+     "mota": "izena",
+     "osagaiak": [],
+     "elkarketa": ""
+    },
+    "analisia_b": {
+     "lema": "banketxe",
+     "kategoriak": [
+      "IZE"
+     ],
+     "atzizkia": "a",
+     "mota": "izena",
+     "osagaiak": [
+      "bank",
+      "etxe"
+     ],
+     "elkarketa": "ondorioztatua"
+    }
    }
   },
   {
    "a": "etxea",
    "b": "xyz",
    "espero": {
-    "lema_bera": false,
+    "erlazioa": "zehaztugabea",
+    "egoera": "zehaztugabea",
+    "abisua": false,
+    "zigorra": false,
+    "lema": null,
     "osagai_komuna": null,
     "atzizki_komuna": null,
-    "hitz_elkartua": false,
-    "kointzidentzia_grafikoa": false,
-    "poto_posiblea": false,
-    "egoera": "zehaztugabea",
-    "barne_errepikapena": false
+    "arrazoia": "analisirik_ez",
+    "analisia_a": {
+     "lema": "etxe",
+     "kategoriak": [
+      "IZE"
+     ],
+     "atzizkia": "a",
+     "mota": "izena",
+     "osagaiak": [],
+     "elkarketa": ""
+    },
+    "analisia_b": null
    }
   },
   {
    "a": "etxea",
    "b": "etxea",
    "espero": {
-    "lema_bera": true,
-    "osagai_komuna": null,
-    "atzizki_komuna": "a",
-    "hitz_elkartua": false,
-    "kointzidentzia_grafikoa": false,
-    "poto_posiblea": false,
+    "erlazioa": "potoa",
     "egoera": "egiaztatua",
-    "barne_errepikapena": false
+    "abisua": true,
+    "zigorra": true,
+    "lema": "etxe",
+    "osagai_komuna": null,
+    "atzizki_komuna": null,
+    "arrazoia": "forma_berdina",
+    "analisia_a": {
+     "lema": "etxe",
+     "kategoriak": [
+      "IZE"
+     ],
+     "atzizkia": "a",
+     "mota": "izena",
+     "osagaiak": [],
+     "elkarketa": ""
+    },
+    "analisia_b": {
+     "lema": "etxe",
+     "kategoriak": [
+      "IZE"
+     ],
+     "atzizkia": "a",
+     "mota": "izena",
+     "osagaiak": [],
+     "elkarketa": ""
+    }
+   }
+  },
+  {
+   "a": "umea",
+   "b": "putakumea",
+   "espero": {
+    "erlazioa": "elkartu_egiaztatua",
+    "egoera": "egiaztatua",
+    "abisua": true,
+    "zigorra": true,
+    "lema": "ume",
+    "osagai_komuna": "ume",
+    "atzizki_komuna": "a",
+    "arrazoia": "elkartu_egiaztatuak:putakume",
+    "analisia_a": {
+     "lema": "ume",
+     "kategoriak": [
+      "IZE"
+     ],
+     "atzizkia": "a",
+     "mota": "izena",
+     "osagaiak": [],
+     "elkarketa": ""
+    },
+    "analisia_b": {
+     "lema": "putakume",
+     "kategoriak": [
+      "IZE"
+     ],
+     "atzizkia": "a",
+     "mota": "izena",
+     "osagaiak": [
+      "puta",
+      "kume"
+     ],
+     "elkarketa": "egiaztatua"
+    }
+   }
+  },
+  {
+   "a": "hartu",
+   "b": "hartzera",
+   "espero": {
+    "erlazioa": "lema_bera",
+    "egoera": "posiblea",
+    "abisua": false,
+    "zigorra": false,
+    "lema": "hartu",
+    "osagai_komuna": null,
+    "atzizki_komuna": null,
+    "arrazoia": "lema_hautagaietan",
+    "analisia_a": {
+     "lema": "hartu",
+     "kategoriak": [
+      "ADI"
+     ],
+     "atzizkia": "",
+     "mota": "oina",
+     "osagaiak": [],
+     "elkarketa": ""
+    },
+    "analisia_b": {
+     "lema": "hartu",
+     "kategoriak": [
+      "ADI"
+     ],
+     "atzizkia": "tzera",
+     "mota": "aditza",
+     "osagaiak": [],
+     "elkarketa": ""
+    }
+   }
+  },
+  {
+   "a": "dago",
+   "b": "nago",
+   "espero": {
+    "erlazioa": "lema_bera",
+    "egoera": "egiaztatua",
+    "abisua": true,
+    "zigorra": false,
+    "lema": "egon",
+    "osagai_komuna": null,
+    "atzizki_komuna": null,
+    "arrazoia": "lema_bakarra",
+    "analisia_a": {
+     "lema": "egon",
+     "kategoriak": [
+      "ADI"
+     ],
+     "atzizkia": "",
+     "mota": "jokatua",
+     "osagaiak": [],
+     "elkarketa": ""
+    },
+    "analisia_b": {
+     "lema": "egon",
+     "kategoriak": [
+      "ADI"
+     ],
+     "atzizkia": "",
+     "mota": "jokatua",
+     "osagaiak": [],
+     "elkarketa": ""
+    }
+   }
+  },
+  {
+   "a": "maitasuna",
+   "b": "nortasuna",
+   "espero": {
+    "erlazioa": "zehaztugabea",
+    "egoera": "zehaztugabea",
+    "abisua": false,
+    "zigorra": false,
+    "lema": null,
+    "osagai_komuna": null,
+    "atzizki_komuna": null,
+    "arrazoia": "analisirik_ez",
+    "analisia_a": {
+     "lema": "maitasun",
+     "kategoriak": [
+      "IZE"
+     ],
+     "atzizkia": "a",
+     "mota": "izena",
+     "osagaiak": [],
+     "elkarketa": ""
+    },
+    "analisia_b": null
+   }
+  },
+  {
+   "a": "",
+   "b": "etxea",
+   "espero": {
+    "erlazioa": "zehaztugabea",
+    "egoera": "zehaztugabea",
+    "abisua": false,
+    "zigorra": false,
+    "lema": null,
+    "osagai_komuna": null,
+    "atzizki_komuna": null,
+    "arrazoia": "hitzik_ez",
+    "analisia_a": null,
+    "analisia_b": null
    }
   }
  ],
@@ -1436,7 +1977,7 @@
    "ondo": true,
    "oharrak": [
     "atzizki bera 2 oinetan (-tzera): hartzera / sartzera",
-    "6. eta 8. lerroak: osagai komuna, -etxe (jatetxera / etxera)"
+    "6. eta 8. lerroak: osagai errepikatua, etxe (jatetxera / etxera)"
    ],
    "oharrak_lexikorik_gabe": [
     "atzizki bera 2 oinetan (-tzera): hartzera / sartzera"
@@ -1452,6 +1993,15 @@
    "oharrak_lexikorik_gabe": [
     "atzizki bera 3 oinetan (-tzera): hartzera / sartzera / atzera"
    ]
+  },
+  {
+   "bertsoa": "Goizean goiz jaiki naiz\nkalean nabil\nkalera irten eta\nlagunak dabil",
+   "izena": "kopla txikia",
+   "ondo": false,
+   "oharrak": [
+    "2. eta 4. lerroak: lema bera, ibili (nabil / dabil)"
+   ],
+   "oharrak_lexikorik_gabe": []
   }
  ],
  "errimak_bilatu": [
@@ -1928,5 +2478,38 @@
     }
    ]
   }
+ ],
+ "simetria": [
+  "",
+  "aditu",
+  "antza",
+  "apurtu",
+  "banketxea",
+  "bidea",
+  "buru",
+  "dabil",
+  "dago",
+  "dena",
+  "ditu",
+  "etxea",
+  "etxean",
+  "hartu",
+  "hartzera",
+  "helburu",
+  "jatetxea",
+  "kondena",
+  "konfiantza",
+  "konponbidea",
+  "lapurtu",
+  "leku",
+  "maitasuna",
+  "nabil",
+  "nago",
+  "nortasuna",
+  "pilotaleku",
+  "putakumea",
+  "topaleku",
+  "umea",
+  "xyz"
  ]
 }

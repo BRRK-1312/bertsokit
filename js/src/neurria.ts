@@ -141,8 +141,9 @@ export function neurria(bertsoa: string, izena: string, aukerak: NeurriaAukerak 
         if (errima.potoak.some(([x, y]) => x === a && y === b) || !batDatoz(o[a].gakoa, o[b].gakoa)) continue;
         const ah = ahaidetasuna(o[a].hitza, o[b].hitza, lexikoa);
         const zein = `${2 * a + 2}. eta ${2 * b + 2}. lerroak`;
-        if (ah.potoPosiblea) oharrak.push(`${zein}: lema bera (${o[a].hitza} / ${o[b].hitza})`);
-        else if (ah.barneErrepikapena) oharrak.push(`${zein}: osagai komuna, -${ah.osagaiKomuna} (${o[a].hitza} / ${o[b].hitza})`);
+        if (ah.abisua && ah.erlazioa === "lema_bera") oharrak.push(`${zein}: lema bera, ${ah.lema} (${o[a].hitza} / ${o[b].hitza})`);
+        else if (ah.abisua && ah.erlazioa === "elkartu_egiaztatua")
+          oharrak.push(`${zein}: osagai errepikatua, ${ah.lema} (${o[a].hitza} / ${o[b].hitza})`);
       }
   }
 

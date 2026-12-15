@@ -1,0 +1,9 @@
+{
+  "_oharra": "Egiaztatutako hitz elkartuak: errima-bilaketan zigortzen diren bakarrak (0.4.1). Erregelaz ondorioztatutako elkartuek ez dute zigortzen. Sarrera bakoitzak: osagaiak (lemak), errepikatua (zein lemaren errepikapena den) eta iturria. Zabal daiteke; Lexikoa-ri beste zerrenda bat ere eman dakioke.",
+  "lizentzia": "MIT",
+  "elkartuak": {
+    "jatetxe": {"osagaiak": ["jan", "etxe"], "errepikatua": "etxe", "iturria": "eskuzko berrikuspena 2026-12-15: etxea / jatetxea"},
+    "konponbide": {"osagaiak": ["konpondu", "bide"], "errepikatua": "bide", "iturria": "eskuzko berrikuspena 2026-12-15 (BDB): bidea / konponbidea"},
+    "putakume": {"osagaiak": ["puta", "kume"], "errepikatua": "ume", "iturria": "eskuzko berrikuspena 2026-12-15 (BDB): umea / putakumea"}
+  }
+}

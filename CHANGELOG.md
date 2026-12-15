@@ -1,5 +1,18 @@
 # Aldaketak
 
+## 0.4.1 — garapenean
+
+Morfologiaren fidagarritasuna (laugarren berrikuspena eta 74 bikoteren eskuzko epaiak). Lehentasuna: positibo faltsuak murriztea, errepikapen gutxiago detektatzearen kostuan ere. `ebaluatu()` ez da aldatzen.
+
+- `ahaidetasuna()` berria: `erlazioa`, `egoera` (egiaztatua / posiblea / ez / zehaztugabea), **`abisua` eta `zigorra` bereizita**, `lema`, `osagai_komuna`, `atzizki_komuna`, `arrazoia` eta erabilitako analisiak (`analisia_a`, `analisia_b`). Analisi guztiak kontuan hartzen ditu eta simetrikoa da.
+- Erregelaz ondorioztatutako elkartuek ez dute zigortzen (eskuzko berrikuspenean 13tik 1 bakarrik zen errepikapena): `posiblea`. Zigortzen dutenak: potoa zehatza eta **egiaztatutako elkartuak**, fitxategi deklaratibo bereizi batean iturriarekin (`elkartu_egiaztatuak.json`: jatetxe, konponbide, putakume), bi hitzen lehen analisian bakarrik. `Lexikoa(..., elkartuak=...)` zerrenda propioa onartzen du.
+- Lema bera: `egiaztatua` (abisua) bi hitzek lema bakarra dutenean (*nabil / dabil*); `posiblea` (informazioa) beste hautagai batzuk daudenean (*bada / gara*, *hartu / hartzera*).
+- Atzizki eratorleak (*-tasun*, *-keta*, *-kizun*, *-keria*, *-garri*, *-tzaile*, *-kuntza*) ez dira elkartu-osagaiak.
+- `Morfologia` aldaezina (cachea ezin da kanpotik aldatu; TSn `Object.freeze`).
+- `Lexikoa.sortu()` eta `tools/lexikoa_prestatu.py`: zenbakidun sarrerak garbitu aurretik baztertzen dira (MP3 ez da *mp* bihurtzen): 46.889 lema.
+- `Analisia.elkarketa`: egiaztatua / ondorioztatua.
+- `docs/datuak/morfologia-berrikuspena-2026-12-15.json` (74 bikote, hitzak eta epaiak) eta `tools/morfologia_berrikuspena.py`: 74/74 ados.
+
 ## 0.4.0 — garapenean
 
 Analisi morfologikoa (motor propioa, Python eta TS emaitza berdinekin, lineaz kanpo). `ebaluatu()` ez da aldatzen.

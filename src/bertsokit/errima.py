@@ -261,14 +261,14 @@ def _doitu(a: str, b: str, balioa: float, kopurua: int | None, barnea: bool = Tr
     """a, b: oin-hitzak (garbituak); balioa: aberastasun fonetikoa; kopurua: atzizki komuna duten
     oinak multzoan (bikote soil batean 2). None: goi-muga, edozein multzotan (bilaketa mugatzeko).
     barnea=False: barne-errepikapena ez da aplikatzen (ebaluatu()). lexikoa (0.4.0): barne-errepikapena
-    morfologikoa (lema bera edo osagaia, ahaidetasuna()); zehaztugabea bada, ez da zigortzen."""
+    morfologikoa: ahaidetasuna().zigorra (elkartu egiaztatuak bakarrik, 0.4.1)."""
     if a and a == b:
         return AberastasunDoitua(balioa, 0.0, False, None, True, 0.0)
     if not barnea:
         barne = False
     elif lexikoa is not None:
         from .morfologia import ahaidetasuna
-        barne = ahaidetasuna(a, b, lexikoa).barne_errepikapena
+        barne = ahaidetasuna(a, b, lexikoa).zigorra
     else:
         barne = _barne_errepikapena(a, b)
     atzizkia = _atzizki_komuna(a, b, lexikoa)

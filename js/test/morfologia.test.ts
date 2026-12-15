@@ -59,3 +59,32 @@ it.each((F.errimak_bilatu as any[]).map((k) => [k.hitza, k]))("errimakBilatu lex
 it.each((F.oinak_sortu as any[]).map((k) => [JSON.stringify(k.aukerak), k]))("oinakSortu lexikoarekin %s", (_, k: any) => {
   expect(oinakSortu(H, k.neurria, { ...camel(k.aukerak), lexikoa: L })).toEqual((k.espero as any[]).map(camel));
 });
+
+it("ahaidetasuna simetrikoa", () => {
+  const hitzak = F.simetria as string[];
+  for (const a of hitzak)
+    for (const b of hitzak) {
+      const [x, y] = [ahaidetasuna(a, b, L), ahaidetasuna(b, a, L)];
+      expect({ ...y, analisiaA: y.analisiaB, analisiaB: y.analisiaA }).toEqual(x);
+    }
+});
+
+it("cachea aldaezina", () => {
+  const m = morfologia("etxea", L);
+  expect(() => (m.analisiak as any[]).splice(0)).toThrow();
+  expect(() => { (m as any).lema = "x"; }).toThrow();
+  expect(morfologia("etxea", L).analisiak.length).toBeGreaterThan(0);
+  expect(morfologia("etxea", L).lema).toBe("etxe");
+});
+
+it("lexikoak zenbakidunak baztertzen ditu", () => {
+  const lex = Lexikoa.sortu([["MP3", "IZE"], ["80/20 arau", "IZE"], ["arau", "IZE"], ["½", "IZE"]]);
+  expect([...lex.lemak.keys()]).toEqual(["arau"]);
+});
+
+it("elkartu egiaztatuak bakarrik zigortzen dute", () => {
+  const hutsa = Lexikoa.irakurri(F.lexikoa, {});
+  const ah = ahaidetasuna("etxea", "jatetxea", hutsa);
+  expect([ah.erlazioa, ah.egoera, ah.zigorra, ah.abisua]).toEqual(["elkartu_ondorioztatua", "posiblea", false, false]);
+  expect(ahaidetasuna("etxea", "jatetxea", L).zigorra).toBe(true);
+});

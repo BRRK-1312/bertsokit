@@ -42,7 +42,8 @@ oinakSortu(["hartu", "sartu", "lortu", "sortu"], "kopla txikia");          // es
 import { Lexikoa, morfologia, ahaidetasuna } from "bertsokit";
 const lexikoa = await Lexikoa.kargatu("opendata-euskadi-lexikoa.json");
 morfologia("etxeetatik", lexikoa).lema;                 // "etxe"
-ahaidetasuna("etxea", "jatetxea", lexikoa).osagaiKomuna;  // "etxe"
+const ah = ahaidetasuna("etxea", "jatetxea", lexikoa);
+ah.erlazioa, ah.egoera, ah.zigorra;                      // "elkartu_egiaztatua", "egiaztatua", true
 neurria(bertsoa, "zortziko txikia", { lexikoa });       // abisu morfologikoak
 ```
 

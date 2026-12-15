@@ -1,4 +1,4 @@
-# Ebaluazioa — bertsokit 0.4.0
+# Ebaluazioa — bertsokit 0.4.1
 
 2026-12-15. Script-a: `tools/ebaluatu.py`. Corpusa ez dago biltegian (BDB, Bertsozaleren baimenarekin); erreproduzitzeko, jaitsi bi lagin `tools/bdb_bildu.py`-rekin (ikus beherago).
 
@@ -131,7 +131,7 @@ Atzizki-zerrenda zabaldu da FrequencyWords-en ohikoenak zirenekin: *-tzea*, *-ar
 
 ## 8. Morfologia (0.4.0)
 
-Erreferentzia: UD Basque-BDT (IXA, UPV/EHU; CC BY-NC-SA 3.0, ebaluaziorako bakarrik). Izen, izenondo, aditz eta adberbio alfabetikoak. Lexikoa: Open Data Euskadi (46.890 lema, UDtik independentea). "Hautagaietan": erreferentziako lema analisien artean dago; "lehena": hautatutako analisiarena da.
+Erreferentzia: UD Basque-BDT (IXA, UPV/EHU; CC BY-NC-SA 3.0, ebaluaziorako bakarrik). Izen, izenondo, aditz eta adberbio alfabetikoak. Lexikoa: Open Data Euskadi (46.889 lema 0.4.1ean, UDtik independentea). "Hautagaietan": erreferentziako lema analisien artean dago; "lehena": hautatutako analisiarena da.
 
 | Kategoria (test) | Kasuak | bertsokit hautagaietan | bertsokit lehena | Apertium hautagaietan | Biak batera |
 |---|---|---|---|---|---|
@@ -143,14 +143,29 @@ Erreferentzia: UD Basque-BDT (IXA, UPV/EHU; CC BY-NC-SA 3.0, ebaluaziorako bakar
 
 Dev multzoan (11.889): %90,8 / %86,2 / Apertium %85,1 / biak %95,1. Forma jokatuen zerrenda itxia test-eko akatsak ikusita osatu zen; horregatik dev-ean ere neurtu da (emaitza berdina). Lema lexikotik kanpo: %3,3.
 
-### Barne-errepikapena BDBn
+### Ahaidetasuna: eskuzko epaiak (0.4.1)
 
-| Irizpidea | Abisua duten ahapaldiak (1.373tik) |
-|---|---|
-| Testu-katea (0.3.1, ≥ 4 letra, ≥ 2 silaba) | 256 (%18,6) |
-| Morfologia (0.4.0, Open Data Euskadi) | 31 (%2,3) |
+0.4.0ren 74 bikote (BDBko errimak eta berrikuslearen kasuak) eskuz epaitu ziren (`docs/datuak/morfologia-berrikuspena-2026-12-15.json`). 0.4.0n zigortzen ziren 13 elkartu ondorioztatuetatik, **1 bakarra** zen errepikapen erreala (*konponbide / bide*); 3 elkartu beste adiera batekin (*gizarte*, *helburu*) eta 9 erlaziorik gabe. Lema bera (aditz jokatuak barne): 16/16 abisu zuzena. Horregatik 0.4.1ean ondorioztatutako elkartuek ez dute zigortzen, eta egiaztatutakoek bakarrik bai.
 
-0.3.1eko 327 bikote bakarretatik, morfologiarekin: 14 "benetako" ahaidetasuna. Erdia inguru zuzenak dira (*konponbide / bide*, *helburu / buru*, *gizarte / arte*, *alderdi / erdi*, *aldarte / arte*, *zenuen / nuen* lema bera); beste erdia elkartu faltsuak (*estrategia / egia*, *erretira / tira*, *arrakasta / kasta*, *madarikatua / katua*). Gainerakoak kointzidentzia grafiko gisa (*antza / konfiantza*, *kondena / dena*) edo zehaztugabe gisa (lexikoan ez dagoen hitzen bat) sailkatzen dira. Horregatik abisu eta bilaketa-irizpide gisa bakarrik erabiltzen da, ez `ebaluatu()`-n.
+| Epaia (0.4.1, `tools/morfologia_berrikuspena.py`) | Bikoteak | Ados |
+|---|---|---|
+| Errepikapena (zigortu behar da) | 3 | 3 |
+| Lema bera (abisua edo informazioa) | 18 | 18 |
+| Elkartua beste adiera batekin (ez zigortu) | 5 | 5 |
+| Erlaziorik ez (ez abisurik, ez zigorrik) | 48 | 48 |
+| **Guztira** | 74 | **74** |
+
+Kontuz: egiaztatutako hiru elkartuak (*jatetxe*, *konponbide*, *putakume*) multzo honetatik atera dira, beraz erregresio-multzoa da, ez doitasunaren neurketa independentea. Horretarako, beste multzo independente bat behar da.
+
+### BDBn (0.4.1, Open Data Euskadi lexikoa)
+
+| Irizpidea | Abisua duten ahapaldiak (1.373tik) | Zigortutako bikoteak |
+|---|---|---|
+| Testu-katea (0.3.1) | 256 (%18,6) | 327 |
+| Morfologia 0.4.0 | 31 (%2,3) | 14 |
+| Morfologia 0.4.1 | **15 (%1,1)**: 13 lema bera egiaztatua, 2 elkartu egiaztatua | **2** (*bidea / konponbidea*, *umea / putakumea*) |
+
+Errimatzen duten bikoteetan (10.243): erlaziorik ez 5.758, zehaztugabea 4.004, kointzidentzia 443, lema bera 21 (15 egiaztatua, 6 posiblea), elkartu ondorioztatua 13 eta osagai komuna 2 (posiblea, informazioa), elkartu egiaztatua 2. Simetria: 6.600 bikotetan, 0 desberdintasun.
 
 ## Erreproduzitzeko
 
@@ -160,6 +175,7 @@ python tools/bdb_bildu.py --muga 300 --ausaz --baztertu corpus/lagina.jsonl --ir
 python tools/ebaluatu.py corpus/lagina.jsonl corpus/independentea.jsonl
 python tools/lexikoa_prestatu.py
 python tools/apertium_konparatu.py eu_bdt-ud-test.conllu hiztegiak/opendata-euskadi-lexikoa.json
+python tools/morfologia_berrikuspena.py hiztegiak/opendata-euskadi-lexikoa.json
 ```
 
 Ausazko hazia finkoa da (1312), baina BDBko sitemap-a aldatzen bada laginak ere alda daitezke.

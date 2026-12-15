@@ -287,8 +287,8 @@ export function doitu(
   a: string, b: string, balioa: number, kopurua: number | null, barnea = true, lexikoa: Lexikoa | null = null,
 ): AberastasunDoitua {
   if (a && a === b) return { aberastasuna: balioa, aberastasunDoitua: 0, barneErrepikapena: false, atzizkiKomuna: null, potoa: true, faktorea: 0 };
-  // lexikoarekin (0.4.0): barne-errepikapena morfologikoa; zehaztugabea bada, ez da zigortzen
-  const barne = !barnea ? false : lexikoa !== null ? ahaidetasuna(a, b, lexikoa).barneErrepikapena : barneErrepikapena(a, b);
+  // lexikoarekin: ahaidetasuna().zigorra (elkartu egiaztatuak bakarrik, 0.4.1)
+  const barne = !barnea ? false : lexikoa !== null ? ahaidetasuna(a, b, lexikoa).zigorra : barneErrepikapena(a, b);
   const atzizkia = atzizkiKomuna(a, b, lexikoa);
   let doitua = balioa;
   if (balioa > 0 && barne) doitua = balioa * BARNE.faktorea;
