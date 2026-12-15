@@ -1874,6 +1874,220 @@
     "analisia_a": null,
     "analisia_b": null
    }
+  },
+  {
+   "a": "hitza da",
+   "b": "bakoitza da",
+   "espero": {
+    "erlazioa": "zehaztugabea",
+    "egoera": "zehaztugabea",
+    "abisua": false,
+    "zigorra": false,
+    "lema": null,
+    "osagai_komuna": null,
+    "atzizki_komuna": null,
+    "arrazoia": "laguntzailea:da:analisirik_ez",
+    "analisia_a": null,
+    "analisia_b": null
+   }
+  },
+  {
+   "a": "egin du",
+   "b": "berdin du",
+   "espero": {
+    "erlazioa": "zehaztugabea",
+    "egoera": "zehaztugabea",
+    "abisua": false,
+    "zigorra": false,
+    "lema": null,
+    "osagai_komuna": null,
+    "atzizki_komuna": null,
+    "arrazoia": "laguntzailea:du:analisirik_ez",
+    "analisia_a": {
+     "lema": "egin",
+     "kategoriak": [
+      "ADI"
+     ],
+     "atzizkia": "",
+     "mota": "oina",
+     "osagaiak": [],
+     "elkarketa": ""
+    },
+    "analisia_b": null
+   }
+  },
+  {
+   "a": "hartu du",
+   "b": "sartu du",
+   "espero": {
+    "erlazioa": "ez",
+    "egoera": "ez",
+    "abisua": false,
+    "zigorra": false,
+    "lema": null,
+    "osagai_komuna": null,
+    "atzizki_komuna": null,
+    "arrazoia": "laguntzailea:du:erlaziorik_ez",
+    "analisia_a": {
+     "lema": "hartu",
+     "kategoriak": [
+      "ADI"
+     ],
+     "atzizkia": "",
+     "mota": "oina",
+     "osagaiak": [],
+     "elkarketa": ""
+    },
+    "analisia_b": {
+     "lema": "sartu",
+     "kategoriak": [
+      "ADI"
+     ],
+     "atzizkia": "",
+     "mota": "oina",
+     "osagaiak": [],
+     "elkarketa": ""
+    }
+   }
+  },
+  {
+   "a": "hartu du",
+   "b": "hartu du",
+   "espero": {
+    "erlazioa": "potoa",
+    "egoera": "egiaztatua",
+    "abisua": true,
+    "zigorra": true,
+    "lema": "ukan",
+    "osagai_komuna": null,
+    "atzizki_komuna": null,
+    "arrazoia": "forma_berdina",
+    "analisia_a": {
+     "lema": "ukan",
+     "kategoriak": [
+      "ADI"
+     ],
+     "atzizkia": "",
+     "mota": "jokatua",
+     "osagaiak": [],
+     "elkarketa": ""
+    },
+    "analisia_b": {
+     "lema": "ukan",
+     "kategoriak": [
+      "ADI"
+     ],
+     "atzizkia": "",
+     "mota": "jokatua",
+     "osagaiak": [],
+     "elkarketa": ""
+    }
+   }
+  },
+  {
+   "a": "ura da",
+   "b": "mendia da",
+   "espero": {
+    "erlazioa": "potoa",
+    "egoera": "egiaztatua",
+    "abisua": true,
+    "zigorra": true,
+    "lema": "izan",
+    "osagai_komuna": null,
+    "atzizki_komuna": null,
+    "arrazoia": "forma_berdina",
+    "analisia_a": {
+     "lema": "izan",
+     "kategoriak": [
+      "ADI"
+     ],
+     "atzizkia": "",
+     "mota": "jokatua",
+     "osagaiak": [],
+     "elkarketa": ""
+    },
+    "analisia_b": {
+     "lema": "izan",
+     "kategoriak": [
+      "ADI"
+     ],
+     "atzizkia": "",
+     "mota": "jokatua",
+     "osagaiak": [],
+     "elkarketa": ""
+    }
+   }
+  },
+  {
+   "a": "etxea da",
+   "b": "jatetxea da",
+   "espero": {
+    "erlazioa": "elkartu_egiaztatua",
+    "egoera": "egiaztatua",
+    "abisua": true,
+    "zigorra": true,
+    "lema": "etxe",
+    "osagai_komuna": "etxe",
+    "atzizki_komuna": "a",
+    "arrazoia": "laguntzailea:da:elkartu_egiaztatuak:jatetxe",
+    "analisia_a": {
+     "lema": "etxe",
+     "kategoriak": [
+      "IZE"
+     ],
+     "atzizkia": "a",
+     "mota": "izena",
+     "osagaiak": [],
+     "elkarketa": ""
+    },
+    "analisia_b": {
+     "lema": "jatetxe",
+     "kategoriak": [
+      "IZE"
+     ],
+     "atzizkia": "a",
+     "mota": "izena",
+     "osagaiak": [
+      "jan",
+      "etxe"
+     ],
+     "elkarketa": "egiaztatua"
+    }
+   }
+  },
+  {
+   "a": "da",
+   "b": "da",
+   "espero": {
+    "erlazioa": "potoa",
+    "egoera": "egiaztatua",
+    "abisua": true,
+    "zigorra": true,
+    "lema": "izan",
+    "osagai_komuna": null,
+    "atzizki_komuna": null,
+    "arrazoia": "forma_berdina",
+    "analisia_a": {
+     "lema": "izan",
+     "kategoriak": [
+      "ADI"
+     ],
+     "atzizkia": "",
+     "mota": "jokatua",
+     "osagaiak": [],
+     "elkarketa": ""
+    },
+    "analisia_b": {
+     "lema": "izan",
+     "kategoriak": [
+      "ADI"
+     ],
+     "atzizkia": "",
+     "mota": "jokatua",
+     "osagaiak": [],
+     "elkarketa": ""
+    }
+   }
   }
  ],
  "oinarria_badago": [
@@ -2484,32 +2698,211 @@
   "aditu",
   "antza",
   "apurtu",
+  "bakoitza da",
   "banketxea",
+  "berdin du",
   "bidea",
   "buru",
+  "da",
   "dabil",
   "dago",
   "dena",
   "ditu",
+  "egin du",
   "etxea",
+  "etxea da",
   "etxean",
   "hartu",
+  "hartu du",
   "hartzera",
   "helburu",
+  "hitza da",
   "jatetxea",
+  "jatetxea da",
   "kondena",
   "konfiantza",
   "konponbidea",
   "lapurtu",
   "leku",
   "maitasuna",
+  "mendia da",
   "nabil",
   "nago",
   "nortasuna",
   "pilotaleku",
   "putakumea",
+  "sartu du",
   "topaleku",
   "umea",
+  "ura da",
   "xyz"
- ]
+ ],
+ "elkartu_kateatuak": {
+  "_oharra": "Berrikuslea 5: elkartu egiaztatu kateatuak; justifikazioa berdina izan behar da bi ordenetan.",
+  "lemak": [
+   "itsaso",
+   "ontzi",
+   "itsasontzi",
+   "itsasontzigintza",
+   "gintza"
+  ],
+  "elkartuak": {
+   "itsasontzi": {
+    "osagaiak": [
+     "itsaso",
+     "ontzi"
+    ],
+    "errepikatua": "ontzi",
+    "iturria": "proba"
+   },
+   "itsasontzigintza": {
+    "osagaiak": [
+     "itsasontzi",
+     "gintza"
+    ],
+    "errepikatua": "itsasontzi",
+    "iturria": "proba"
+   }
+  },
+  "bikoteak": [
+   {
+    "a": "itsasontzigintza",
+    "b": "itsasontzi",
+    "espero": {
+     "erlazioa": "elkartu_egiaztatua",
+     "egoera": "egiaztatua",
+     "abisua": true,
+     "zigorra": true,
+     "lema": "itsasontzi",
+     "osagai_komuna": "itsasontzi",
+     "atzizki_komuna": null,
+     "arrazoia": "elkartu_egiaztatuak:itsasontzigintza",
+     "analisia_a": {
+      "lema": "itsasontzigintza",
+      "kategoriak": [],
+      "atzizkia": "",
+      "mota": "oina",
+      "osagaiak": [
+       "itsasontzi",
+       "gintza"
+      ],
+      "elkarketa": "egiaztatua"
+     },
+     "analisia_b": {
+      "lema": "itsasontzi",
+      "kategoriak": [],
+      "atzizkia": "",
+      "mota": "oina",
+      "osagaiak": [
+       "itsaso",
+       "ontzi"
+      ],
+      "elkarketa": "egiaztatua"
+     }
+    }
+   },
+   {
+    "a": "itsasontzi",
+    "b": "itsasontzigintza",
+    "espero": {
+     "erlazioa": "elkartu_egiaztatua",
+     "egoera": "egiaztatua",
+     "abisua": true,
+     "zigorra": true,
+     "lema": "itsasontzi",
+     "osagai_komuna": "itsasontzi",
+     "atzizki_komuna": null,
+     "arrazoia": "elkartu_egiaztatuak:itsasontzigintza",
+     "analisia_a": {
+      "lema": "itsasontzi",
+      "kategoriak": [],
+      "atzizkia": "",
+      "mota": "oina",
+      "osagaiak": [
+       "itsaso",
+       "ontzi"
+      ],
+      "elkarketa": "egiaztatua"
+     },
+     "analisia_b": {
+      "lema": "itsasontzigintza",
+      "kategoriak": [],
+      "atzizkia": "",
+      "mota": "oina",
+      "osagaiak": [
+       "itsasontzi",
+       "gintza"
+      ],
+      "elkarketa": "egiaztatua"
+     }
+    }
+   },
+   {
+    "a": "ontzia",
+    "b": "itsasontzia",
+    "espero": {
+     "erlazioa": "elkartu_egiaztatua",
+     "egoera": "egiaztatua",
+     "abisua": true,
+     "zigorra": true,
+     "lema": "ontzi",
+     "osagai_komuna": "ontzi",
+     "atzizki_komuna": "a",
+     "arrazoia": "elkartu_egiaztatuak:itsasontzi",
+     "analisia_a": {
+      "lema": "ontzi",
+      "kategoriak": [],
+      "atzizkia": "a",
+      "mota": "izena",
+      "osagaiak": [],
+      "elkarketa": ""
+     },
+     "analisia_b": {
+      "lema": "itsasontzi",
+      "kategoriak": [],
+      "atzizkia": "a",
+      "mota": "izena",
+      "osagaiak": [
+       "itsaso",
+       "ontzi"
+      ],
+      "elkarketa": "egiaztatua"
+     }
+    }
+   },
+   {
+    "a": "ontzi",
+    "b": "itsasontzigintza",
+    "espero": {
+     "erlazioa": "ez",
+     "egoera": "ez",
+     "abisua": false,
+     "zigorra": false,
+     "lema": null,
+     "osagai_komuna": null,
+     "atzizki_komuna": null,
+     "arrazoia": "erlaziorik_ez",
+     "analisia_a": {
+      "lema": "ontzi",
+      "kategoriak": [],
+      "atzizkia": "",
+      "mota": "oina",
+      "osagaiak": [],
+      "elkarketa": ""
+     },
+     "analisia_b": {
+      "lema": "itsasontzigintza",
+      "kategoriak": [],
+      "atzizkia": "",
+      "mota": "oina",
+      "osagaiak": [
+       "itsasontzi",
+       "gintza"
+      ],
+      "elkarketa": "egiaztatua"
+     }
+    }
+   }
+  ]
+ }
 }

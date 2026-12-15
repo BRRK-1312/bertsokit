@@ -161,7 +161,8 @@ export function oina(lerroa: string): Oina {
 }
 
 /** Oin bera; laguntzaile monosilaboa bada, aurreko hitzek errimatzen ez badute bakarrik (4.11). */
-function potoa(a: Oina, b: Oina): boolean {
+/** @internal Potoa (4.11): oin bera; laguntzaile monosilaboa bada, aurreko hitzek errimatzen ez badute bakarrik. */
+export function potoa(a: Oina, b: Oina): boolean {
   if (!a.hitza || a.hitza !== b.hitza) return false;
   if (a.aurrekoa && b.aurrekoa) {
     if (a.aurrekoa === b.aurrekoa) return true; // "hartu du" / "hartu du": errepikapen osoa
@@ -285,10 +286,13 @@ const ATZ_FAKTORE_MAX = Math.max(...(ATZ_FAKTOREAK.length > 2 ? ATZ_FAKTOREAK.sl
  */
 export function doitu(
   a: string, b: string, balioa: number, kopurua: number | null, barnea = true, lexikoa: Lexikoa | null = null,
+  potoaDa: boolean | null = null,
 ): AberastasunDoitua {
-  if (a && a === b) return { aberastasuna: balioa, aberastasunDoitua: 0, barneErrepikapena: false, atzizkiKomuna: null, potoa: true, faktorea: 0 };
-  // lexikoarekin: ahaidetasuna().zigorra (elkartu egiaztatuak bakarrik, 0.4.1)
-  const barne = !barnea ? false : lexikoa !== null ? ahaidetasuna(a, b, lexikoa).zigorra : barneErrepikapena(a, b);
+  // hitz soilak: forma bera = potoa. Lerroekin, deitzaileak potoa() (4.11) ematen du
+  if (potoaDa ?? (Boolean(a) && a === b))
+    return { aberastasuna: balioa, aberastasunDoitua: 0, barneErrepikapena: false, atzizkiKomuna: null, potoa: true, faktorea: 0 };
+  // lexikoarekin: ahaidetasuna().zigorra (elkartu egiaztatuak bakarrik, 0.4.1); laguntzaile bera ez da barne-errepikapena
+  const barne = !barnea || a === b ? false : lexikoa !== null ? ahaidetasuna(a, b, lexikoa).zigorra : barneErrepikapena(a, b);
   const atzizkia = atzizkiKomuna(a, b, lexikoa);
   let doitua = balioa;
   if (balioa > 0 && barne) doitua = balioa * BARNE.faktorea;
@@ -310,7 +314,8 @@ export function doitu(
  * `lexikoa` (0.4.0): barne-errepikapena morfologikoki (etxea / jatetxea bai; antza / konfiantza ez).
  */
 export function aberastasunDoitua(a: string, b: string, lexikoa: Lexikoa | null = null): AberastasunDoitua {
-  return doitu(oina(a).hitza, oina(b).hitza, aberastasuna(a, b), 2, true, lexikoa);
+  const [oa, ob] = [oina(a), oina(b)];
+  return doitu(oa.hitza, ob.hitza, aberastasuna(a, b), 2, true, lexikoa, potoa(oa, ob));
 }
 
 /** Atzizki bera duten oinak (≥2), atzizki luzeenetik; multzo bera behin bakarrik. */

@@ -121,7 +121,7 @@ export function ebaluatu(bertsoa: string, izena: string, aukerak: SilabakAukerak
         const balioa = aberastasuna(e.oinak[i].lerroa, e.oinak[j].lerroa);
         // atzizki-errepikapena doituta (0.3.1); barne-errepikapena ez (bilaketan bakarrik)
         const [hi, hj] = [e.oinak[i].hitza, e.oinak[j].hitza];
-        const doit = doitu(hi, hj, balioa, atzizkiKopurua(oinHitzak, atzizkiKomuna(hi, hj)), false);
+        const doit = doitu(hi, hj, balioa, atzizkiKopurua(oinHitzak, atzizkiKomuna(hi, hj)), false, null, false); // potoak goian (4.11)
         aberastasunak.push(100 * Math.min(1, balioa / E.aberastasun_gehienezkoa) * doit.faktorea);
       }
     }

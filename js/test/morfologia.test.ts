@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, it } from "vitest";
 import {
-  aberastasunDoitua, ahaidetasuna, errimakBilatu, Hiztegia, Lexikoa, morfologia, neurria, oinakSortu, oinarriaBadago, osagaiak,
+  aberastasunDoitua, ahaidetasuna, errimak, errimakBilatu, Hiztegia, Lexikoa, morfologia, neurria, oinakSortu, oinarriaBadago, osagaiak,
 } from "../src/index.js";
 import { fixture } from "./fixtures.js";
 
@@ -87,4 +87,29 @@ it("elkartu egiaztatuak bakarrik zigortzen dute", () => {
   const ah = ahaidetasuna("etxea", "jatetxea", hutsa);
   expect([ah.erlazioa, ah.egoera, ah.zigorra, ah.abisua]).toEqual(["elkartu_ondorioztatua", "posiblea", false, false]);
   expect(ahaidetasuna("etxea", "jatetxea", L).zigorra).toBe(true);
+});
+
+it.each((F.elkartu_kateatuak.bikoteak as any[]).map((k) => [`${k.a}/${k.b}`, k]))("elkartu kateatuak simetrikoak %s", (_, k: any) => {
+  const X = Lexikoa.sortu(F.elkartu_kateatuak.lemak, {}, F.elkartu_kateatuak.elkartuak);
+  const [x, y] = [ahaidetasuna(k.a, k.b, X), ahaidetasuna(k.b, k.a, X)];
+  expect(x).toEqual(camel(k.espero));
+  expect({ ...y, analisiaA: y.analisiaB, analisiaB: y.analisiaA }).toEqual(x);
+});
+
+it("lexikoek ez dute daturik partekatzen", () => {
+  const a = Lexikoa.sortu(["etxe", "jatetxe"]);
+  for (const g of Object.keys(a.elkartuak)) delete a.elkartuak[g];
+  expect(Object.hasOwn(Lexikoa.sortu(["etxe", "jatetxe"]).elkartuak, "jatetxe")).toBe(true);
+  const c = Lexikoa.sortu(["etxe", "jatetxe"]);
+  c.elkartuak.jatetxe.errepikatua = "x";
+  expect(Lexikoa.sortu(["etxe"]).elkartuak.jatetxe.errepikatua).toBe("etxe");
+  const propioa = { jatetxe: { osagaiak: ["jan", "etxe"], errepikatua: "etxe", iturria: "x" } };
+  const d = Lexikoa.sortu(["etxe"], {}, propioa);
+  propioa.jatetxe.errepikatua = "y";
+  expect(d.elkartuak.jatetxe.errepikatua).toBe("etxe");
+});
+
+it("laguntzailea: errimak eta ahaidetasuna bat datoz", () => {
+  for (const [a, b] of [["hitza da", "bakoitza da"], ["egin du", "berdin du"], ["hartu du", "sartu du"], ["hartu du", "hartu du"], ["ura da", "mendia da"]])
+    expect(errimak([a, b]).potoak.length > 0).toBe(ahaidetasuna(a, b, L).erlazioa === "potoa");
 });

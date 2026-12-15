@@ -663,6 +663,54 @@
         "potoa": false,
         "faktorea": 1.0
       }
+    },
+    {
+      "a": "hitza da",
+      "b": "bakoitza da",
+      "espero": {
+        "aberastasuna": 2.0,
+        "aberastasun_doitua": 2.0,
+        "barne_errepikapena": false,
+        "atzizki_komuna": null,
+        "potoa": false,
+        "faktorea": 1.0
+      }
+    },
+    {
+      "a": "egin du",
+      "b": "berdin du",
+      "espero": {
+        "aberastasuna": 2.0,
+        "aberastasun_doitua": 2.0,
+        "barne_errepikapena": false,
+        "atzizki_komuna": null,
+        "potoa": false,
+        "faktorea": 1.0
+      }
+    },
+    {
+      "a": "hartu du",
+      "b": "sartu du",
+      "espero": {
+        "aberastasuna": 2.0,
+        "aberastasun_doitua": 2.0,
+        "barne_errepikapena": false,
+        "atzizki_komuna": null,
+        "potoa": false,
+        "faktorea": 1.0
+      }
+    },
+    {
+      "a": "hartu du",
+      "b": "hartu du",
+      "espero": {
+        "aberastasuna": 2.0,
+        "aberastasun_doitua": 0.0,
+        "barne_errepikapena": false,
+        "atzizki_komuna": null,
+        "potoa": true,
+        "faktorea": 0.0
+      }
     }
   ],
   "kalitatea": [

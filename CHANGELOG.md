@@ -11,7 +11,12 @@ Morfologiaren fidagarritasuna (laugarren berrikuspena eta 74 bikoteren eskuzko e
 - `Morfologia` aldaezina (cachea ezin da kanpotik aldatu; TSn `Object.freeze`).
 - `Lexikoa.sortu()` eta `tools/lexikoa_prestatu.py`: zenbakidun sarrerak garbitu aurretik baztertzen dira (MP3 ez da *mp* bihurtzen): 46.889 lema.
 - `Analisia.elkarketa`: egiaztatua / ondorioztatua.
-- `docs/datuak/morfologia-berrikuspena-2026-12-15.json` (74 bikote, hitzak eta epaiak) eta `tools/morfologia_berrikuspena.py`: 74/74 ados.
+- `docs/datuak/morfologia-berrikuspena-2026-12-15.json` (74 bikote, hitzak eta epaiak) eta `tools/morfologia_berrikuspena.py`: 74/74 ados (portaera-proba; 70 bikote bakar).
+- Bosgarren berrikuspena:
+  - **Laguntzaileen potoa toki bakarrean** (4.11 irizpidea, `errimak()`-en berbera): `ahaidetasuna()` eta `aberastasun_doitua()` lerro-bukaera osoekin ("hitza da / bakoitza da", "egin du / berdin du", "hartu du / sartu du") ez dute potoa ematen aurreko hitzek errimatzen dutenean; orduan aurreko hitzak alderatzen dira (`arrazoia`: `laguntzailea:da:…`).
+  - **`ebaluatu()` akatsa 0.3.1etik**: poto ez diren laguntzaile berdineko bikoteek 0 aberastasun jasotzen zuten; orain aberastasun fonetikoa (adib. aberastasuna 0 → 50, puntuazioa 84,21 → 92,11). Potoak lehen bezala `errimak()`-etik zigortzen dira. BDBn ez du ebaluaziorik aldatzen (8.238).
+  - **Simetria elkartu kateatuekin** (*itsasontzi → ontzi*, *itsasontzigintza → itsasontzi*): justifikatzen duen lema ordenaren menpekoa zen; orain bi ordenetan eremu guztiak berdinak.
+  - **Elkartu egiaztatuak instantzia bakoitzeko kopia sakona** (`copy.deepcopy` / `structuredClone`): `Lexikoa` batean aldatzeak ez ditu besteak edo lehenetsiak ukitzen. TSn `Object.hasOwn` (prototipoko gakorik ez).
 
 ## 0.4.0 — garapenean
 

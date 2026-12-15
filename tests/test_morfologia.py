@@ -100,3 +100,33 @@ def test_elkartu_egiaztatuak_bakarrik_zigortzen_dute():
     ah = ahaidetasuna("etxea", "jatetxea", hutsa)
     assert (ah.erlazioa, ah.egoera, ah.zigorra, ah.abisua) == ("elkartu_ondorioztatua", "posiblea", False, False)
     assert ahaidetasuna("etxea", "jatetxea", L).zigorra
+
+
+@pytest.mark.parametrize("k", F["elkartu_kateatuak"]["bikoteak"], ids=lambda k: f"{k['a']}/{k['b']}")
+def test_elkartu_kateatuak_simetrikoak(k):
+    X = Lexikoa.sortu(F["elkartu_kateatuak"]["lemak"], elkartuak=F["elkartu_kateatuak"]["elkartuak"])
+    x, y = _json(ahaidetasuna(k["a"], k["b"], X)), _json(ahaidetasuna(k["b"], k["a"], X))
+    assert x == k["espero"]
+    y["analisia_a"], y["analisia_b"] = y["analisia_b"], y["analisia_a"]
+    assert x == y
+
+
+def test_lexikoek_ez_dute_daturik_partekatzen():
+    a = Lexikoa.sortu(["etxe", "jatetxe"])
+    a.elkartuak.clear()
+    b = Lexikoa.sortu(["etxe", "jatetxe"])
+    assert "jatetxe" in b.elkartuak
+    c = Lexikoa.sortu(["etxe", "jatetxe"])
+    c.elkartuak["jatetxe"]["errepikatua"] = "x"
+    assert Lexikoa.sortu(["etxe"]).elkartuak["jatetxe"]["errepikatua"] == "etxe"
+    propioa = {"jatetxe": {"osagaiak": ["jan", "etxe"], "errepikatua": "etxe", "iturria": "x"}}
+    d = Lexikoa.sortu(["etxe"], elkartuak=propioa)
+    propioa["jatetxe"]["errepikatua"] = "y"
+    assert d.elkartuak["jatetxe"]["errepikatua"] == "etxe"
+
+
+def test_laguntzailea_errimak_eta_ahaidetasuna_bat_datoz():
+    from bertsokit import errimak
+    for a, b in [("hitza da", "bakoitza da"), ("egin du", "berdin du"), ("hartu du", "sartu du"),
+                 ("hartu du", "hartu du"), ("ura da", "mendia da")]:
+        assert bool(errimak([a, b]).potoak) == (ahaidetasuna(a, b, L).erlazioa == "potoa"), (a, b)

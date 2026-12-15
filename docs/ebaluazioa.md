@@ -155,7 +155,12 @@ Dev multzoan (11.889): %90,8 / %86,2 / Apertium %85,1 / biak %95,1. Forma jokatu
 | Erlaziorik ez (ez abisurik, ez zigorrik) | 48 | 48 |
 | **Guztira** | 74 | **74** |
 
-Kontuz: egiaztatutako hiru elkartuak (*jatetxe*, *konponbide*, *putakume*) multzo honetatik atera dira, beraz erregresio-multzoa da, ez doitasunaren neurketa independentea. Horretarako, beste multzo independente bat behar da.
+Kontuz, 74/74 **portaera-proba** bat da, ez doitasun morfologikoaren neurria:
+
+- 74 errenkada dira baina 70 bikote bakar (batzuk bi ordenetan daude); "erlaziorik ez" taldeko 48ak hainbat erlaziotan sailkatzen dira (14 ez, 12 kointzidentzia, 10 zehaztugabea, 9 elkartu ondorioztatua, 2 osagai komuna, 1 lema bera posiblea): epaiak abisurik eta zigorrik ez dagoela bakarrik egiaztatzen du, ez sailkapena zuzena denik.
+- Egiaztatutako hiru elkartuak (*jatetxe*, *konponbide*, *putakume*) multzo honetatik atera dira: erregresio-multzoa da, ez neurketa independentea.
+
+Etorkizunean hiru neurri bereizi: (1) erlazioaren sailkapena (bikote bakoitzaren `erlazioa` eskuzko etiketaren aurka), (2) abisuak (doitasuna eta estaldura) eta (3) zigorrak (positibo faltsuak batez ere). Horretarako 500 bikoteko multzo independentea prestatuko da 0.4.2 aurretik (300 garapenerako, 200 ebaluaziorako, familia lexikalak bereizita).
 
 ### BDBn (0.4.1, Open Data Euskadi lexikoa)
 
@@ -165,7 +170,7 @@ Kontuz: egiaztatutako hiru elkartuak (*jatetxe*, *konponbide*, *putakume*) multz
 | Morfologia 0.4.0 | 31 (%2,3) | 14 |
 | Morfologia 0.4.1 | **15 (%1,1)**: 13 lema bera egiaztatua, 2 elkartu egiaztatua | **2** (*bidea / konponbidea*, *umea / putakumea*) |
 
-Errimatzen duten bikoteetan (10.243): erlaziorik ez 5.758, zehaztugabea 4.004, kointzidentzia 443, lema bera 21 (15 egiaztatua, 6 posiblea), elkartu ondorioztatua 13 eta osagai komuna 2 (posiblea, informazioa), elkartu egiaztatua 2. Simetria: 6.600 bikotetan, 0 desberdintasun.
+Errimatzen duten bikoteetan (10.243): erlaziorik ez 5.758, zehaztugabea 4.004, kointzidentzia 443, lema bera 21 (15 egiaztatua, 6 posiblea), elkartu ondorioztatua 13 eta osagai komuna 2 (posiblea, informazioa), elkartu egiaztatua 2. Simetria (eremu guztiak, `analisia_a` / `analisia_b` bakarrik trukatuta): 6.769 bikotetan (169 lerro-bukaera laguntzailedun barne), 0 desberdintasun.
 
 ## Erreproduzitzeko
 

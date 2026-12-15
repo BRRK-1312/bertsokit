@@ -7,6 +7,7 @@
  */
 import { ARAUAK } from "./arauak.js";
 import { ELKARTU_EGIAZTATUAK } from "./elkartuak.js";
+import { oina, potoa } from "./errima.js";
 import { garbitu, silabak as neurtu } from "./silabak.js";
 
 const M = ARAUAK.morfologia;
@@ -86,7 +87,8 @@ export class Lexikoa {
     elkartuak: Record<string, ElkartuEgiaztatua> | null = null,
   ) {
     this.metadatuak = metadatuak;
-    this.elkartuak = elkartuak ?? ELKARTUAK;
+    // kopia sakona instantzia bakoitzeko: lexiko baten aldaketak ez dio besteei eragiten
+    this.elkartuak = structuredClone(elkartuak ?? ELKARTUAK);
   }
 
   /** Hitz anitzeko lemak eta zenbakidunak (MP3, 80/20) baztertzen dira, garbitu aurretik. */
@@ -157,7 +159,7 @@ const erroak = (erroa: string) => ERRO_BUKAERAK.map((b) => erroa + b);
 
 function aurreaOnartua(aurrea: string, lexikoa: Lexikoa): boolean {
   if (lexikoa.has(aurrea)) return true;
-  if (aurrea in ELKARKETA && lexikoa.has(ELKARKETA[aurrea])) return true;
+  if (Object.hasOwn(ELKARKETA, aurrea) && lexikoa.has(ELKARKETA[aurrea])) return true;
   if ([..."aeiou"].some((v) => lexikoa.has(aurrea + v))) return true; // bank-etxe (banku), land-etxe (landa)
   return erroak(aurrea).some((l) => l !== aurrea && lexikoa.aditza(l)); // hel-buru (heldu), konpon-bide
 }
@@ -167,8 +169,7 @@ function aurreaOnartua(aurrea: string, lexikoa: Lexikoa): boolean {
  * [aurrea, osagaia] (osagai luzeena; atzizki eratorleak ez). Bestela [].
  */
 export function osagaiak(lema: string, lexikoa: Lexikoa): string[] {
-  const egiaztatua = lexikoa.elkartuak[lema];
-  return egiaztatua ? [...egiaztatua.osagaiak] : ondorioztatu(lema, lexikoa);
+  return Object.hasOwn(lexikoa.elkartuak, lema) ? [...lexikoa.elkartuak[lema].osagaiak] : ondorioztatu(lema, lexikoa);
 }
 
 function ondorioztatu(lema: string, lexikoa: Lexikoa): string[] {
@@ -240,7 +241,7 @@ function analizatu(hitza: string, lexikoa: Lexikoa): Morfologia {
     if ((mota === "aditza" || mota === "partizipioa") && !lexikoa.aditza(lema)) continue;
     ikusiak.add(g);
     const osag = osagaiak(lema, lexikoa);
-    const elkarketa = lema in lexikoa.elkartuak ? "egiaztatua" : osag.length ? "ondorioztatua" : "";
+    const elkarketa = Object.hasOwn(lexikoa.elkartuak, lema) ? "egiaztatua" : osag.length ? "ondorioztatua" : "";
     analisiak.push({ lema, kategoriak: [...lexikoa.kategoriak(lema)], atzizkia, mota, osagaiak: osag, elkarketa });
   }
   const gakoa = (a: Analisia) =>
@@ -310,15 +311,23 @@ function bikoteOnena(bikoteak: [number, number, string][]): [number, number, str
   return onena;
 }
 
-/** Bi hitzen (edo lerro-amaieren) ahaidetasun lexikoa, analisi guztiak kontuan hartuta. Simetrikoa. */
+/**
+ * Bi hitzen (edo lerro-amaieren) ahaidetasun lexikoa, analisi guztiak kontuan hartuta. Simetrikoa.
+ * Potoa errimak()-en irizpide berarekin (4.11): laguntzaile bera ("hitza da" / "bakoitza da") ez da potoa
+ * aurreko hitzek errimatzen badute; orduan aurreko hitzen ahaidetasuna ematen da.
+ */
 export function ahaidetasuna(a: string, b: string, lexikoa: Lexikoa): Ahaidetasuna {
-  const [ga, gb] = [garbitu(a), garbitu(b)];
-  const [ha, hb] = [ga.length ? ga[ga.length - 1] : "", gb.length ? gb[gb.length - 1] : ""];
+  const [oa, ob] = [oina(a), oina(b)];
+  const [ha, hb] = [oa.hitza, ob.hitza];
   const ezer = (erlazioa: string, egoera: Ahaidetasuna["egoera"], abisua: boolean, zigorra: boolean, lema: string | null,
     arrazoia: string, x: Readonly<Analisia> | null, y: Readonly<Analisia> | null): Ahaidetasuna => ({
     erlazioa, egoera, abisua, zigorra, lema, osagaiKomuna: null, atzizkiKomuna: null, arrazoia, analisiaA: x, analisiaB: y,
   });
   if (!ha || !hb) return ezer("zehaztugabea", "zehaztugabea", false, false, null, "hitzik_ez", null, null);
+  if (ha === hb && !potoa(oa, ob)) {
+    const r = ahaidetasuna(oa.aurrekoa ?? "", ob.aurrekoa ?? "", lexikoa);
+    return { ...r, arrazoia: `laguntzailea:${ha}:${r.arrazoia}` };
+  }
   const [A, B] = [morfologiaHitza(ha, lexikoa).analisiak, morfologiaHitza(hb, lexikoa).analisiak];
   if (ha === hb) return ezer("potoa", "egiaztatua", true, true, A.length ? A[0].lema : null, "forma_berdina", A[0] ?? null, B[0] ?? null);
   if (!A.length || !B.length) return ezer("zehaztugabea", "zehaztugabea", false, false, null, "analisirik_ez", A[0] ?? null, B[0] ?? null);
@@ -335,9 +344,11 @@ export function ahaidetasuna(a: string, b: string, lexikoa: Lexikoa): Ahaidetasu
   // 1. Elkartu egiaztatua: baten lema fitxategian, eta bestearen lema haren `errepikatua`
   const elk = lexikoa.elkartuak;
   let bik: [number, number, string][] = [];
+  // (justifikatzen duen lema: bere `errepikatua` bestearen lema dena; biak badira, txikiena → simetrikoa)
   A.forEach((x, i) => B.forEach((y, j) => {
-    if ((elk[x.lema] && elk[x.lema].errepikatua === y.lema) || (elk[y.lema] && elk[y.lema].errepikatua === x.lema))
-      bik.push([i, j, elk[x.lema] ? x.lema : y.lema]);
+    const just = ([[x.lema, y.lema], [y.lema, x.lema]] as [string, string][])
+      .filter(([l, besta]) => Object.hasOwn(elk, l) && elk[l].errepikatua === besta).map(([l]) => l).sort(alderatu);
+    if (just.length) bik.push([i, j, just[0]]);
   }));
   let o = bikoteOnena(bik);
   if (o) {

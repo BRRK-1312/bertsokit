@@ -12,6 +12,7 @@ azken bokalik gabeko lema (bank-etxe), aditz-erroa (ikas-tetxe) edo arauetako el
 
 from __future__ import annotations
 
+import copy
 import json
 import unicodedata
 from dataclasses import dataclass
@@ -52,7 +53,8 @@ class Lexikoa:
                  elkartuak: dict[str, dict] | None = None):
         self.lemak = lemak
         self.metadatuak = metadatuak or {}
-        self.elkartuak = _ELKARTU_EGIAZTATUAK if elkartuak is None else elkartuak
+        # kopia sakona instantzia bakoitzeko: lexiko baten aldaketak ez dio besteei eragiten
+        self.elkartuak = copy.deepcopy(_ELKARTU_EGIAZTATUAK if elkartuak is None else elkartuak)
         self._cache: dict[str, Morfologia] = {}
 
     @classmethod
@@ -304,11 +306,20 @@ def _bikote_onena(bikoteak: list[tuple[int, int, str]]) -> tuple[int, int, str] 
 
 
 def ahaidetasuna(a: str, b: str, lexikoa: Lexikoa) -> Ahaidetasuna:
-    """Bi hitzen (edo lerro-amaieren) ahaidetasun lexikoa, analisi guztiak kontuan hartuta."""
-    ga, gb = _garbitu(a), _garbitu(b)
-    ha, hb = (ga[-1] if ga else ""), (gb[-1] if gb else "")
+    """Bi hitzen (edo lerro-amaieren) ahaidetasun lexikoa, analisi guztiak kontuan hartuta.
+
+    Potoa errimak()-en irizpide berarekin (4.11): laguntzaile monosilabo bera ("hitza da" / "bakoitza da")
+    ez da potoa aurreko hitzek errimatzen badute; orduan aurreko hitzen ahaidetasuna ematen da."""
+    from .errima import _potoa, oina  # zirkularra ez izateko
+
+    oa, ob = oina(a), oina(b)
+    ha, hb = oa.hitza, ob.hitza
     if not ha or not hb:
         return Ahaidetasuna("zehaztugabea", "zehaztugabea", False, False, None, None, None, "hitzik_ez", None, None)
+    if ha == hb and not _potoa(oa, ob):
+        r = ahaidetasuna(oa.aurrekoa, ob.aurrekoa, lexikoa)
+        return Ahaidetasuna(r.erlazioa, r.egoera, r.abisua, r.zigorra, r.lema, r.osagai_komuna, r.atzizki_komuna,
+                            f"laguntzailea:{ha}:{r.arrazoia}", r.analisia_a, r.analisia_b)
     ma, mb = _morfologia(ha, lexikoa), _morfologia(hb, lexikoa)
     A, B = ma.analisiak, mb.analisiak
     if ha == hb:
@@ -324,10 +335,15 @@ def ahaidetasuna(a: str, b: str, lexikoa: Lexikoa) -> Ahaidetasuna:
         return Ahaidetasuna(erlazioa, egoera, abisua, zigorra, lema, osagaia, atz, arrazoia, x, y)
 
     # 1. Elkartu egiaztatua: baten lema fitxategian, eta bestearen lema haren `errepikatua`
+    # (justifikatzen duen lema: bere `errepikatua` bestearen lema dena; biak badira, txikiena → simetrikoa)
     elk = lexikoa.elkartuak
-    bik = [(i, j, x.lema if x.lema in elk else y.lema) for i, x in enumerate(A) for j, y in enumerate(B)
-           if (x.lema in elk and elk[x.lema]["errepikatua"] == y.lema)
-           or (y.lema in elk and elk[y.lema]["errepikatua"] == x.lema)]
+    bik = []
+    for i, x in enumerate(A):
+        for j, y in enumerate(B):
+            just = [l for l, besta in ((x.lema, y.lema), (y.lema, x.lema))
+                    if l in elk and elk[l]["errepikatua"] == besta]
+            if just:
+                bik.append((i, j, min(just)))
     o = _bikote_onena(bik)
     if o:
         i, j, lema = o

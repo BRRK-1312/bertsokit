@@ -147,7 +147,7 @@ def ebaluatu(bertsoa: str, izena: str, *, h: str = "isila", zorrotza: bool = Fal
                 balioa = _aberastasuna(e.oinak[i].lerroa, e.oinak[j].lerroa)
                 hi, hj = e.oinak[i].hitza, e.oinak[j].hitza
                 doit = _doitu(hi, hj, balioa, _atzizki_kopurua(oin_hitzak, _atzizki_komuna(hi, hj)),
-                              barnea=False)
+                              barnea=False, potoa=False)  # potoak goian (errimak(), 4.11)
                 aberastasunak.append(100 * min(1.0, balioa / _E["aberastasun_gehienezkoa"]) * doit.faktorea)
     aberastasuna_p = _batez_bestekoa(aberastasunak)
 
