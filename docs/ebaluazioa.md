@@ -43,7 +43,7 @@ PF (positibo faltsuak) = jatorrizko ahapaldi independente baztertuak (636tik 135
 Oharrak:
 
 - Detektatu gabeko "potoa" bakarra ("egin du" / "berdin du") ez da benetako huts bat: irizpideen 4.11aren arabera, laguntzailea errepikatzea ez da poto aurreko hitzek errimatzen badute.
-- **Silaba-akatsak dira ahulgunea**: erdia inguru lizentzia batek "xurgatzen" du (sinalefa, hiato-laburketa edo diptongo-haustea). Lerro batek 8 silaba baditu eta sinalefa batekin 7ra irits badaiteke, testutik bakarrik ezin da jakin bertsolariak akats bat egin duen ala lizentzia erabili duen.
+- **Silaba-akatsak dira ahulgunea**: erdia inguru lizentzia batek "xurgatzen" du (sinalefa, hiato-laburketa edo diptongo-haustea). Lerro batek 8 silaba baditu eta sinalefa batekin 7ra irits badaiteke, testutik bakarrik ezin da jakin bertsolariak akats bat egin duen ala lizentzia erabili duen. 5. atalak erakusten du silaba-mutazio guztiak ez direla benetako akatsak.
 
 ## 3. Errima-aldaerak (ñ)
 
@@ -60,16 +60,29 @@ Oharrak:
 
 ## 4. Lizentzien atalasea
 
-Ahapaldia onartzen da `ondo` bada eta lerro bakoitzaren lizentzia-kostua ≤ atalasea bada (multzo independentea):
+Ahapaldia onartzen da `ondo` bada eta lerro bakoitzaren lizentzia-kostua ≤ atalasea bada (multzo independentea). Detekzioa atalase horretan **onartutako jatorrizkoetatik** sortutako mutazioetan bakarrik neurtzen da (bestela, jatorrizkoa jada baztertzen zuten ahapaldiak "detektatu" gisa kontatuko lirateke):
 
-| Kostu max. lerroko | Jatorrizkoen onarpena | silaba +1 detektatua | silaba −1 detektatua |
-|---|---|---|---|
-| 0 | 23,6% | 100,0% | 95,6% |
-| 1 | 68,7% | 57,1% | 86,4% |
-| 2 | 77,8% | 46,5% | 49,6% |
-| mugarik ez (lehenetsia) | 78,8% | 45,5% | 49,2% |
+| Kostu max. lerroko | Jatorrizkoen onarpena | Oinarri onartuak | silaba +1 detektatua | silaba −1 detektatua |
+|---|---|---|---|---|
+| 0 | 23,6% | 150 | 100,0% | 100,0% |
+| 1 | 68,7% | 437 | 50,8% | 85,2% |
+| 2 | 77,8% | 495 | 45,9% | 49,5% |
+| mugarik ez (lehenetsia) | 78,8% | 501 | 45,5% | 49,2% |
 
-Atalasea 1ean jarrita, silaba −1 akatsen detekzioa %49tik %86ra igotzen da, baina benetako bertsoen onarpena %79tik %69ra jaisten da. Ez dago erabaki "zuzen" bakar bat: lizentzien kostua informazio baliagarria da, eta horregatik `ebaluatu()` puntuazio mailakatuaren oinarri izan behar du (adib. naturaltasuna), ez onartu/baztertu muga zurrun bat.
+Atalasea 1ean jarrita, silaba −1 akatsen detekzioa %49tik %85era igotzen da, baina benetako bertsoen onarpena %79tik %69ra jaisten da. Ez dago erabaki "zuzen" bakar bat: lizentzien kostua informazio baliagarria da, eta horregatik `ebaluatu()` puntuazio mailakatuaren oinarri izan behar du (naturaltasuna), ez onartu/baztertu muga zurrun bat.
+
+## 5. Silaba-mutazioen sailkapena
+
+Aldatutako lerroa jatorrizkoarekin alderatuta (helburuko silaba-kopururako kostua):
+
+| Mutazioa | Kasuak | Akats argia (lizentziarekin ere ez) | Lizentzia gehiago behar | Kostu bera edo txikiagoa |
+|---|---|---|---|---|
+| silaba +1 | 501 | 228 (45,5%) | 273 (54,5%) | 0 (0,0%) |
+| silaba −1 | 472 | 232 (49,2%) | 168 (35,6%) | 72 (15,3%) |
+
+- **Akats argiak beti detektatzen dira**: 2. ataleko "silaba" detekzio-tasak, hain zuzen, akats argien proportzioa dira.
+- **Lizentzia gehiago behar dutenak** onartu egiten dira, kostu handiagoarekin: testutik ezin dira benetako lizentzietatik bereizi. Hemen da `ebaluatu()`-ren naturaltasun-puntuazioaren balioa.
+- **Kostu bera edo txikiagoa**: mutazioak ez du lerroa okertzen (adib. *kalera irten naiz eta* → *kalera irten eta*: jatorrizkoak sinalefa behar zuen, berriak ez). Ez dira benetako akatsak; silaba −1 mutazioen %15,3 dira.
 
 ## Erreproduzitzeko
 

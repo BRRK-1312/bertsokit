@@ -165,13 +165,14 @@ def potoa(lerroak: list[str], rng: random.Random) -> tuple[list[str], int] | Non
     return berriak, b
 
 
-def arrazoi_zuzena(mota: str, akatsak: list[str], lerroa: int) -> bool:
-    zenb = f"{lerroa + 1}."
+def arrazoi_zuzena(mota: str, d, lerroa: int) -> bool:
+    """Akatsa aldatutako lerroan detektatu da? (diagnostikoaren egiturarekin, ez testuarekin)."""
     if mota in ("silaba +1", "silaba −1"):
-        return any(a.startswith(f"{zenb} lerroa:") and "silaba behar" in a for a in akatsak)
+        return d.lerroak[lerroa].aukera is None
+    j = (lerroa - 1) // 2  # puntu-amaierako lerroaren indizea errimen artean
     if mota == "errima okerra":
-        return any(("ez du errimatzen" in a or "elkarrekin" in a) and zenb in a for a in akatsak)
-    return any(a.startswith("poto posiblea") for a in akatsak)
+        return j in d.errima.okerrak or any(j in bikotea for bikotea in d.errima.gatazkak)
+    return any(j in bikotea for bikotea in d.errima.potoak)
 
 
 # --- Txostena ---------------------------------------------------------------------------------
@@ -214,6 +215,7 @@ def main(kalibrazioa: str, independentea: str) -> None:
     biltegia = sorted({w for _, t in kal for l in t.splitlines()[1::2] if (w := _azkena(l))})
     oinarria = [(i, t) for (i, t), ondo in zip(ind, onartuak["ñ bakarrik"]) if ondo]
     mutazioak: list[tuple[str, str, str, int]] = []  # (mota, izena, testua, lerroa)
+    jatorriak: list[str] = []  # mutazio bakoitzaren jatorrizko ahapaldia
     for izena, testua in oinarria:
         lerroak = testua.splitlines()
         for mota, f in (("silaba +1", lambda l: silaba_gehiago(l, rng)),
@@ -224,6 +226,7 @@ def main(kalibrazioa: str, independentea: str) -> None:
             if emaitza:
                 berriak, lerroa = emaitza
                 mutazioak.append((mota, izena, "\n".join(berriak), lerroa))
+                jatorriak.append(testua)
 
     print("## 2. Akats txertatuak\n")
     print(f"Oinarria: multzo independenteko {len(oinarria)} ahapaldi onartu; mota bakoitzeko akats bat txertatuta.\n")
@@ -239,7 +242,7 @@ def main(kalibrazioa: str, independentea: str) -> None:
                 kasuak = [(i, t, l) for m, i, t, l in mutazioak if m == mota]
                 emaitzak = [neurtu(i, t, eraldatu) for i, t, _ in kasuak]
                 tp = sum(not d.ondo for d in emaitzak)
-                zuzen = sum(arrazoi_zuzena(mota, d.akatsak, l) for d, (_, _, l) in zip(emaitzak, kasuak))
+                zuzen = sum(arrazoi_zuzena(mota, d, l) for d, (_, _, l) in zip(emaitzak, kasuak))
                 fn = len(kasuak) - tp
                 guztira[0] += tp
                 guztira[1] += fn
@@ -258,21 +261,50 @@ def main(kalibrazioa: str, independentea: str) -> None:
 
     # 4. Lizentzien atalasea: lerro bakoitzeko kostu maximoa
     print("\n## 4. Lizentzien atalasea (ñ bakarrik)\n")
-    print("Ahapaldia onartzen da `ondo` bada eta lerro bakoitzaren lizentzia-kostua ≤ atalasea bada.\n")
-    print("| Kostu max. lerroko | Jatorrizkoen onarpena (indep.) | silaba +1 detektatua | silaba −1 detektatua |")
-    print("|---|---|---|---|")
+    print("Ahapaldia onartzen da `ondo` bada eta lerro bakoitzaren lizentzia-kostua ≤ atalasea bada. "
+          "Detekzioa atalase horretan **onartutako jatorrizkoetatik** sortutako mutazioetan bakarrik neurtzen da.\n")
+    print("| Kostu max. lerroko | Jatorrizkoen onarpena (indep.) | Oinarri onartuak | silaba +1 detektatua | silaba −1 detektatua |")
+    print("|---|---|---|---|---|")
+
     def onartua(d, atalasea):
         return d.ondo and all(l.aukera.kostua <= atalasea for l in d.lerroak)
+
     jatorrizkoak = [neurria(t, i) for i, t in ind]
-    gehi = [neurria(t, i) for m, i, t, _ in mutazioak if m == "silaba +1"]
-    gutxi = [neurria(t, i) for m, i, t, _ in mutazioak if m == "silaba −1"]
+    jatorrizko_d = {t: neurria(t, i) for (m, i, _, _), t in zip(mutazioak, jatorriak)}
     for atalasea in (0, 1, 2, 3, 99):
         izena = "mugarik ez" if atalasea == 99 else str(atalasea)
         a = sum(onartua(d, atalasea) for d in jatorrizkoak)
-        g = sum(not onartua(d, atalasea) for d in gehi)
-        u = sum(not onartua(d, atalasea) for d in gutxi)
-        print(f"| {izena} | {ehunekoa(a, len(jatorrizkoak))} | {ehunekoa(g, len(gehi))} | {ehunekoa(u, len(gutxi))} |")
+        oinarriak = {t for t, d in jatorrizko_d.items() if onartua(d, atalasea)}
+        lerroak = []
+        for mota in ("silaba +1", "silaba −1"):
+            kasuak = [neurria(t, i) for (m, i, t, _), j in zip(mutazioak, jatorriak) if m == mota and j in oinarriak]
+            lerroak.append(ehunekoa(sum(not onartua(d, atalasea) for d in kasuak), len(kasuak)))
+        print(f"| {izena} | {ehunekoa(a, len(jatorrizkoak))} | {len(oinarriak)} | {lerroak[0]} | {lerroak[1]} |")
 
+    # 5. Silaba-mutazioen sailkapena: zenbat dira benetako akats?
+    print("\n## 5. Silaba-mutazioen sailkapena\n")
+    print("Aldatutako lerroa jatorrizkoarekin alderatuta (helburuko silaba-kopururako kostua):\n")
+    print("| Mutazioa | Kasuak | Akats argia (lizentziarekin ere ez) | Lizentzia gehiago behar | Kostu bera edo txikiagoa |")
+    print("|---|---|---|---|---|")
+    for mota in ("silaba +1", "silaba −1"):
+        argia = gehiago = berdina = 0
+        for (m, i, t, l), j in zip(mutazioak, jatorriak):
+            if m != mota:
+                continue
+            berria = neurria(t, i).lerroak[l].aukera
+            zaharra = jatorrizko_d[j].lerroak[l].aukera
+            if berria is None:
+                argia += 1
+            elif berria.kostua > zaharra.kostua:
+                gehiago += 1
+            else:
+                berdina += 1
+        n = argia + gehiago + berdina
+        print(f"| {mota} | {n} | {argia} ({ehunekoa(argia, n)}) | {gehiago} ({ehunekoa(gehiago, n)}) "
+              f"| {berdina} ({ehunekoa(berdina, n)}) |")
+    print("\n\"Akats argia\": ezin da helburura iritsi inolako lizentziarekin (beti detektatzen da). "
+          "\"Kostu bera edo txikiagoa\": mutazioak ez du lerroa okertzen (adib. jatorrizkoak sinalefa behar zuen eta "
+          "orain ez); ez da benetako akats bat.")
 
 if __name__ == "__main__":
     main(sys.argv[1], sys.argv[2])
