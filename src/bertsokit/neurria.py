@@ -12,7 +12,7 @@ import re
 from dataclasses import dataclass, field
 
 from .errima import ErrimaEmaitza, errimak
-from .silabak import Aukera, Neurketa, silabak
+from .silabak import Aukera, Neurketa, _puskatuta, _zifrak_ditu, silabak
 
 MOLDEAK = {"handia": (10, 8), "txikia": (7, 6), "berdina": (8, 8)}
 IZENAK = {"kopla": 2, "lauko": 2, "zortziko": 4, "hamarreko": 5, "hamabiko": 6,
@@ -100,7 +100,7 @@ def neurria(bertsoa: str, izena: str, *, h: str = "isila", zorrotza: bool = Fals
         n = silabak(testua, h=h, zorrotza=zorrotza)
         aukera = n.lortu(helburua)
         lerroak.append(Lerroa(testua, helburua, n, aukera))
-        zenbakiak = bool(re.search(r"\d", testua))
+        zenbakiak = _zifrak_ditu(testua)
         if zenbakiak:  # ezin da neurtu: behin-behineko kontaketak ez du akats gehigarririk sortzen
             akatsak.append(Akatsa("zenbakiak", (i + 1,), f"{i + 1}. lerroa: zenbakiak letraz idatzi behar dira"))
         elif aukera is None:
@@ -109,7 +109,7 @@ def neurria(bertsoa: str, izena: str, *, h: str = "isila", zorrotza: bool = Fals
         if aukera and not zenbakiak and helburua == 10 and not _etena_dago(testua, 5, 5, h=h, zorrotza=zorrotza):
             oharrak.append(f"{i + 1}. lerroa: ez dago etenik 5/5 (hitz baten erdian)")
         oharrak += [f"{i + 1}. lerroa: {o}" for o in n.oharrak if not (zenbakiak and o.startswith("zenbakiak"))]
-        if testua.endswith("-"):
+        if _puskatuta(testua):
             akatsak.append(Akatsa("puskatuta", (i + 1,), f"{i + 1}. lerroa: hitza puskatuta lerro-amaieran (3.9)"))
 
     errima = errimak(testuak[1::2])

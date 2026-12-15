@@ -2,7 +2,7 @@
 
 ## 0.2.1 — 2026-12-15
 
-Hirugarren kanpo-berrikuspenaren zuzenketak (Python eta TypeScript, emaitza berdinak). Helburua: akats formala duen bertso batek ez du inoiz sari osoa lortzen (*reward hacking*-a saihesteko).
+Hirugarren eta laugarren kanpo-berrikuspenen zuzenketak (Python eta TypeScript, emaitza berdinak). Helburua: akats formala duen bertso batek ez du inoiz sari osoa lortzen (*reward hacking*-a saihesteko).
 
 - `ebaluatu()`: akats formal bakoitzak × 0,85 (`akats_faktorea`); lerro bakoitzak akats bakarra zenbatzen du, eta potoak ez dira berriz zenbatzen. `ondo` ez bada, puntuazioa ≤ 99 (`ondo_gabeko_muga`), beraz `saria` < 1. Eremu berria: `akats_kopurua`.
 - `ebaluatu()`: neurriak egitura ere kontuan hartzen du (espero diren lerroak / max(espero, jasoak)): lerro bat soberan izateak zigortzen du. Hitz puskatua edo zifrak dituen lerroa ez da zuzentzat hartzen.
@@ -12,6 +12,7 @@ Hirugarren kanpo-berrikuspenaren zuzenketak (Python eta TypeScript, emaitza berd
 - `sailkatu()`: `ondo_lehenetsi=True` (lehenetsia): zuzenak lehenengo; ordenari bakarrik eragiten dio, ez puntuazioari.
 - `silabak()`: kostu bereko aukeren artean, naturalena hautatzen da (naturaltasun-zigor txikiena, gero lizentzia gutxien, gero ordena): *bidea eta gero ni* → *bidea‿eta* (sinalefa), ez *bide‿a*. Kopuruak eta kostuak ez dira aldatzen.
 - `arauak.json`: `akats_faktorea` 0,85 eta `ondo_gabeko_muga` 99.
+- Unicode (laugarren berrikuspena): zenbakiak Unicode-ko N kategoria osoa dira (2, ２, ٢, ², ½…); hitz puskatua = letrari itsatsitako edozein marratxo (Pd kategoria eta marratxo biguna), amaierako puntuazioa eta zuriuneak kenduta (`hartu-,`, `hartu‑`, `hartu-»`); `hartu —` (zuriunearekin) ez. Testua NFC-ra normalizatzen da garbitu aurretik: ñ deskonposatua (n + ◌̃) ñ da (lehen n bihurtzen zen).
 - `docs/ebaluazioa.md`: zifra eguneratuak, 6. atala (puntuazioen banaketa eta bermea), eta zehaztapenak: "akats argiak beti detektatzen dira" definizioz gertatzen da, eta metrikak mutazio sintetikoen gainekoak dira.
 
 ## 0.2.0 — 2026-12-15

@@ -206,6 +206,10 @@
     [
       "lana",
       "zama"
+    ],
+    [
+      "andereño",
+      "txikiño"
     ]
   ],
   "ez_dute_errimatzen": [
@@ -280,6 +284,10 @@
     [
       "mina",
       "miña"
+    ],
+    [
+      "mina",
+      "miña"
     ]
   ],
   "potoak": [
@@ -352,6 +360,19 @@
           1
         ]
       ]
+    },
+    {
+      "lerroak": [
+        "miña",
+        "miña"
+      ],
+      "bikoteak": [
+        [
+          0,
+          1
+        ]
+      ],
+      "_oharra": "ñ deskonposatua (NFD) = ñ (berrikuslea 4)"
     }
   ],
   "aberastasuna": [

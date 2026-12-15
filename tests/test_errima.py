@@ -38,3 +38,9 @@ def test_gatazkak(kasua):
     e = errimak(kasua["lerroak"])
     assert e.ondo == kasua["ondo"]
     assert e.gatazkak == [tuple(b) for b in kasua["gatazkak"]]
+
+
+def test_fixtureak_nfd_mantentzen_du():
+    # Editoreek NFC-ra bihur dezakete; orduan proba hau ez litzateke ezer egiaztatzen ari
+    import unicodedata
+    assert any(unicodedata.normalize("NFC", l) != l for k in F["potoak"] for l in k["lerroak"])

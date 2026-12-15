@@ -71,6 +71,128 @@
       "bertsoa": "Goizean goiz jaiki naiz\nkafea dut har-\nkalera irten eta\nkafea dut har-",
       "ondo": false,
       "akats_kopurua": 2
+    },
+    {
+      "izena": "kopla txikia",
+      "_oharra": "Unicode (berrikuslea 4): 'kafea dut ２ hartu'",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea dut ２ hartu\nkalera irten eta\nlanera naiz sartu",
+      "ondo": false,
+      "akatsak": [
+        "2. lerroa: zenbakiak letraz idatzi behar dira"
+      ],
+      "akats_kopurua": 1
+    },
+    {
+      "izena": "kopla txikia",
+      "_oharra": "Unicode (berrikuslea 4): 'kafea dut ٢ hartu'",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea dut ٢ hartu\nkalera irten eta\nlanera naiz sartu",
+      "ondo": false,
+      "akatsak": [
+        "2. lerroa: zenbakiak letraz idatzi behar dira"
+      ],
+      "akats_kopurua": 1
+    },
+    {
+      "izena": "kopla txikia",
+      "_oharra": "Unicode (berrikuslea 4): 'kafea dut ² hartu'",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea dut ² hartu\nkalera irten eta\nlanera naiz sartu",
+      "ondo": false,
+      "akatsak": [
+        "2. lerroa: zenbakiak letraz idatzi behar dira"
+      ],
+      "akats_kopurua": 1
+    },
+    {
+      "izena": "kopla txikia",
+      "_oharra": "Unicode (berrikuslea 4): 'kafea dut ½ hartu'",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea dut ½ hartu\nkalera irten eta\nlanera naiz sartu",
+      "ondo": false,
+      "akatsak": [
+        "2. lerroa: zenbakiak letraz idatzi behar dira"
+      ],
+      "akats_kopurua": 1
+    },
+    {
+      "izena": "kopla txikia",
+      "_oharra": "Unicode (berrikuslea 4): 'kafea dut hartu‐'",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu‐\nkalera irten eta\nlanera naiz sartu",
+      "ondo": false,
+      "akatsak": [
+        "2. lerroa: hitza puskatuta lerro-amaieran (3.9)"
+      ],
+      "akats_kopurua": 1
+    },
+    {
+      "izena": "kopla txikia",
+      "_oharra": "Unicode (berrikuslea 4): 'kafea dut hartu‑'",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu‑\nkalera irten eta\nlanera naiz sartu",
+      "ondo": false,
+      "akatsak": [
+        "2. lerroa: hitza puskatuta lerro-amaieran (3.9)"
+      ],
+      "akats_kopurua": 1
+    },
+    {
+      "izena": "kopla txikia",
+      "_oharra": "Unicode (berrikuslea 4): 'kafea dut hartu-,'",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu-,\nkalera irten eta\nlanera naiz sartu",
+      "ondo": false,
+      "akatsak": [
+        "2. lerroa: hitza puskatuta lerro-amaieran (3.9)"
+      ],
+      "akats_kopurua": 1
+    },
+    {
+      "izena": "kopla txikia",
+      "_oharra": "Unicode (berrikuslea 4): 'kafea dut hartu–'",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu–\nkalera irten eta\nlanera naiz sartu",
+      "ondo": false,
+      "akatsak": [
+        "2. lerroa: hitza puskatuta lerro-amaieran (3.9)"
+      ],
+      "akats_kopurua": 1
+    },
+    {
+      "izena": "kopla txikia",
+      "_oharra": "Unicode (berrikuslea 4): 'kafea dut hartu-»'",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu-»\nkalera irten eta\nlanera naiz sartu",
+      "ondo": false,
+      "akatsak": [
+        "2. lerroa: hitza puskatuta lerro-amaieran (3.9)"
+      ],
+      "akats_kopurua": 1
+    },
+    {
+      "izena": "kopla txikia",
+      "_oharra": "Unicode (berrikuslea 4): 'kafea dut hartu-  '",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu-  \nkalera irten eta\nlanera naiz sartu",
+      "ondo": false,
+      "akatsak": [
+        "2. lerroa: hitza puskatuta lerro-amaieran (3.9)"
+      ],
+      "akats_kopurua": 1
+    },
+    {
+      "izena": "kopla txikia",
+      "_oharra": "Unicode (berrikuslea 4): 'kafea dut hartu\\xad'",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu­\nkalera irten eta\nlanera naiz sartu",
+      "ondo": false,
+      "akatsak": [
+        "2. lerroa: hitza puskatuta lerro-amaieran (3.9)"
+      ],
+      "akats_kopurua": 1
+    },
+    {
+      "izena": "kopla txikia",
+      "_oharra": "Unicode (berrikuslea 4): 'kafea dut hartu —'",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu —\nkalera irten eta\nlanera naiz sartu",
+      "ondo": true
+    },
+    {
+      "izena": "kopla txikia",
+      "_oharra": "Unicode (berrikuslea 4): 'kafea dut hartu,'",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu,\nkalera irten eta\nlanera naiz sartu",
+      "ondo": true
     }
   ]
 }

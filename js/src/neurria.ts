@@ -6,7 +6,7 @@
  * Handikoen 10eko lerroek etena dute 5/5; doinuaren araberakoa denez (3.4), abisua da.
  */
 import { type ErrimaEmaitza, errimak } from "./errima.js";
-import { type Aukera, type Neurketa, type SilabakAukerak, silabak } from "./silabak.js";
+import { type Aukera, type Neurketa, puskatuta, type SilabakAukerak, silabak, zifrakDitu } from "./silabak.js";
 
 const MOLDEAK: Record<string, [number, number]> = { handia: [10, 8], txikia: [7, 6], berdina: [8, 8] };
 const IZENAK: Record<string, number> = {
@@ -99,7 +99,7 @@ export function neurria(bertsoa: string, izena: string, aukerak: SilabakAukerak 
     const helburua = i % 2 === 0 ? luzea : laburra;
     const n = silabak(testua, aukerak);
     const aukera = n.lortu(helburua);
-    const zenbakiak = /\d/.test(testua);
+    const zenbakiak = zifrakDitu(testua);
     // zenbakiak: ezin da neurtu; behin-behineko kontaketak ez du akats gehigarririk sortzen
     if (zenbakiak) gehitu("zenbakiak", [i + 1], `${i + 1}. lerroa: zenbakiak letraz idatzi behar dira`);
     else if (!aukera)
@@ -107,7 +107,7 @@ export function neurria(bertsoa: string, izena: string, aukerak: SilabakAukerak 
     if (aukera && !zenbakiak && helburua === 10 && !etenaDago(testua, 5, 5, aukerak))
       oharrak.push(`${i + 1}. lerroa: ez dago etenik 5/5 (hitz baten erdian)`);
     for (const o of n.oharrak) if (!(zenbakiak && o.startsWith("zenbakiak"))) oharrak.push(`${i + 1}. lerroa: ${o}`);
-    if (testua.endsWith("-")) gehitu("puskatuta", [i + 1], `${i + 1}. lerroa: hitza puskatuta lerro-amaieran (3.9)`);
+    if (puskatuta(testua)) gehitu("puskatuta", [i + 1], `${i + 1}. lerroa: hitza puskatuta lerro-amaieran (3.9)`);
     return { testua, helburua, neurketa: n, aukera };
   });
 

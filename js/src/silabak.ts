@@ -77,9 +77,25 @@ export class Neurketa {
   }
 }
 
+/** @internal Unicode-ko edozein zenbaki-karaktere (N kategoria): 2, ２, ٢, ², ½… */
+export function zifrakDitu(testua: string): boolean {
+  return /\p{N}/u.test(testua);
+}
+
+/**
+ * @internal Lerroa letra bati itsatsitako marratxoz amaitzen da (azkeneko puntuazioa eta zuriuneak kenduta)?
+ * Marratxoak: Pd kategoria osoa (-, ‐, ‑, –, —…) eta marratxo biguna (U+00AD). "hartu —" ez da puskatua.
+ */
+export function puskatuta(testua: string): boolean {
+  const k = Array.from(testua.normalize("NFC"));
+  while (k.length && (/\s/u.test(k[k.length - 1]) || (/\p{P}/u.test(k[k.length - 1]) && !/\p{Pd}/u.test(k[k.length - 1]))))
+    k.pop();
+  return k.length >= 2 && (/\p{Pd}/u.test(k[k.length - 1]) || k[k.length - 1] === "\u00ad") && /\p{L}/u.test(k[k.length - 2]);
+}
+
 /** @internal Hitzak: minuskulaz, azentu-markarik gabe (ñ gordeta), letrak bakarrik. */
 export function garbitu(testua: string): string[] {
-  const t = testua.toLowerCase().replaceAll("ñ", "\0").normalize("NFD").replace(/\p{M}/gu, "").replaceAll("\0", "ñ");
+  const t = testua.normalize("NFC").toLowerCase().replaceAll("ñ", "\0").normalize("NFD").replace(/\p{M}/gu, "").replaceAll("\0", "ñ");
   return t.match(/[a-zñ]+/g) ?? []; // ñ kontsonante propioa da (andereño, Iñaki)
 }
 
@@ -101,7 +117,7 @@ function lotura(mota: LoturaMota, kostua: number, etiketa: string, banatzeKostua
 export function silabak(lerroa: string, { h = "isila", zorrotza = false }: SilabakAukerak = {}): Neurketa {
   if (h !== "isila" && h !== "aspiratua") throw new Error("h: 'isila' edo 'aspiratua'");
   const hitzak = garbitu(lerroa);
-  const oharrak = /\d/.test(lerroa) ? ["zenbakiak: letraz idatzi neurtzeko"] : [];
+  const oharrak = zifrakDitu(lerroa) ? ["zenbakiak: letraz idatzi neurtzeko"] : [];
 
   let oinarria = 0; // silaba finkoak
   const loturak: Lotura[] = [];

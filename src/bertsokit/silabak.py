@@ -82,7 +82,23 @@ class Neurketa:
         return self.aukerak.get(helburua)
 
 
+def _zifrak_ditu(testua: str) -> bool:
+    """Unicode-ko edozein zenbaki-karaktere (N kategoria): 2, ２, ٢, ², ½…"""
+    return any(unicodedata.category(k)[0] == "N" for k in testua)
+
+
+def _puskatuta(testua: str) -> bool:
+    """Lerroa letra bati itsatsitako marratxoz amaitzen da (azkeneko puntuazioa eta zuriuneak kenduta)?
+    Marratxoak: Pd kategoria osoa (-, ‐, ‑, –, —…) eta marratxo biguna (U+00AD). "hartu —" ez da puskatua."""
+    k = list(unicodedata.normalize("NFC", testua))
+    while k and (k[-1].isspace() or (unicodedata.category(k[-1])[0] == "P" and unicodedata.category(k[-1]) != "Pd")):
+        k.pop()
+    return (len(k) >= 2 and (unicodedata.category(k[-1]) == "Pd" or k[-1] == "\u00ad")
+            and unicodedata.category(k[-2])[0] == "L")
+
+
 def _garbitu(testua: str) -> list[str]:
+    testua = unicodedata.normalize("NFC", testua)  # ñ deskonposatua (n + ◌̃) → ñ
     testua = unicodedata.normalize("NFD", testua.lower().replace("ñ", "\x00"))
     testua = "".join(k for k in testua if not unicodedata.combining(k)).replace("\x00", "ñ")
     return re.findall(r"[a-zñ]+", testua)  # ñ kontsonante propioa da (andereño, Iñaki)
@@ -97,7 +113,7 @@ def silabak(lerroa: str, *, h: str = "isila", zorrotza: bool = False) -> Neurket
     if h not in ("isila", "aspiratua"):
         raise ValueError("h: 'isila' edo 'aspiratua'")
     hitzak = _garbitu(lerroa)
-    oharrak = ["zenbakiak: letraz idatzi neurtzeko"] if re.search(r"\d", lerroa) else []
+    oharrak = ["zenbakiak: letraz idatzi neurtzeko"] if _zifrak_ditu(lerroa) else []
 
     oinarria = 0  # silaba finkoak
     loturak: list[Lotura] = []
