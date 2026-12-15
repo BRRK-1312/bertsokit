@@ -1,5 +1,5 @@
 {
-  "_iturria": "Adibideak: Bertsozaleren epaitzeko irizpideak (2.1, 4.2, 4.11), EKE eta ahozkoliteratura.eus",
+  "_iturria": "Adibideak: Bertsozaleren epaitzeko irizpideak (2.1, 4.2, 4.11), EKE eta ahozkoliteratura.eus; ñ bakarrik: Amurizaren sailkapena",
   "errimatzen_dute": [
     [
       "lege",
@@ -200,12 +200,12 @@
       "da"
     ],
     [
-      "mina",
-      "miña"
-    ],
-    [
       "andereño",
       "txikiño"
+    ],
+    [
+      "lana",
+      "zama"
     ]
   ],
   "ez_dute_errimatzen": [
@@ -276,6 +276,10 @@
     [
       "123",
       "123"
+    ],
+    [
+      "mina",
+      "miña"
     ]
   ],
   "potoak": [
@@ -336,6 +340,18 @@
         "miña"
       ],
       "bikoteak": []
+    },
+    {
+      "lerroak": [
+        "miña",
+        "miña"
+      ],
+      "bikoteak": [
+        [
+          0,
+          1
+        ]
+      ]
     }
   ],
   "aberastasuna": [
@@ -382,7 +398,7 @@
     [
       "mina",
       "miña",
-      3.5
+      0.0
     ]
   ],
   "gatazkak": [

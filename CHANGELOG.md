@@ -8,7 +8,7 @@ Kanpoko berrikuspen batean aurkitutako akatsak zuzenduta (Python eta TypeScript)
 - Potoa: errepikapen osoa laguntzailearekin ("hartu du" / "hartu du") potoa da.
 - Potoa: laguntzailearen aurreko hitzak errimarako irizpide berarekin alderatzen dira ("hitza da" / "bakoitza da" ez da potoa).
 - Bokalik gabeko oinek ("…", "123") ez dute errimatzen.
-- ñ gordetzen da (lehen n bihurtzen zen): N-M familian dago, beraz mina / miña errimatzen dute baina ez dira poto.
+- ñ gordetzen da (lehen n bihurtzen zen) eta kontsonante independentea da, Xabier Amurizaren sailkapen tradizionalean bezala: mina / miña ez dute errimatzen eta ez dira poto; andereño / txikiño bai.
 - Lerroen abisuak (adib. zenbakiak letraz idatzi gabe) `neurria()`-ren `oharrak`-era igotzen dira.
 
 ## 0.1.1 — 2026-12-15

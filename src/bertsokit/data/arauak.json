@@ -14,14 +14,14 @@
   },
   "errima": {
     "_iturria": "Epaitzeko irizpideak, 4.2 eta 4.11",
-    "_oharra": "Errima-familiak bertso-eskoletako sailkapenetik, BDBarekin doituta (txistukari guztiak batera; r~rr; l~ll). Zerrendan ez dauden kontsonanteek (f, j…) beren buruarekin bakarrik errimatzen dute.",
+    "_oharra": "Errima-familiak bertso-eskoletako sailkapenetik, BDBarekin doituta (txistukari guztiak batera; r~rr; l~ll). ñ bakarrik, Amurizaren sailkapen tradizionalean bezala. Zerrendan ez dauden kontsonanteek (ñ, f, j…) beren buruarekin bakarrik errimatzen dute.",
     "digrafoak": ["tx", "ts", "tz", "ll", "rr", "dd", "tt"],
     "eraso_bikoitzak": ["bl", "br", "pl", "pr", "dr", "tr", "gl", "gr", "kl", "kr", "fl", "fr"],
     "kontsonante_sailak": {
       "PTK": ["p", "t", "k"],
       "BDGR": ["b", "d", "g", "r", "rr"],
       "S-X-Z-TS-TX-TZ": ["s", "x", "z", "ts", "tx", "tz"],
-      "N-M": ["n", "m", "ñ"],
+      "N-M": ["n", "m"],
       "L-LL": ["l", "ll"]
     },
     "familia_hertsiak": {
@@ -30,7 +30,7 @@
       "BDGR": ["b", "d", "g", "r"],
       "TS-TX-TZ": ["ts", "tx", "tz"],
       "S-X-Z": ["s", "x", "z"],
-      "N-M": ["n", "m", "ñ"]
+      "N-M": ["n", "m"]
     },
     "laguntzaile_monosilaboak": ["da", "du", "dut", "naiz", "zen", "bat", "bi"],
     "klitikoak": ["ta", "ba"]
