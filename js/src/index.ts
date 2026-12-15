@@ -9,3 +9,8 @@ export {
   ebaluatu, sailkatu,
   type Ebaluazioa, type LerroEbaluazioa, type Hautagaia, type SailkatuAukerak,
 } from "./ebaluatu.js";
+export {
+  Hiztegia, errimakBilatu, oinakSortu,
+  type Sarrera, type ErrimaHautagaia, type OinMultzoa, type HitzSarrera, type HiztegiDatuak,
+  type ErrimakBilatuAukerak, type OinakSortuAukerak,
+} from "./hiztegia.js";

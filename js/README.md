@@ -30,7 +30,16 @@ e.puntuazioa;   // 0–100
 e.saria;        // 0–1 (IArako); ondo ez bada, beti < 1
 const onenak = sailkatu(hautagaiak, "zortziko txikia", { topK: 10, errepikatuakKendu: true }); // zuzenak lehenengo (ondoLehenetsi: true)
 // edo { ondoBakarrik: true }
+
+// Hiztegiak eta errima-bilaketa (0.3.0). bertsokit-ek ez dakar hiztegirik.
+import { Hiztegia, errimakBilatu, oinakSortu } from "bertsokit";
+const hiztegia = await Hiztegia.kargatu("frequencywords-eu-50k.json"); // Node; nabigatzailean: Hiztegia.irakurri(json)
+errimakBilatu("bakoitza", hiztegia, { silabak: 3, aberastasunaMin: 2, topK: 20 });
+oinakSortu(hiztegia, "zortziko txikia", { azkenOina: "bizitza", topK: 10 }); // amaieratik planifikatu
+oinakSortu(["hartu", "sartu", "lortu", "sortu"], "kopla txikia");          // esplorazio librea
 ```
+
+Hiztegiak prestatzeko (FrequencyWords, CC BY-SA 4.0): `tools/hiztegia_prestatu.py` biltegian.
 
 Aukerak: `{ h: "isila" | "aspiratua", zorrotza: boolean }`.
 

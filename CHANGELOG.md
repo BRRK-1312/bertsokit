@@ -1,5 +1,15 @@
 # Aldaketak
 
+## 0.3.0 — garapenean
+
+Hiztegiak eta alderantzizko errima-bilaketa (Python eta TypeScript, emaitza berdinak). Paketeak ez dakar hiztegirik: MIT eta arina jarraitzen du.
+
+- `Hiztegia`: `kargatu(fitxategia)` (TSn asinkronoa, Node), `irakurri(json)`, `sortu(hitzak)`, `datuak()`. Sarrerak: `hitza`, `maiztasuna`, `silabak`, `iturria`; metadatuak (iturria, lizentzia, aitortza, aldaketak) gordetzen dira. Indizea errima-sailka, kargatzean.
+- `errimak_bilatu(hitza, hiztegia, silabak, lizentziak, aberastasuna_min, top_k)`: errimatzen duten hitzak, silaba natural zehatzekin edo lizentziekin (kostua eta lizentzia-motak), aberastasunarekin eta maiztasunarekin.
+- `oinak_sortu(hitzak, neurria, azken_oina, silabak, lizentziak, top_k, hautagai_muga)`: oin-multzo bateragarriak (bikote guztiak, potorik gabe), azken oin finkoarekin edo gabe; bilaketa zehatza adarkatu eta mugatuz.
+- `tools/hiztegia_prestatu.py`: FrequencyWords deskargatu, garbitu eta aitortzarekin gorde (CC BY-SA 4.0, biltegitik kanpo: `hiztegiak/`).
+- `fixtures/hiztegia.json`: proba-hiztegi propioa (MIT, hitzak eta maiztasunak eskuz).
+
 ## 0.2.1 — 2026-12-15
 
 Hirugarren eta laugarren kanpo-berrikuspenen zuzenketak (Python eta TypeScript, emaitza berdinak). Helburua: akats formala duen bertso batek ez du inoiz sari osoa lortzen (*reward hacking*-a saihesteko).

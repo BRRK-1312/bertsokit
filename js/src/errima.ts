@@ -124,8 +124,8 @@ function berdinak(a: unknown, b: unknown): boolean {
   return a === b;
 }
 
-/** Gakoak alderatu; bokal-multzoek bokal bat partekatzea nahikoa dute. */
-function batDatoz(a: Gakoa, b: Gakoa): boolean {
+/** @internal Gakoak alderatu; bokal-multzoek bokal bat partekatzea nahikoa dute. */
+export function batDatoz(a: Gakoa, b: Gakoa): boolean {
   if (!a.length || !b.length || a.length !== b.length) return false; // bokalik gabeko oinak ("…", "123")
   return a.every((x, i) => {
     const y = b[i];

@@ -82,6 +82,37 @@ Akats formal bakoitzak puntuazioa × 0,85 (lerro bakoitzak akats bakarra zenbatz
 
 `sailkatu()`-k hautagaiak ordenatzen ditu (adib. hizkuntza-eredu batek sortuak): `top_k`, `ondo_bakarrik`, `errepikatuak_kendu`, `ondo_lehenetsi` (lehenetsia `True`: zuzenak lehenengo; ordenari bakarrik eragiten dio, ez puntuazioari). Ondoren puntuazio handiagoa; berdinketan: poto gutxiago, naturaltasun handiagoa, aberastasun handiagoa, kostu txikiagoa, jatorrizko ordena. Ez du inongo IA-eredurik behar.
 
+## Hiztegiak eta errima-bilaketa (0.3.0)
+
+bertsokit-ek ez dakar hiztegirik (paketea MIT eta arina da). Hiztegi bat kargatu edo sortu, eta dena lineaz kanpo dabil:
+
+```python
+from bertsokit import Hiztegia, errimak_bilatu, oinak_sortu
+
+hiztegia = Hiztegia.kargatu("hiztegiak/frequencywords-eu-50k.json")  # edo Hiztegia.sortu(["etxea", ("hartu", 950), ...])
+
+errimak_bilatu("bakoitza", hiztegia, silabak=3, aberastasuna_min=2, top_k=20)
+# [ErrimaHautagaia(hitza='bikoitza', maiztasuna=…, naturala=3, gutxienez=3, gehienez=3,
+#                  kostua=0, lizentziak=[], aberastasuna=5.0), …]
+
+oinak_sortu(hiztegia, "zortziko txikia", azken_oina="bizitza", top_k=10)  # amaieratik planifikatu
+oinak_sortu(["hartu", "sartu", "lortu", ...], "zortziko txikia", top_k=10)  # esplorazio librea
+# [OinMultzoa(oinak=[…, 'bizitza'], aberastasuna=…, aberastasun_min=…, kostua=0, maiztasuna=…), …]
+```
+
+- **`errimak_bilatu(hitza, hiztegia, silabak=None, lizentziak=False, aberastasuna_min=0, top_k=None)`**: hitza bera kanpo (potoa). `silabak` silaba naturalak dira; `lizentziak=True` bada, lizentziekin iristen direnak ere bai, kostu eta lizentzia-motekin. Ordena: kostu txikiena, aberastasun handiena, maiztasun handiena, alfabetikoa.
+- **`oinak_sortu(hitzak, neurria, azken_oina=None, silabak=None, lizentziak=False, top_k=10, hautagai_muga=200)`**: oin kopurua neurritik; bikote guztiek errimatzen dute (bateragarritasuna ez da iragankorra) eta potorik ez. `silabak` eman ezean, oin bakoitzak puntuaren lerro laburrean sartu behar du. `azken_oina` zerrendatik kanpokoa izan daiteke. Ordena: aberastasun-batezbestekoa, bikoterik txarrena, kostua, maiztasuna, alfabetoa. Bilaketa zehatza (adarkatu eta mugatu); `hautagai_muga` errima-sail bakoitzeko hautagai kopurua mugatzen du.
+- Indizea kargatzean sortzen da (errima-sailak). 50.000 hitz: Python ~1,3 s kargatzeko, bilaketa 10–60 ms, `oinak_sortu` azken oinarekin 0,1–0,3 s; TS ~3 aldiz azkarrago.
+- Hiztegi-formatua (JSON): `{"metadatuak": {…}, "sarrerak": [{"hitza", "maiztasuna", "silabak", "iturria"}]}`. Silabak kargatzean berriz kalkulatzen dira.
+
+**FrequencyWords** (OpenSubtitles2018-tik ateratako 50.000 forma, deklinatuak barne) prestatzeko:
+
+```bash
+python tools/hiztegia_prestatu.py   # → hiztegiak/frequencywords-eu-50k.json
+```
+
+Datuen lizentzia **CC BY-SA 4.0** da (Hermit Dave, FrequencyWords); hiztegi eratorriak aitortza, iturria eta aldaketak `metadatuak`-en gordetzen ditu, eta ez da bertsokit-en paketeetan banatzen. Hiztegi propioak eta pribatuak ere erabil daitezke formatu berarekin.
+
 ## Arauak
 
 Bertsozale Elkartearen *Epaitzeko irizpideak* (Txapelketa Nagusia 2017) jarraitzen ditu, BDBko 300 bertsorekin doituta eta EKE eta ahozkoliteratura.eus-en arauekin osatuta:
