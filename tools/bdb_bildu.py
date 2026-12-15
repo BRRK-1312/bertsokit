@@ -7,6 +7,7 @@ Erabilera:
     python bdb_bildu.py --proba                 # orrialde bat: HTML gorde eta emaitza erakutsi
     python bdb_bildu.py --muga 50               # lehen 50 bertsoak
     python bdb_bildu.py --muga 200 --ausaz      # 200 bertso ausaz (lagina)
+    python bdb_bildu.py --muga 300 --ausaz --baztertu corpus/lagina.jsonl --irteera corpus/independentea.jsonl
     python bdb_bildu.py                         # dena (berriz abiaraz daiteke: lehendik dauden URLak saltatzen ditu)
 """
 
@@ -61,6 +62,8 @@ def main() -> int:
     ap.add_argument("--irteera", default="corpus/bdb.jsonl")
     ap.add_argument("--muga", type=int, default=0, help="gehienez zenbat bertso (0 = denak)")
     ap.add_argument("--ausaz", action="store_true", help="URLak nahastu (hazi finkoa) lagin bat hartzeko")
+    ap.add_argument("--baztertu", action="append", default=[],
+                    help="JSONL fitxategi bateko URLak saltatu (adib. kalibrazio-lagina, multzo independentea sortzeko)")
     ap.add_argument("--atsedena", type=float, default=2.0, help="segundoak eskaeren artean")
     ap.add_argument("--proba", action="store_true", help="orrialde bakarra probatu")
     args = ap.parse_args()
@@ -77,6 +80,8 @@ def main() -> int:
     eginak = set()
     if irteera.exists():
         eginak = {json.loads(l)["url"] for l in irteera.read_text("utf-8").splitlines() if l.strip()}
+    for bidea in args.baztertu:
+        eginak |= {json.loads(l)["url"] for l in Path(bidea).read_text("utf-8").splitlines() if l.strip()}
 
     urlak = [u for u in sitemap_urlak() if u not in eginak]
     if args.ausaz:

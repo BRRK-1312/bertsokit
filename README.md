@@ -88,6 +88,10 @@ npm test        # vitest, fixture berekin
 npm run build   # dist/ (ESM + .d.ts)
 ```
 
+## Ebaluazioa
+
+BDBko 300 bertso independentetan: benetako ahapaldien %78,8 onartzen ditu; errima okerrak eta potoak ia %100 detektatzen ditu; silaba bat gehiago edo gutxiago duten lerroen erdia inguru lizentzia batek xurgatzen du. Xehetasunak: [docs/ebaluazioa.md](docs/ebaluazioa.md).
+
 ## Argitaratzea
 
 1. Bertsioa igo `pyproject.toml`, `src/bertsokit/__init__.py` eta `js/package.json` fitxategietan, eta `CHANGELOG.md` eguneratu.
