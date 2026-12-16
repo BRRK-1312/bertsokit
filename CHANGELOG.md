@@ -1,6 +1,6 @@
 # Aldaketak
 
-## 0.4.1 — garapenean
+## 0.4.1 — 2026-12-16
 
 Morfologiaren fidagarritasuna (laugarren berrikuspena eta 74 bikoteren eskuzko epaiak). Lehentasuna: positibo faltsuak murriztea, errepikapen gutxiago detektatzearen kostuan ere. `ebaluatu()` ez da aldatzen.
 
@@ -19,7 +19,7 @@ Morfologiaren fidagarritasuna (laugarren berrikuspena eta 74 bikoteren eskuzko e
   - **Laguntzailea + elkartu egiaztatua** (seigarren berrikuspena): "etxea da / jatetxea da", "bidea da / konponbidea da", "umea da / putakumea da" — `aberastasun_doitua()`-k barne-errepikapena aurreko hitzetan epaitzen du (× 0,6) eta `neurria()`-k lerro osoa ematen dio `ahaidetasuna()`-ri (abisua; testuan lerro-bukaera: "hartuko dut"). Laguntzaile bisilabikoak (*dira*) ez dira 4.11koak: potoa. `ebaluatu()` zigor morfologikorik gabe jarraitzen du.
   - **Elkartu egiaztatuak instantzia bakoitzeko kopia sakona** (`copy.deepcopy` / `structuredClone`): `Lexikoa` batean aldatzeak ez ditu besteak edo lehenetsiak ukitzen. TSn `Object.hasOwn` (prototipoko gakorik ez).
 
-## 0.4.0 — garapenean
+## 0.4.0 — 2026-12-16 (0.4.1ekin argitaratua)
 
 Analisi morfologikoa (motor propioa, Python eta TS emaitza berdinekin, lineaz kanpo). `ebaluatu()` ez da aldatzen.
 
@@ -32,7 +32,7 @@ Analisi morfologikoa (motor propioa, Python eta TS emaitza berdinekin, lineaz ka
 - `tools/apertium_konparatu.py`: Apertium-ekin alderaketa (GPL, kanpoko tresna).
 - Ebaluazioa (UD Basque-BDT): lema hautagaietan %90,9, lehena %86,4; Apertium %85,3; biak %95,3. BDBn barne-errepikapen abisuak %18,6 → %2,3.
 
-## 0.3.1 — garapenean
+## 0.3.1 — 2026-12-16 (0.4.1ekin argitaratua)
 
 Errimaren kalitatea (esperimentala, `arauak.json` → `errima_kalitatea`). Irizpideak 4.3: atzizkiak eta hitz-elkarketa errima-baliabide onartuak dira, beraz ez dira akatsak: `ondo` ez da aldatzen.
 
@@ -46,7 +46,7 @@ Errimaren kalitatea (esperimentala, `arauak.json` → `errima_kalitatea`). Irizp
 - Paritatea: `sum()` ordez ezkerretik eskuinerako batuketa (`hiztegia.py`); Python 3.12tik `sum()` konpentsatua da, eta bit-desberdintasunak sortzen zituen faktore ez-zehatzekin (0,6, 0,85).
 - `tools/ebaluatu.py`: hitz puskatuaren mutazioa marratxoa azken letraren ondoren (`gorri-.`); lehen `gorri.-` sortzen zuen, eta 0.2.1eko Unicode irizpidearekin hori ez da hitz puskatua.
 
-## 0.3.0 — garapenean
+## 0.3.0 — 2026-12-16 (0.4.1ekin argitaratua)
 
 Hiztegiak eta alderantzizko errima-bilaketa (Python eta TypeScript, emaitza berdinak). Paketeak ez dakar hiztegirik: MIT eta arina jarraitzen du.
 
