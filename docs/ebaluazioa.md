@@ -1,4 +1,4 @@
-# Ebaluazioa — bertsokit 0.2.1
+# Ebaluazioa — bertsokit 0.4.1
 
 2026-12-15. Script-a: `tools/ebaluatu.py`. Corpusa ez dago biltegian (BDB, Bertsozaleren baimenarekin); erreproduzitzeko, jaitsi bi lagin `tools/bdb_bildu.py`-rekin (ikus beherago).
 
@@ -96,14 +96,81 @@ Aldatutako lerroa jatorrizkoarekin alderatuta (helburuko silaba-kopururako kostu
 
 | Multzoa | Kasuak | ondo | Batez bestekoa | Min. | Max. | ondo ez eta saria = 1 |
 |---|---|---|---|---|---|---|
-| Jatorrizkoak, ondo | 500 | 500 | 95,5 | 88,6 | 100,0 | 0 |
+| Jatorrizkoak, ondo | 500 | 500 | 95,5 | 88,5 | 100,0 | 0 |
 | Jatorrizkoak, ez ondo | 136 | 0 | 64,5 | 3,5 | 81,8 | 0 |
-| Akats txertatuak (2. atala) | 1.621 | 517 | 79,3 | 51,5 | 100,0 | 0 |
-| Egiturazkoak (lerro bat soberan, hitz puskatua, zifrak) | 1.500 | 0 | 78,3 | 70,9 | 83,3 | 0 |
+| Akats txertatuak (2. atala) | 1.621 | 517 | 79,2 | 51,5 | 100,0 | 0 |
+| Egiturazkoak (lerro bat soberan, hitz puskatua, zifrak) | 1.500 | 0 | 78,2 | 70,9 | 83,3 | 0 |
+
+0.3.1: aberastasuna atzizki-errepikapenarekin doituta (7. atala; barne-errepikapenak ez dio `ebaluatu()`-ri eragiten); ondo diren ahapaldien batez bestekoa 95,5 mantentzen da (min 88,6 → 88,5). Hitz puskatuaren mutazioa zuzenduta: marratxoa azken letraren ondoren (`gorri-.`); lehen lerroaren amaieran jartzen zen (`gorri.-`), eta 0.2.1eko Unicode irizpidearekin hori ez da hitz puskatua (ez dago hitzik zatituta).
 
 - Multzo independentean ez dago gainjartzerik: ez-ondo onenak 81,8 du, ondo txarrenak 88,6 (0.2.0n, ez-ondoen maximoa 96,8 zen).
 - Akats txertatuetako 517 "ondo" lizentziek xurgatutako silaba-mutazioak dira (2. eta 5. atalak); ez da bermearen hutsa.
 - Hiru egiturazko mutazioak (hirugarren berrikuspena) beti baztertzen dira, eta ez dira 83,3tik pasatzen.
+
+## 7. Errimaren kalitatea BDBn (0.3.1)
+
+Kalibrazioko eta multzo independenteko ahapaldietan (737 + 636):
+
+| Abisua | Kalibrazioa | Independentea |
+|---|---|---|
+| Barne-errepikapena (≥ 4 letra, ≥ 2 silaba) | 138 (%18,7) | 118 (%18,6) |
+| Atzizki bera (zerrendako 15 atzizkiak) | 24 (%3,3) | 18 (%2,8) |
+
+Barne-errepikapen gehienak **kasualitatezko testu-katea** dira, ez errepikapena: *kondena / dena*, *ditu / aditu*, *dagona / gona*, *gordea / ordea*, *antza / konfiantza*, *atean / batean*. Atalaseekin (798 bikote hautagai bi multzoetan):
+
+| Atalasea (hitz laburra) | Bikoteak |
+|---|---|
+| ≥ 4 letra, ≥ 2 silaba (lehenetsia) | 391 |
+| ≥ 5 letra, ≥ 2 silaba | 158 |
+| ≥ 4 letra, ≥ 3 silaba | 124 |
+| ≥ 5 letra, ≥ 3 silaba | 100 |
+
+Atalase zorrotzenarekin ere, gehienak kasualitatezkoak dira. Ondorioa: testutik bakarrik ezin da *etxea / jatetxea* (errepikapena) eta *antza / konfiantza* (kasualitatea) bereizi; analisi morfologikoa (lemak, osagaiak) behar da. **Erabakia (2026-12-15)**: barne-errepikapena bilaketan bakarrik (`errimak_bilatu`, `oinak_sortu`, `aberastasun_doitua`), abisurik eta `ebaluatu()`-n eraginik gabe, 0.4.0ko analisi morfologikoa arte.
+
+Atzizki-zerrenda zabaldu da FrequencyWords-en ohikoenak zirenekin: *-tzea*, *-aritza*, *-laritza*, *-etaraino* (*-alak* atzeratuta). BDBn *-tzea* da orain ohikoena (12 ahapaldi). Taulako zifrak zerrenda berriarekin daude.
+
+## 8. Morfologia (0.4.0)
+
+Erreferentzia: UD Basque-BDT (IXA, UPV/EHU; CC BY-NC-SA 3.0, ebaluaziorako bakarrik). Izen, izenondo, aditz eta adberbio alfabetikoak. Lexikoa: Open Data Euskadi (46.889 lema 0.4.1ean, UDtik independentea). "Hautagaietan": erreferentziako lema analisien artean dago; "lehena": hautatutako analisiarena da.
+
+| Kategoria (test) | Kasuak | bertsokit hautagaietan | bertsokit lehena | Apertium hautagaietan | Biak batera |
+|---|---|---|---|---|---|
+| Izena | 5.923 | 93,6% | 88,2% | 82,0% | 95,3% |
+| Izenondoa | 1.369 | 86,8% | 82,1% | 80,9% | 94,3% |
+| Aditza | 3.836 | 87,8% | 84,3% | 91,8% | 95,2% |
+| Adberbioa | 1.101 | 91,9% | 89,3% | 86,3% | 96,9% |
+| **Guztira** | 12.229 | **90,9%** | **86,4%** | 85,3% | 95,3% |
+
+Dev multzoan (11.889): %90,8 / %86,2 / Apertium %85,1 / biak %95,1. Forma jokatuen zerrenda itxia test-eko akatsak ikusita osatu zen; horregatik dev-ean ere neurtu da (emaitza berdina). Lema lexikotik kanpo: %3,3.
+
+### Ahaidetasuna: eskuzko epaiak (0.4.1)
+
+0.4.0ren 74 bikote (BDBko errimak eta berrikuslearen kasuak) eskuz epaitu ziren (`docs/datuak/morfologia-berrikuspena-2026-12-15.json`). 0.4.0n zigortzen ziren 13 elkartu ondorioztatuetatik, **1 bakarra** zen errepikapen erreala (*konponbide / bide*); 3 elkartu beste adiera batekin (*gizarte*, *helburu*) eta 9 erlaziorik gabe. Lema bera (aditz jokatuak barne): 16/16 abisu zuzena. Horregatik 0.4.1ean ondorioztatutako elkartuek ez dute zigortzen, eta egiaztatutakoek bakarrik bai.
+
+| Epaia (0.4.1, `tools/morfologia_berrikuspena.py`) | Bikoteak | Ados |
+|---|---|---|
+| Errepikapena (zigortu behar da) | 3 | 3 |
+| Lema bera (abisua edo informazioa) | 18 | 18 |
+| Elkartua beste adiera batekin (ez zigortu) | 5 | 5 |
+| Erlaziorik ez (ez abisurik, ez zigorrik) | 48 | 48 |
+| **Guztira** | 74 | **74** |
+
+Kontuz, 74/74 **portaera-proba** bat da, ez doitasun morfologikoaren neurria:
+
+- 74 errenkada dira baina 70 bikote bakar (batzuk bi ordenetan daude); "erlaziorik ez" taldeko 48ak hainbat erlaziotan sailkatzen dira (14 ez, 12 kointzidentzia, 10 zehaztugabea, 9 elkartu ondorioztatua, 2 osagai komuna, 1 lema bera posiblea): epaiak abisurik eta zigorrik ez dagoela bakarrik egiaztatzen du, ez sailkapena zuzena denik.
+- Egiaztatutako hiru elkartuak (*jatetxe*, *konponbide*, *putakume*) multzo honetatik atera dira: erregresio-multzoa da, ez neurketa independentea.
+
+Etorkizunean hiru neurri bereizi: (1) erlazioaren sailkapena (bikote bakoitzaren `erlazioa` eskuzko etiketaren aurka), (2) abisuak (doitasuna eta estaldura) eta (3) zigorrak (positibo faltsuak batez ere). Horretarako 500 bikoteko multzo independentea prestatuko da 0.4.2 aurretik (300 garapenerako, 200 ebaluaziorako, familia lexikalak bereizita).
+
+### BDBn (0.4.1, Open Data Euskadi lexikoa)
+
+| Irizpidea | Abisua duten ahapaldiak (1.373tik) | Zigortutako bikoteak |
+|---|---|---|
+| Testu-katea (0.3.1) | 256 (%18,6) | 327 |
+| Morfologia 0.4.0 | 31 (%2,3) | 14 |
+| Morfologia 0.4.1 | **15 (%1,1)**: 13 lema bera egiaztatua, 2 elkartu egiaztatua | **2** (*bidea / konponbidea*, *umea / putakumea*) |
+
+Errimatzen duten bikoteetan (10.243): erlaziorik ez 5.758, zehaztugabea 4.004, kointzidentzia 443, lema bera 21 (15 egiaztatua, 6 posiblea), elkartu ondorioztatua 13 eta osagai komuna 2 (posiblea, informazioa), elkartu egiaztatua 2. Simetria (eremu guztiak, `analisia_a` / `analisia_b` bakarrik trukatuta): 6.769 bikotetan (169 lerro-bukaera laguntzailedun barne), 0 desberdintasun.
 
 ## Erreproduzitzeko
 
@@ -111,6 +178,9 @@ Aldatutako lerroa jatorrizkoarekin alderatuta (helburuko silaba-kopururako kostu
 python tools/bdb_bildu.py --muga 300 --ausaz --irteera corpus/lagina.jsonl
 python tools/bdb_bildu.py --muga 300 --ausaz --baztertu corpus/lagina.jsonl --irteera corpus/independentea.jsonl
 python tools/ebaluatu.py corpus/lagina.jsonl corpus/independentea.jsonl
+python tools/lexikoa_prestatu.py
+python tools/apertium_konparatu.py eu_bdt-ud-test.conllu hiztegiak/opendata-euskadi-lexikoa.json
+python tools/morfologia_berrikuspena.py hiztegiak/opendata-euskadi-lexikoa.json
 ```
 
 Ausazko hazia finkoa da (1312), baina BDBko sitemap-a aldatzen bada laginak ere alda daitezke.

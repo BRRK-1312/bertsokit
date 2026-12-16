@@ -766,6 +766,128 @@
           }
         ]
       }
+    },
+    {
+      "_oharra": "kalitatea (0.3.1): barne-errepikapena eta atzizki bera aberastasuna jaisten dute",
+      "izena": "zortziko txikia",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea hartzera\nkalera irten eta\nlanera sartzera\nBidean lagun batek\nbihar jatetxera\neguna hasi da ta\nitzuli etxera",
+      "espero": {
+        "ondo": true,
+        "puntuazioa": 98.42105263157895,
+        "neurria": 100.0,
+        "errima": 100.0,
+        "naturaltasuna": 100.0,
+        "aberastasuna": 90.0,
+        "etena": null,
+        "akats_kopurua": 0,
+        "poto_kopurua": 0,
+        "kostua": 0,
+        "lerroak": [
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          }
+        ]
+      }
+    },
+    {
+      "_oharra": "laguntzaile bera, aurreko hitzek errimatzen dute (4.11): ez da potoa eta aberastasuna ez da 0 (berrikuslea 5)",
+      "izena": "kopla txikia",
+      "bertsoa": "Goizean goiz jaiki naiz\nhori da hitza da\nkalera irten eta\nbere bakoitza da",
+      "espero": {
+        "ondo": true,
+        "puntuazioa": 92.10526315789474,
+        "neurria": 100.0,
+        "errima": 100.0,
+        "naturaltasuna": 100.0,
+        "aberastasuna": 50.0,
+        "etena": null,
+        "akats_kopurua": 0,
+        "poto_kopurua": 0,
+        "kostua": 0,
+        "lerroak": [
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          },
+          {
+            "lortua": true,
+            "kostua": 0,
+            "lizentziak": [],
+            "naturaltasuna": 100.0,
+            "etena": null
+          }
+        ]
+      }
     }
   ],
   "sailkatu": {

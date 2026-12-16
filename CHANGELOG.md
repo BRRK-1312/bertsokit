@@ -1,5 +1,61 @@
 # Aldaketak
 
+## 0.4.1 — garapenean
+
+Morfologiaren fidagarritasuna (laugarren berrikuspena eta 74 bikoteren eskuzko epaiak). Lehentasuna: positibo faltsuak murriztea, errepikapen gutxiago detektatzearen kostuan ere. `ebaluatu()` ez da aldatzen.
+
+- `ahaidetasuna()` berria: `erlazioa`, `egoera` (egiaztatua / posiblea / ez / zehaztugabea), **`abisua` eta `zigorra` bereizita**, `lema`, `osagai_komuna`, `atzizki_komuna`, `arrazoia` eta erabilitako analisiak (`analisia_a`, `analisia_b`). Analisi guztiak kontuan hartzen ditu eta simetrikoa da.
+- Erregelaz ondorioztatutako elkartuek ez dute zigortzen (eskuzko berrikuspenean 13tik 1 bakarrik zen errepikapena): `posiblea`. Zigortzen dutenak: potoa zehatza eta **egiaztatutako elkartuak**, fitxategi deklaratibo bereizi batean iturriarekin (`elkartu_egiaztatuak.json`: jatetxe, konponbide, putakume), bi hitzen lehen analisian bakarrik. `Lexikoa(..., elkartuak=...)` zerrenda propioa onartzen du.
+- Lema bera: `egiaztatua` (abisua) bi hitzek lema bakarra dutenean (*nabil / dabil*); `posiblea` (informazioa) beste hautagai batzuk daudenean (*bada / gara*, *hartu / hartzera*).
+- Atzizki eratorleak (*-tasun*, *-keta*, *-kizun*, *-keria*, *-garri*, *-tzaile*, *-kuntza*) ez dira elkartu-osagaiak.
+- `Morfologia` aldaezina (cachea ezin da kanpotik aldatu; TSn `Object.freeze`).
+- `Lexikoa.sortu()` eta `tools/lexikoa_prestatu.py`: zenbakidun sarrerak garbitu aurretik baztertzen dira (MP3 ez da *mp* bihurtzen): 46.889 lema.
+- `Analisia.elkarketa`: egiaztatua / ondorioztatua.
+- `docs/datuak/morfologia-berrikuspena-2026-12-15.json` (74 bikote, hitzak eta epaiak) eta `tools/morfologia_berrikuspena.py`: 74/74 ados (portaera-proba; 70 bikote bakar).
+- Bosgarren berrikuspena:
+  - **Laguntzaileen potoa toki bakarrean** (4.11 irizpidea, `errimak()`-en berbera): `ahaidetasuna()` eta `aberastasun_doitua()` lerro-bukaera osoekin ("hitza da / bakoitza da", "egin du / berdin du", "hartu du / sartu du") ez dute potoa ematen aurreko hitzek errimatzen dutenean; orduan aurreko hitzak alderatzen dira (`arrazoia`: `laguntzailea:da:…`).
+  - **`ebaluatu()` akatsa 0.3.1etik**: poto ez diren laguntzaile berdineko bikoteek 0 aberastasun jasotzen zuten; orain aberastasun fonetikoa (adib. aberastasuna 0 → 50, puntuazioa 84,21 → 92,11). Potoak lehen bezala `errimak()`-etik zigortzen dira. BDBn ez du ebaluaziorik aldatzen (8.238).
+  - **Simetria elkartu kateatuekin** (*itsasontzi → ontzi*, *itsasontzigintza → itsasontzi*): justifikatzen duen lema ordenaren menpekoa zen; orain bi ordenetan eremu guztiak berdinak.
+  - **Laguntzailea + elkartu egiaztatua** (seigarren berrikuspena): "etxea da / jatetxea da", "bidea da / konponbidea da", "umea da / putakumea da" — `aberastasun_doitua()`-k barne-errepikapena aurreko hitzetan epaitzen du (× 0,6) eta `neurria()`-k lerro osoa ematen dio `ahaidetasuna()`-ri (abisua; testuan lerro-bukaera: "hartuko dut"). Laguntzaile bisilabikoak (*dira*) ez dira 4.11koak: potoa. `ebaluatu()` zigor morfologikorik gabe jarraitzen du.
+  - **Elkartu egiaztatuak instantzia bakoitzeko kopia sakona** (`copy.deepcopy` / `structuredClone`): `Lexikoa` batean aldatzeak ez ditu besteak edo lehenetsiak ukitzen. TSn `Object.hasOwn` (prototipoko gakorik ez).
+
+## 0.4.0 — garapenean
+
+Analisi morfologikoa (motor propioa, Python eta TS emaitza berdinekin, lineaz kanpo). `ebaluatu()` ez da aldatzen.
+
+- `Lexikoa` (`kargatu`, `irakurri`, `sortu`, `datuak`): lemak eta kategoriak (IZE, ADJ, ADI, ADB…).
+- `morfologia(hitza, lexikoa)`: analisiak (lema, kategoriak, atzizkia, mota, osagaiak), ordena deterministan; `lema`, `kategoria`, `atzizkiak`, `osagaiak`, `anbiguoa`, `ezaguna`. Arauak `arauak.json`-en ("morfologia"): izen-atzizkiak, aditz-izenak (*-tzea*, *-tea*…), partizipioak (*-ko*, *-go*, *-ta*, *-dako*), aditz-erroak eta forma jokatu ohikoenak (zerrenda itxia).
+- `osagaiak(lema, lexikoa)`: hitz elkartuak (aurrea + osagai nagusia; izena edo izenondoa).
+- `ahaidetasuna(a, b, lexikoa)`: lema bera, osagai komuna, atzizki komuna, kointzidentzia grafikoa, poto posiblea, `barne_errepikapena` eta `egoera` (egiaztatua / zehaztugabea).
+- `lexikoa=` aukerakoa `neurria()`, `errimak()`, `aberastasun_doitua()`, `errimak_bilatu()` eta `oinak_sortu()`-n: barne-errepikapena morfologikoa, atzizkiak oinarria lexikoan badago, eta `neurria()`-n abisuak (lema bera, osagai komuna).
+- `tools/lexikoa_prestatu.py`: Open Data Euskadi-ko lexikoak (CC BY 4.0) → 46.890 lema, aitortzarekin; biltegitik kanpo.
+- `tools/apertium_konparatu.py`: Apertium-ekin alderaketa (GPL, kanpoko tresna).
+- Ebaluazioa (UD Basque-BDT): lema hautagaietan %90,9, lehena %86,4; Apertium %85,3; biak %95,3. BDBn barne-errepikapen abisuak %18,6 → %2,3.
+
+## 0.3.1 — garapenean
+
+Errimaren kalitatea (esperimentala, `arauak.json` → `errima_kalitatea`). Irizpideak 4.3: atzizkiak eta hitz-elkarketa errima-baliabide onartuak dira, beraz ez dira akatsak: `ondo` ez da aldatzen.
+
+- `aberastasun_doitua(a, b)` / `aberastasunDoitua`: aberastasun fonetikoa, doitua, `barne_errepikapena`, `atzizki_komuna`, `potoa` eta `faktorea`. `aberastasuna()` ez da aldatzen.
+- Barne-errepikapena: hitz bat bestearen amaieran osorik (etxea / jatetxea), laburrak ≥ 4 letra eta ≥ 2 silaba → × 0,6. **Bilaketan bakarrik** (`errimak_bilatu`, `oinak_sortu`, `aberastasun_doitua`): BDBn ahapaldien ~%19an agertzen da, gehienak kasualitatez; abisurik ez `neurria()`-n eta zigorrik ez `ebaluatu()`-n, analisi morfologikoa arte.
+- Atzizki-errepikapena (-arentzat, -entzat, -arekin, -etatik, -etara, -etaraino, -tzera, -tzeko, -tzea, -tasuna, -keria, -karitza, -aritza, -laritza, -gatik): atzizki komun luzeenaren zatia × 0,85 / 0,6 / 0,4 (2 / 3 / 4+ oin), aurreko bat-etortzea gordeta, zigor metatu gabe.
+- `errimak()`: `atzizki_errepikapenak`; `neurria()`: abisua `oharrak`-en.
+- `ebaluatu()`: aberastasun-bikote bakoitza × atzizki-faktorea (atzizki-kopurua ahapaldian).
+- `errimak_bilatu()`: aberastasun doituaren arabera ordenatuta; emaitzan `aberastasun_doitua`, `barne_errepikapena`, `atzizki_komuna`. `kalitate_iragazkia=False`: fonetikoaren arabera (alderatzeko), `oinak_sortu()`-n ere bai.
+- `oinak_sortu()`: aberastasun doituaren arabera (multzo bakoitzean atzizki-kopurua); `aberastasun_doitua` eta `aberastasun_doitu_min` eremuak; muga doituarekin bilaketa azkarragoa. `hautagai_muga`: 200 bizkorra / `None` osoa, dokumentatuta.
+- Paritatea: `sum()` ordez ezkerretik eskuinerako batuketa (`hiztegia.py`); Python 3.12tik `sum()` konpentsatua da, eta bit-desberdintasunak sortzen zituen faktore ez-zehatzekin (0,6, 0,85).
+- `tools/ebaluatu.py`: hitz puskatuaren mutazioa marratxoa azken letraren ondoren (`gorri-.`); lehen `gorri.-` sortzen zuen, eta 0.2.1eko Unicode irizpidearekin hori ez da hitz puskatua.
+
+## 0.3.0 — garapenean
+
+Hiztegiak eta alderantzizko errima-bilaketa (Python eta TypeScript, emaitza berdinak). Paketeak ez dakar hiztegirik: MIT eta arina jarraitzen du.
+
+- `Hiztegia`: `kargatu(fitxategia)` (TSn asinkronoa, Node), `irakurri(json)`, `sortu(hitzak)`, `datuak()`. Sarrerak: `hitza`, `maiztasuna`, `silabak`, `iturria`; metadatuak (iturria, lizentzia, aitortza, aldaketak) gordetzen dira. Indizea errima-sailka, kargatzean.
+- `errimak_bilatu(hitza, hiztegia, silabak, lizentziak, aberastasuna_min, top_k)`: errimatzen duten hitzak, silaba natural zehatzekin edo lizentziekin (kostua eta lizentzia-motak), aberastasunarekin eta maiztasunarekin.
+- `oinak_sortu(hitzak, neurria, azken_oina, silabak, lizentziak, top_k, hautagai_muga)`: oin-multzo bateragarriak (bikote guztiak, potorik gabe), azken oin finkoarekin edo gabe; bilaketa zehatza adarkatu eta mugatuz.
+- `tools/hiztegia_prestatu.py`: FrequencyWords deskargatu, garbitu eta aitortzarekin gorde (CC BY-SA 4.0, biltegitik kanpo: `hiztegiak/`).
+- `fixtures/hiztegia.json`: proba-hiztegi propioa (MIT, hitzak eta maiztasunak eskuz).
+
 ## 0.2.1 — 2026-12-15
 
 Hirugarren eta laugarren kanpo-berrikuspenen zuzenketak (Python eta TypeScript, emaitza berdinak). Helburua: akats formala duen bertso batek ez du inoiz sari osoa lortzen (*reward hacking*-a saihesteko).

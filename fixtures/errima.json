@@ -446,5 +446,351 @@
       "ondo": true,
       "gatazkak": []
     }
+  ],
+  "aberastasun_doitua": [
+    {
+      "a": "etxea",
+      "b": "jatetxea",
+      "espero": {
+        "aberastasuna": 4.0,
+        "aberastasun_doitua": 2.4,
+        "barne_errepikapena": true,
+        "atzizki_komuna": null,
+        "potoa": false,
+        "faktorea": 0.6
+      }
+    },
+    {
+      "a": "apurtu",
+      "b": "lapurtu",
+      "espero": {
+        "aberastasuna": 6.0,
+        "aberastasun_doitua": 3.5999999999999996,
+        "barne_errepikapena": true,
+        "atzizki_komuna": null,
+        "potoa": false,
+        "faktorea": 0.6
+      }
+    },
+    {
+      "a": "pilotaleku",
+      "b": "topaleku",
+      "espero": {
+        "aberastasuna": 6.5,
+        "aberastasun_doitua": 6.5,
+        "barne_errepikapena": false,
+        "atzizki_komuna": null,
+        "potoa": false,
+        "faktorea": 1.0
+      }
+    },
+    {
+      "a": "hartu",
+      "b": "sartu",
+      "espero": {
+        "aberastasuna": 4.0,
+        "aberastasun_doitua": 4.0,
+        "barne_errepikapena": false,
+        "atzizki_komuna": null,
+        "potoa": false,
+        "faktorea": 1.0
+      }
+    },
+    {
+      "a": "etxea",
+      "b": "etxea",
+      "espero": {
+        "aberastasuna": 4.0,
+        "aberastasun_doitua": 0.0,
+        "barne_errepikapena": false,
+        "atzizki_komuna": null,
+        "potoa": true,
+        "faktorea": 0.0
+      }
+    },
+    {
+      "a": "hartzera",
+      "b": "sartzera",
+      "espero": {
+        "aberastasuna": 6.0,
+        "aberastasun_doitua": 5.4,
+        "barne_errepikapena": false,
+        "atzizki_komuna": "tzera",
+        "potoa": false,
+        "faktorea": 0.9
+      }
+    },
+    {
+      "a": "andrearentzat",
+      "b": "jendearentzat",
+      "espero": {
+        "aberastasuna": 8.5,
+        "aberastasun_doitua": 7.45,
+        "barne_errepikapena": false,
+        "atzizki_komuna": "arentzat",
+        "potoa": false,
+        "faktorea": 0.8764705882352941
+      }
+    },
+    {
+      "a": "ura",
+      "b": "hura",
+      "espero": {
+        "aberastasuna": 3.0,
+        "aberastasun_doitua": 3.0,
+        "barne_errepikapena": false,
+        "atzizki_komuna": null,
+        "potoa": false,
+        "faktorea": 1.0
+      }
+    },
+    {
+      "a": "hartu",
+      "b": "behartu",
+      "espero": {
+        "aberastasuna": 4.0,
+        "aberastasun_doitua": 2.4,
+        "barne_errepikapena": true,
+        "atzizki_komuna": null,
+        "potoa": false,
+        "faktorea": 0.6
+      }
+    },
+    {
+      "a": "hitza",
+      "b": "bizitza",
+      "espero": {
+        "aberastasuna": 3.0,
+        "aberastasun_doitua": 3.0,
+        "barne_errepikapena": false,
+        "atzizki_komuna": null,
+        "potoa": false,
+        "faktorea": 1.0
+      }
+    },
+    {
+      "a": "mendia",
+      "b": "ia",
+      "espero": {
+        "aberastasuna": 2.0,
+        "aberastasun_doitua": 2.0,
+        "barne_errepikapena": false,
+        "atzizki_komuna": null,
+        "potoa": false,
+        "faktorea": 1.0
+      }
+    },
+    {
+      "a": "etxea",
+      "b": "bidea",
+      "espero": {
+        "aberastasuna": 2.0,
+        "aberastasun_doitua": 2.0,
+        "barne_errepikapena": false,
+        "atzizki_komuna": null,
+        "potoa": false,
+        "faktorea": 1.0
+      }
+    },
+    {
+      "a": "lan egin dut etxera",
+      "b": "jan dut jatetxera",
+      "espero": {
+        "aberastasuna": 5.0,
+        "aberastasun_doitua": 3.0,
+        "barne_errepikapena": true,
+        "atzizki_komuna": null,
+        "potoa": false,
+        "faktorea": 0.6
+      }
+    },
+    {
+      "a": "galdetzea",
+      "b": "betetzea",
+      "espero": {
+        "aberastasuna": 4.0,
+        "aberastasun_doitua": 3.55,
+        "barne_errepikapena": false,
+        "atzizki_komuna": "tzea",
+        "potoa": false,
+        "faktorea": 0.8875
+      }
+    },
+    {
+      "a": "aholkularitza",
+      "b": "margolaritza",
+      "espero": {
+        "aberastasuna": 6.0,
+        "aberastasun_doitua": 5.1,
+        "barne_errepikapena": false,
+        "atzizki_komuna": "laritza",
+        "potoa": false,
+        "faktorea": 0.85
+      }
+    },
+    {
+      "a": "kazetaritza",
+      "b": "urpekaritza",
+      "espero": {
+        "aberastasuna": 6.5,
+        "aberastasun_doitua": 5.75,
+        "barne_errepikapena": false,
+        "atzizki_komuna": "aritza",
+        "potoa": false,
+        "faktorea": 0.8846153846153846
+      }
+    },
+    {
+      "a": "honetaraino",
+      "b": "horretaraino",
+      "espero": {
+        "aberastasuna": 8.0,
+        "aberastasun_doitua": 6.8,
+        "barne_errepikapena": false,
+        "atzizki_komuna": "etaraino",
+        "potoa": false,
+        "faktorea": 0.85
+      }
+    },
+    {
+      "a": "arrazionalak",
+      "b": "nazionalak",
+      "espero": {
+        "aberastasuna": 9.0,
+        "aberastasun_doitua": 9.0,
+        "barne_errepikapena": false,
+        "atzizki_komuna": null,
+        "potoa": false,
+        "faktorea": 1.0
+      }
+    },
+    {
+      "a": "hitza da",
+      "b": "bakoitza da",
+      "espero": {
+        "aberastasuna": 2.0,
+        "aberastasun_doitua": 2.0,
+        "barne_errepikapena": false,
+        "atzizki_komuna": null,
+        "potoa": false,
+        "faktorea": 1.0
+      }
+    },
+    {
+      "a": "egin du",
+      "b": "berdin du",
+      "espero": {
+        "aberastasuna": 2.0,
+        "aberastasun_doitua": 2.0,
+        "barne_errepikapena": false,
+        "atzizki_komuna": null,
+        "potoa": false,
+        "faktorea": 1.0
+      }
+    },
+    {
+      "a": "hartu du",
+      "b": "sartu du",
+      "espero": {
+        "aberastasuna": 2.0,
+        "aberastasun_doitua": 2.0,
+        "barne_errepikapena": false,
+        "atzizki_komuna": null,
+        "potoa": false,
+        "faktorea": 1.0
+      }
+    },
+    {
+      "a": "hartu du",
+      "b": "hartu du",
+      "espero": {
+        "aberastasuna": 2.0,
+        "aberastasun_doitua": 0.0,
+        "barne_errepikapena": false,
+        "atzizki_komuna": null,
+        "potoa": true,
+        "faktorea": 0.0
+      }
+    }
+  ],
+  "kalitatea": [
+    {
+      "lerroak": [
+        "x etxea",
+        "y jatetxea",
+        "z bidea"
+      ],
+      "atzizki_errepikapenak": []
+    },
+    {
+      "lerroak": [
+        "hartzera",
+        "sartzera",
+        "jotzera",
+        "etxera"
+      ],
+      "atzizki_errepikapenak": [
+        [
+          "tzera",
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      ]
+    },
+    {
+      "lerroak": [
+        "andrearentzat",
+        "jendearentzat",
+        "zuentzat",
+        "haurrentzat"
+      ],
+      "atzizki_errepikapenak": [
+        [
+          "arentzat",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "entzat",
+          [
+            0,
+            1,
+            2,
+            3
+          ]
+        ]
+      ]
+    },
+    {
+      "lerroak": [
+        "hartu",
+        "sartu",
+        "lortu"
+      ],
+      "atzizki_errepikapenak": []
+    },
+    {
+      "lerroak": [
+        "galdetzea",
+        "betetzea",
+        "jatetxea",
+        "erretzea"
+      ],
+      "atzizki_errepikapenak": [
+        [
+          "tzea",
+          [
+            0,
+            1,
+            3
+          ]
+        ]
+      ]
+    }
   ]
 }

@@ -35,9 +35,54 @@
     "laguntzaile_monosilaboak": ["da", "du", "dut", "naiz", "zen", "bat", "bi"],
     "klitikoak": ["ta", "ba"]
   },
+  "errima_kalitatea": {
+    "_oharra": "Esperimentala (0.3.1), bertso-eskolarekin kalibratzeko. Ez du errimaren baliozkotasuna aldatzen (irizpideak 4.3: atzizkiak eta hitz-elkarketa errima-baliabide onartuak dira); aberastasuna doitzen du eta abisuak ematen ditu.",
+    "barne_errepikapena": {
+      "_oharra": "Hitz bat bestearen amaieran osorik: etxea / jatetxea, apurtu / lapurtu. Ez: pilotaleku / topaleku. Bilaketan bakarrik (errimak_bilatu, oinak_sortu, aberastasun_doitua): BDBn gehienak kasualitatezkoak dira (antza / konfiantza), analisi morfologikoa behar da. Ez du abisurik ematen neurria()-n eta ez du ebaluatu() zigortzen.",
+      "faktorea": 0.6,
+      "letra_min": 4,
+      "silaba_min": 2
+    },
+    "atzizki_errepikapena": {
+      "_oharra": "Atzizkiaren zatiari bakarrik aplikatzen zaio: doitua = atzizkiaren aurrekoa + atzizkia × faktorea. Faktorea atzizki bera duten oin kopuruaren arabera (azken balioa, gehiagorentzat ere).",
+      "atzizkiak": ["arentzat", "entzat", "arekin", "etatik", "etara", "etaraino", "tzera", "tzeko", "tzea", "tasuna", "keria", "karitza", "aritza", "laritza", "gatik"],
+      "faktoreak": [1.0, 1.0, 0.85, 0.6, 0.4]
+    }
+  },
+  "morfologia": {
+    "_oharra": "Analisi morfologiko arina (0.4.0): atzizki bakarra (taulakoa) + lema-hautagaiak lexikoan egiaztatuta. Lexikoa kanpokoa da (Open Data Euskadi, CC BY 4.0; tools/lexikoa_prestatu.py).",
+    "izen_atzizkiak": ["a", "ak", "ari", "aren", "arekin", "arentzat", "az", "an", "ean", "ra", "era", "rako", "erako", "raino", "eraino", "tik", "etik", "ko", "eko", "ek", "ei", "en", "ekin", "entzat", "ez", "etan", "etara", "etatik", "etako", "etarako", "etaraino", "ok", "rik", "ik", "tan", "tara", "tatik", "tako", "ren", "rekin", "rentzat", "ri", "i", "k", "z", "n", "gatik", "agatik", "engatik", "aregatik"],
+    "aditz_atzizkiak": {
+      "_oharra": "Erroaren ondoren (har-tzea, ikas-tea, egi-tea). 'tze' l, r, n, tz ondoren; 'te' bokal, s, z, x ondoren; analisian biak probatzen dira.",
+      "izen_formak": ["tzea", "tzen", "tzeko", "tzera", "tzean", "tzeari", "tzearen", "tzetik", "tzeagatik", "tze", "tea", "ten", "teko", "tera", "tean", "teari", "tearen", "tetik", "te"],
+      "partizipio_formak": ["a", "ak", "da", "dako", "go", "ko", "rik", "ta", "tako"]
+    },
+    "erro_bukaerak": ["tu", "du", "i", "n", ""],
+    "elkarketa_formak": {"jat":  "jan", "ikas":  "ikasi", "eri":  "eri"},
+    "osagaia": {
+      "_oharra": "Elkartua eta haren osagai nagusia (eskuinekoa) izena edo izenondoa dira (sail-katu ez); kategoriarik gabeko lexikoetan, edozein. atzizki_buruak: atzizki eratorleak; horietan amaitzen den lema eratorria da, ez elkartua (mai-tasun, ari-keta, etor-kizun).",
+      "kategoriak": ["IZE", "ADJ"],
+      "atzizki_buruak": ["tasun", "keta", "kizun", "keria", "garri", "tzaile", "kuntza"],
+      "letra_min": 4,
+      "silaba_min": 2,
+      "aurrea_min": 3
+    },
+    "aditz_jokatuak": {
+      "_oharra": "Forma jokatu ohikoenak (zerrenda itxia; atzizkiak kenduta ezin dira lortu). Laguntzaileak (izan, ukan) barne.",
+      "izan": ["da", "dira", "zen", "ziren", "naiz", "haiz", "gara", "zara", "zarete", "nintzen", "ginen", "zinen", "zineten", "dela", "direla", "zela", "zirela", "den", "diren", "delako", "direlako", "bada", "badira", "dateke", "daiteke", "litzateke", "balitz", "zaio", "zaie", "zait", "zitzaion", "zaigu", "zaizu"],
+      "ukan": ["du", "dut", "duzu", "dugu", "duzue", "dute", "ditu", "ditut", "dituzu", "ditugu", "dituzte", "zuen", "zuten", "nuen", "genuen", "zenuen", "zituen", "zituzten", "duela", "dutela", "duen", "duten", "dituen", "dituzten", "dio", "diot", "diote", "zion", "zioten", "die", "diet", "digu", "dit", "dizu", "luke", "lukete", "balu", "dezake", "dezakete", "ditzake", "zezakeen", "dezan", "dezaten"],
+      "egon": ["dago", "daude", "nago", "zaude", "gaude", "zegoen", "zeuden", "nengoen", "dagoela", "daudela", "dagoen", "dauden", "dagokio", "dagokionez", "legoke"],
+      "eduki": ["dauka", "daukat", "daukazu", "daukagu", "daukate", "zeukan", "zeukaten", "daukan"],
+      "etorri": ["dator", "datoz", "nator", "zetorren", "datorren", "datorrela"],
+      "joan": ["doa", "doaz", "noa", "goaz", "zihoan", "doan", "joango"],
+      "jakin": ["daki", "dakit", "dakigu", "dakite", "zekien", "dakien"],
+      "esan": ["dio", "diote", "zioen", "diotenez"],
+      "ibili": ["dabil", "dabiltza", "nabil", "zebilen", "dabilen"]
+    }
+  },
   "ebaluazioa": {
     "_oharra": "ebaluatu()-ren balio esperimentalak (berrikuspena, 2026-12-15); bertsolariekin kalibratzeko.",
-    "pisuak": {"neurria": 30, "errima": 30, "naturaltasuna": 20, "aberastasuna": 15, "etena": 5},
+    "pisuak": {"neurria":  30, "errima":  30, "naturaltasuna":  20, "aberastasuna":  15, "etena":  5},
     "lizentzia_zigorrak": {
       "sinalefa": 0.5,
       "bokal_berdinak": 0.5,

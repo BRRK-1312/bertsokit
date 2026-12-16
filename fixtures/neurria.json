@@ -193,6 +193,16 @@
       "_oharra": "Unicode (berrikuslea 4): 'kafea dut hartu,'",
       "bertsoa": "Goizean goiz jaiki naiz\nkafea dut hartu,\nkalera irten eta\nlanera naiz sartu",
       "ondo": true
+    },
+    {
+      "izena": "zortziko txikia",
+      "_oharra": "kalitate-abisua (0.3.1): atzizki bera; barne-errepikapenak (jatetxera / etxera) ez du abisurik ematen; ondo ez da aldatzen",
+      "bertsoa": "Goizean goiz jaiki naiz\nkafea hartzera\nkalera irten eta\nlanera sartzera\nBidean lagun batek\nbihar jatetxera\neguna hasi da ta\nitzuli etxera",
+      "ondo": true,
+      "akatsak": [],
+      "oharrak": [
+        "atzizki bera 2 oinetan (-tzera): hartzera / sartzera"
+      ]
     }
   ]
 }

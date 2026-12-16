@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { aberastasuna, errimak, errimatzenDute } from "../src/index.js";
+import { aberastasuna, aberastasunDoitua, errimak, errimatzenDute } from "../src/index.js";
 import { fixture } from "./fixtures.js";
 
 const F = fixture("errima");
@@ -33,4 +33,16 @@ it.each((F.gatazkak as any[]).map((k) => [k.lerroak.join(" / "), k]))("gatazkak:
   const e = errimak(k.lerroak);
   expect(e.ondo).toBe(k.ondo);
   expect(e.gatazkak).toEqual(k.gatazkak);
+});
+
+const camel = (o: Record<string, unknown>) =>
+  Object.fromEntries(Object.entries(o).map(([k, v]) => [k.replace(/_(.)/g, (_, c: string) => c.toUpperCase()), v]));
+
+it.each((F.aberastasun_doitua as any[]).map((k) => [`${k.a}/${k.b}`, k]))("aberastasunDoitua: %s", (_, k) => {
+  expect(aberastasunDoitua(k.a, k.b)).toEqual(camel(k.espero));
+});
+
+it.each((F.kalitatea as any[]).map((k) => [k.lerroak.join(" / "), k]))("kalitate-abisuak: %s", (_, k) => {
+  const e = errimak(k.lerroak);
+  expect(e.atzizkiErrepikapenak).toEqual(k.atzizki_errepikapenak);
 });
