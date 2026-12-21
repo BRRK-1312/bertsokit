@@ -148,6 +148,8 @@ def neurria(bertsoa: str, izena: str, *, h: str = "isila", zorrotza: bool = Fals
                     oharrak.append(f"{lerroak_}: lema bera, {ah.lema} ({bikotea})")
                 elif ah.abisua and ah.erlazioa == "elkartu_egiaztatua":
                     oharrak.append(f"{lerroak_}: osagai errepikatua, {ah.lema} ({bikotea})")
+                elif ah.abisua and ah.erlazioa == "aldaera":
+                    oharrak.append(f"{lerroak_}: aldaera bera, {ah.lema} ({bikotea})")
 
     kostua = sum(l.aukera.kostua for l in lerroak if l.aukera)
     return Diagnosia(izena, not akatsak, lerroak, errima, kostua, [a.mezua for a in akatsak], oharrak, akatsak)

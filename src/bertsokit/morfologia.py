@@ -34,6 +34,9 @@ _ATZIZKI_BURUAK = set(_OSAGAIA["atzizki_buruak"])
 # Egiaztatutako elkartuak (0.4.1): zigortzen diren bakarrak. Fitxategi deklaratibo bereizia.
 _ELKARTU_EGIAZTATUAK: dict[str, dict] = json.loads(
     files("bertsokit").joinpath("data/elkartu_egiaztatuak.json").read_text(encoding="utf-8"))["elkartuak"]
+# Aldaera grafiko eta dialektalak (0.4.2): lema nagusia → {aldaerak, iturria}.
+_ALDAERAK: dict[str, dict] = json.loads(
+    files("bertsokit").joinpath("data/aldaerak.json").read_text(encoding="utf-8"))["aldaerak"]
 _JOKATUAK: dict[str, list[str]] = {}
 for _lema, _formak in _M["aditz_jokatuak"].items():
     if not _lema.startswith("_"):
@@ -49,19 +52,22 @@ class Lexikoa:
     """Lema-zerrenda kategoriekin (IZE, ADJ, ADI, ADB…). Lema bakoitza hitz bakar bat (garbitua).
 
     `elkartuak`: egiaztatutako elkartuak ({lema: {osagaiak, errepikatua, iturria}}); lehenetsia,
-    paketeko `elkartu_egiaztatuak.json`."""
+    paketeko `elkartu_egiaztatuak.json`. `aldaerak` (0.4.2): {lema nagusia: {aldaerak, iturria}};
+    lehenetsia, paketeko `aldaerak.json`."""
 
     def __init__(self, lemak: dict[str, list[str]], metadatuak: dict | None = None,
-                 elkartuak: dict[str, dict] | None = None):
+                 elkartuak: dict[str, dict] | None = None, aldaerak: dict[str, dict] | None = None):
         self.lemak = lemak
         self.metadatuak = metadatuak or {}
         # kopia sakona instantzia bakoitzeko: lexiko baten aldaketak ez dio besteei eragiten
         self.elkartuak = copy.deepcopy(_ELKARTU_EGIAZTATUAK if elkartuak is None else elkartuak)
+        self.aldaerak = copy.deepcopy(_ALDAERAK if aldaerak is None else aldaerak)
+        self._nagusia = {v: l for l, d in sorted(self.aldaerak.items()) for v in d["aldaerak"]}
         self._cache: dict[str, Morfologia] = {}
 
     @classmethod
     def sortu(cls, sarrerak: Iterable, metadatuak: dict | None = None,
-              elkartuak: dict[str, dict] | None = None) -> "Lexikoa":
+              elkartuak: dict[str, dict] | None = None, aldaerak: dict[str, dict] | None = None) -> "Lexikoa":
         """Sarrerak: "etxe", ("etxe", "IZE"), ("etxe", ["IZE"]) edo {"lema": "etxe", "kategoriak": ["IZE"]}.
         Hitz anitzeko lemak eta zenbakidunak (MP3, 80/20) baztertzen dira, garbitu aurretik;
         kategoriak batu eta ordenatzen dira."""
@@ -81,17 +87,19 @@ class Lexikoa:
             if len(garbia) != 1:
                 continue
             lemak.setdefault(garbia[0], set()).update(kat)
-        return cls({l: sorted(k) for l, k in lemak.items()}, metadatuak, elkartuak)
+        return cls({l: sorted(k) for l, k in lemak.items()}, metadatuak, elkartuak, aldaerak)
 
     @classmethod
-    def irakurri(cls, datuak: dict, elkartuak: dict[str, dict] | None = None) -> "Lexikoa":
+    def irakurri(cls, datuak: dict, elkartuak: dict[str, dict] | None = None,
+                 aldaerak: dict[str, dict] | None = None) -> "Lexikoa":
         """JSON: {"metadatuak": {...}, "sarrerak": [{"lema", "kategoriak"}]}."""
-        return cls.sortu(datuak["sarrerak"], datuak.get("metadatuak"), elkartuak)
+        return cls.sortu(datuak["sarrerak"], datuak.get("metadatuak"), elkartuak, aldaerak)
 
     @classmethod
-    def kargatu(cls, bidea: str, elkartuak: dict[str, dict] | None = None) -> "Lexikoa":
+    def kargatu(cls, bidea: str, elkartuak: dict[str, dict] | None = None,
+                aldaerak: dict[str, dict] | None = None) -> "Lexikoa":
         with open(bidea, encoding="utf-8") as f:
-            return cls.irakurri(json.load(f), elkartuak)
+            return cls.irakurri(json.load(f), elkartuak, aldaerak)
 
     def datuak(self) -> dict:
         return {"metadatuak": self.metadatuak,
@@ -269,6 +277,7 @@ def _analizatu(hitza: str, lexikoa: Lexikoa) -> Morfologia:
         ikusiak.add((lema, ""))
         analisiak.append(Analisia(lema, tuple(lexikoa.kategoriak(lema)) or ("ADI",), "", "jokatua", (), ""))
     for lema, atzizkia, mota in _hautagaiak(hitza):
+        lema = lexikoa._nagusia.get(lema, lema)  # aldaera → lema nagusia (0.4.2)
         if lema not in lexikoa or (lema, atzizkia) in ikusiak:
             continue
         if mota in ("aditza", "partizipioa") and not lexikoa.aditza(lema):
@@ -302,12 +311,12 @@ class Ahaidetasuna:
     """Bi hitzen ahaidetasuna (0.4.1). Ahaidetasuna eta zigorra bereizita daude: osagai bat partekatzea
     eta errima pobrea izatea erabaki desberdinak dira.
 
-    erlazioa: potoa | elkartu_egiaztatua | lema_bera | elkartu_ondorioztatua | osagai_komuna |
+    erlazioa: potoa | aldaera | elkartu_egiaztatua | lema_bera | elkartu_ondorioztatua | osagai_komuna |
               kointzidentzia | ez | zehaztugabea
     egoera:   egiaztatua (nahikoa babestua) | posiblea (interpretazio bateragarri bat dago) |
               ez (analisiek baztertzen dute) | zehaztugabea (informazio nahikorik ez)
-    abisua:   neurria()-k abisatu behar du (potoa, elkartu egiaztatua, lema bera egiaztatua)
-    zigorra:  bilaketan zigortu (potoa eta elkartu egiaztatua, biak lehen analisian bakarrik)
+    abisua:   neurria()-k abisatu behar du (potoa, aldaera, elkartu egiaztatua, lema bera egiaztatua)
+    zigorra:  bilaketan zigortu (potoa, aldaera eta elkartu egiaztatua; lehen analisietan bakarrik)
     arrazoia: zein arauk justifikatzen duen; analisia_a / analisia_b: erabilitako analisiak.
     Simetrikoa: ahaidetasuna(a, b) eta ahaidetasuna(b, a) berdinak dira (analisiak trukatuta).
     """
@@ -387,6 +396,13 @@ def ahaidetasuna(a: str, b: str, lexikoa: Lexikoa) -> Ahaidetasuna:
     o = _bikote_onena(bik)
     if o:
         i, j, lema = o
+        # aldaera (0.4.2): lema bera aldaera baten bidez eta atzizki bera (jokurik / jokorik): ia potoa
+        aldaerak = lexikoa.aldaerak.get(lema, {}).get("aldaerak", ())
+        if (A[i].atzizkia == B[j].atzizkia and A[i].mota == B[j].mota
+                and any(h.startswith(v) for h in (ha, hb) for v in aldaerak)):
+            lehena = i == 0 and j == 0
+            return emaitza("aldaera", "egiaztatua" if lehena else "posiblea", lehena, lehena, lema, None,
+                           f"aldaera:{lema}", i, j)
         bakarra = len({x.lema for x in A}) == 1 and len({y.lema for y in B}) == 1
         # lehen analisiak (0.4.2): beste hautagaiak lema beraren aditz-izenak badira bakarrik (abiatze ← abiatu);
         # beste lema bat badago (gara: gar), posiblea

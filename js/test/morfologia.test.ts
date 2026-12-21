@@ -125,3 +125,17 @@ it.each((F.kasuak_042.ahaidetasuna as any[]).map((k) => [`${k.a}/${k.b}`, k]))("
 it.each((F.kasuak_042.aberastasun_doitua as any[]).map((k) => [`${k.a}/${k.b}/${k.lexikoa}`, k]))("0.4.2 aberastasunDoitua %s", (_, k: any) => {
   expect(aberastasunDoitua(k.a, k.b, k.lexikoa ? L042 : null)).toEqual(camel(k.espero));
 });
+
+it.each((F.kasuak_042.aldaerarik_gabe as any[]).map((k) => [`${k.a}/${k.b}`, k]))("0.4.2 aldaerarik gabe %s", (_, k: any) => {
+  expect(ahaidetasuna(k.a, k.b, Lexikoa.sortu(F.kasuak_042.lemak, {}, null, {}))).toEqual(camel(k.espero));
+});
+
+it("0.4.2 neurria aldaera", () => {
+  const k = F.kasuak_042.neurria;
+  expect(neurria(k.bertsoa, k.izena, { lexikoa: L042 }).oharrak).toEqual(k.oharrak);
+});
+
+it("0.4.2 aldaerak instantziako", () => {
+  Lexikoa.sortu(["joko"]).aldaerak.joko.aldaerak.push("x");
+  expect(Lexikoa.sortu(["joko"]).aldaerak.joko.aldaerak).toEqual(["joku"]);
+});

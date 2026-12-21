@@ -178,12 +178,12 @@ Errimatzen duten bikoteetan (10.243): erlaziorik ez 5.758, zehaztugabea 4.004, k
 
 | Neurria (garapena, 300) | 0.4.1 | 0.4.2 | Zehaztasuna (biak) |
 |---|---|---|---|
-| Abisuak (🟠 + 🔴) | 0,31 | **0,72** | 1,00 |
-| Zigorrak (🔴) | 0,00 | **0,71** | 1,00 |
+| Abisuak (🟠 + 🔴) | 0,31 | **0,77** | 1,00 |
+| Zigorrak (🔴) | 0,00 | **0,81** | 1,00 |
 | Atzizki komuna (🟡) | 0,08 | **0,79** | 1,00 |
-| Lema bera | 0,46 | **0,82** | 1,00 |
+| Lema bera | 0,46 | **0,86** | 1,00 |
 
-Estaldura da balioa; zehaztasuna 1,00 da bi bertsioetan (positibo faltsurik ez). Zigorretako 15 asmatzeetatik 13 osagai gardenen erregelatik datoz (zerrenda zehatzik gabe ere); bi bakarrik (*kilometro*, *etxekoandre*) garapen-multzotik ateratako zerrendatik. Falta direnak: aldaera grafiko eta dialektalak (*eskuin / eskubi*, *joku / joko*; ez da 0.4.2an landu), adiera anitzeko osagaiak (*betez / urtebetez*, *akzioa / erreakzioa*) eta errima pobre fonetikoak (morfologikoak ez direnak).
+Estaldura da balioa; zehaztasuna 1,00 da bi bertsioetan (positibo faltsurik ez). Zigorretako 17 asmatzeetatik 13 osagai gardenen erregelatik datoz (zerrenda zehatzik gabe ere), 2 aldaeretatik (*jokurik / jokorik*, *aurreikusitako / aurrikusitako*) eta 2 garapen-multzotik ateratako zerrendatik (*kilometro*, *etxekoandre*). Aldaerak garapen-multzotik bakarrik atera dira (ebaluazio-multzoan dauden aldaerak nahita kanpo). *hilabetetan / hilabeetan* (🔴 epaian) abisua da, ez zigorra: atzizkiak (-tan / -etan) desberdinak dira, eta berdintzeak *eskuinetik / eskubitik* (🟠 epaian) zigortuko luke. Falta direnak: adiera anitzeko osagaiak (*betez / urtebetez*, *akzioa / erreakzioa*) eta errima pobre fonetikoak (morfologikoak ez direnak).
 
 BDBn (1.373 ahapaldi): abisu morfologikodun ahapaldiak 15 → 43 (berri guztiak laguntzaile eta aditz trinkoen lema bera: *dute / naute*, *nuen / genituen*); atzizki-abisu berriak 34 (-tzen, -tuta, -mena…, lexikoarekin); `ebaluatu()` 0 aldaketa.
 

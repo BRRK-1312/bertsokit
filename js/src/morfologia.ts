@@ -6,6 +6,7 @@
  * lexikoan egiaztatzen ditu; hautagaiak ordena determinista batean (lema luzeena lehenik).
  */
 import { ARAUAK } from "./arauak.js";
+import { ALDAERAK_DATUAK } from "./aldaerak.js";
 import { ELKARTU_EGIAZTATUAK } from "./elkartuak.js";
 import { oina, potoa } from "./errima.js";
 import { garbitu, silabak as neurtu } from "./silabak.js";
@@ -33,6 +34,13 @@ export interface ElkartuEgiaztatua {
 }
 // Egiaztatutako elkartuak (0.4.1): zigortzen diren bakarrak. Fitxategi deklaratibo bereizia.
 const ELKARTUAK = ELKARTU_EGIAZTATUAK.elkartuak as Record<string, ElkartuEgiaztatua>;
+
+/** Aldaera grafiko edo dialektalak (0.4.2): lema nagusiaren aldaerak eta iturria. */
+export interface Aldaera {
+  aldaerak: string[];
+  iturria: string;
+}
+const ALDAERAK = ALDAERAK_DATUAK.aldaerak as Record<string, Aldaera>;
 const JOKATUAK = new Map<string, string[]>();
 for (const [lema, formak] of Object.entries(M.aditz_jokatuak as Record<string, unknown>)) {
   if (lema.startsWith("_")) continue;
@@ -77,21 +85,28 @@ export interface Morfologia {
 
 /**
  * Lema-zerrenda kategoriekin (IZE, ADJ, ADI, ADB…). `elkartuak`: egiaztatutako elkartuak;
- * lehenetsia, paketeko `elkartu_egiaztatuak.json`.
+ * lehenetsia, paketeko `elkartu_egiaztatuak.json`. `aldaerak` (0.4.2): lema nagusia → aldaerak;
+ * lehenetsia, paketeko `aldaerak.json`.
  */
 export class Lexikoa {
   readonly metadatuak: Record<string, unknown>;
   readonly elkartuak: Record<string, ElkartuEgiaztatua>;
+  readonly aldaerak: Record<string, Aldaera>;
+  /** @internal */ readonly nagusia = new Map<string, string>();
   /** @internal */ readonly cache = new Map<string, Morfologia>();
 
   constructor(
     readonly lemak: Map<string, string[]>,
     metadatuak: Record<string, unknown> = {},
     elkartuak: Record<string, ElkartuEgiaztatua> | null = null,
+    aldaerak: Record<string, Aldaera> | null = null,
   ) {
     this.metadatuak = metadatuak;
     // kopia sakona instantzia bakoitzeko: lexiko baten aldaketak ez dio besteei eragiten
     this.elkartuak = structuredClone(elkartuak ?? ELKARTUAK);
+    this.aldaerak = structuredClone(aldaerak ?? ALDAERAK);
+    for (const l of Object.keys(this.aldaerak).sort(alderatu))
+      for (const v of this.aldaerak[l].aldaerak) this.nagusia.set(v, l);
   }
 
   /** Hitz anitzeko lemak eta zenbakidunak (MP3, 80/20) baztertzen dira, garbitu aurretik. */
@@ -99,6 +114,7 @@ export class Lexikoa {
     sarrerak: Iterable<LexikoSarrera>,
     metadatuak: Record<string, unknown> = {},
     elkartuak: Record<string, ElkartuEgiaztatua> | null = null,
+    aldaerak: Record<string, Aldaera> | null = null,
   ): Lexikoa {
     const lemak = new Map<string, Set<string>>();
     for (const s of sarrerak) {
@@ -115,19 +131,27 @@ export class Lexikoa {
       if (!multzoa) lemak.set(garbia[0], (multzoa = new Set()));
       for (const k of katak) multzoa.add(k);
     }
-    return new Lexikoa(new Map([...lemak].map(([l, k]) => [l, [...k].sort(alderatu)])), metadatuak, elkartuak);
+    return new Lexikoa(new Map([...lemak].map(([l, k]) => [l, [...k].sort(alderatu)])), metadatuak, elkartuak, aldaerak);
   }
 
-  static irakurri(datuak: LexikoDatuak | string, elkartuak: Record<string, ElkartuEgiaztatua> | null = null): Lexikoa {
+  static irakurri(
+    datuak: LexikoDatuak | string,
+    elkartuak: Record<string, ElkartuEgiaztatua> | null = null,
+    aldaerak: Record<string, Aldaera> | null = null,
+  ): Lexikoa {
     const d: LexikoDatuak = typeof datuak === "string" ? JSON.parse(datuak) : datuak;
-    return Lexikoa.sortu(d.sarrerak, d.metadatuak ?? {}, elkartuak);
+    return Lexikoa.sortu(d.sarrerak, d.metadatuak ?? {}, elkartuak, aldaerak);
   }
 
   /** Fitxategitik (Node bakarrik). */
-  static async kargatu(bidea: string, elkartuak: Record<string, ElkartuEgiaztatua> | null = null): Promise<Lexikoa> {
+  static async kargatu(
+    bidea: string,
+    elkartuak: Record<string, ElkartuEgiaztatua> | null = null,
+    aldaerak: Record<string, Aldaera> | null = null,
+  ): Promise<Lexikoa> {
     const modulua: string = "node:fs/promises";
     const fs = (await import(modulua)) as { readFile(bidea: string, kodeketa: string): Promise<string> };
-    return Lexikoa.irakurri(await fs.readFile(bidea, "utf8"), elkartuak);
+    return Lexikoa.irakurri(await fs.readFile(bidea, "utf8"), elkartuak, aldaerak);
   }
 
   datuak(): LexikoDatuak {
@@ -261,7 +285,8 @@ function analizatu(hitza: string, lexikoa: Lexikoa): Morfologia {
     const kat = lexikoa.kategoriak(lema);
     analisiak.push({ lema, kategoriak: kat.length ? [...kat] : ["ADI"], atzizkia: "", mota: "jokatua", osagaiak: [], elkarketa: "" });
   }
-  for (const [lema, atzizkia, mota] of hautagaiak(hitza)) {
+  for (const [hautagaia, atzizkia, mota] of hautagaiak(hitza)) {
+    const lema = lexikoa.nagusia.get(hautagaia) ?? hautagaia; // aldaera → lema nagusia (0.4.2)
     const g = `${lema}\u0000${atzizkia}`;
     if (!lexikoa.has(lema) || ikusiak.has(g)) continue;
     if ((mota === "aditza" || mota === "partizipioa") && !lexikoa.aditza(lema)) continue;
@@ -313,7 +338,7 @@ export function oinarriaBadago(hitza: string, atzizkia: string, lexikoa: Lexikoa
  * izatea erabaki desberdinak dira. Ikus Python-eko `Ahaidetasuna`-ren dokumentazioa.
  */
 export interface Ahaidetasuna {
-  erlazioa: string; // potoa | elkartu_egiaztatua | lema_bera | elkartu_ondorioztatua | osagai_komuna | kointzidentzia | ez | zehaztugabea
+  erlazioa: string; // potoa | aldaera | elkartu_egiaztatua | lema_bera | elkartu_ondorioztatua | osagai_komuna | kointzidentzia | ez | zehaztugabea
   egoera: "egiaztatua" | "posiblea" | "ez" | "zehaztugabea";
   abisua: boolean;
   zigorra: boolean;
@@ -398,6 +423,13 @@ export function ahaidetasuna(a: string, b: string, lexikoa: Lexikoa): Ahaidetasu
   o = bikoteOnena(bik);
   if (o) {
     const [i, j, lema] = o;
+    // aldaera (0.4.2): lema bera aldaera baten bidez eta atzizki bera (jokurik / jokorik): ia potoa
+    const aldaerak = Object.hasOwn(lexikoa.aldaerak, lema) ? lexikoa.aldaerak[lema].aldaerak : [];
+    if (A[i].atzizkia === B[j].atzizkia && A[i].mota === B[j].mota &&
+      [ha, hb].some((h) => aldaerak.some((v) => h.startsWith(v)))) {
+      const lehena = i === 0 && j === 0;
+      return emaitza("aldaera", lehena ? "egiaztatua" : "posiblea", lehena, lehena, lema, null, `aldaera:${lema}`, i, j);
+    }
     const bakarra = new Set(A.map((x) => x.lema)).size === 1 && new Set(B.map((y) => y.lema)).size === 1;
     const lehena = i === 0 && j === 0 && [...A, ...B].every((z) => familiakoa(z.lema, lema));
     const arrazoia = bakarra ? "lema_bakarra" : lehena ? "lehen_analisiak" : "lema_hautagaietan";

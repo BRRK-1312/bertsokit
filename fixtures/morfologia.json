@@ -3060,6 +3060,37 @@
     "kategoriak": [
      "ADB"
     ]
+   },
+   {
+    "lema": "joko",
+    "kategoriak": [
+     "IZE"
+    ]
+   },
+   {
+    "lema": "eskuin",
+    "kategoriak": [
+     "ADJ",
+     "IZE"
+    ]
+   },
+   {
+    "lema": "eskubi",
+    "kategoriak": [
+     "IZE"
+    ]
+   },
+   {
+    "lema": "aurreikusi",
+    "kategoriak": [
+     "ADI"
+    ]
+   },
+   {
+    "lema": "hilabete",
+    "kategoriak": [
+     "IZE"
+    ]
    }
   ],
   "ahaidetasuna": [
@@ -3510,6 +3541,144 @@
       "elkarketa": ""
      }
     }
+   },
+   {
+    "a": "jokurik",
+    "b": "jokorik",
+    "espero": {
+     "erlazioa": "aldaera",
+     "egoera": "egiaztatua",
+     "abisua": true,
+     "zigorra": true,
+     "lema": "joko",
+     "osagai_komuna": null,
+     "atzizki_komuna": "rik",
+     "arrazoia": "aldaera:joko",
+     "analisia_a": {
+      "lema": "joko",
+      "kategoriak": [
+       "IZE"
+      ],
+      "atzizkia": "rik",
+      "mota": "izena",
+      "osagaiak": [],
+      "elkarketa": ""
+     },
+     "analisia_b": {
+      "lema": "joko",
+      "kategoriak": [
+       "IZE"
+      ],
+      "atzizkia": "rik",
+      "mota": "izena",
+      "osagaiak": [],
+      "elkarketa": ""
+     }
+    }
+   },
+   {
+    "a": "aurreikusitako",
+    "b": "aurrikusitako",
+    "espero": {
+     "erlazioa": "aldaera",
+     "egoera": "egiaztatua",
+     "abisua": true,
+     "zigorra": true,
+     "lema": "aurreikusi",
+     "osagai_komuna": null,
+     "atzizki_komuna": "tako",
+     "arrazoia": "aldaera:aurreikusi",
+     "analisia_a": {
+      "lema": "aurreikusi",
+      "kategoriak": [
+       "ADI"
+      ],
+      "atzizkia": "tako",
+      "mota": "izena",
+      "osagaiak": [],
+      "elkarketa": ""
+     },
+     "analisia_b": {
+      "lema": "aurreikusi",
+      "kategoriak": [
+       "ADI"
+      ],
+      "atzizkia": "tako",
+      "mota": "izena",
+      "osagaiak": [],
+      "elkarketa": ""
+     }
+    }
+   },
+   {
+    "a": "eskuinean",
+    "b": "eskubian",
+    "espero": {
+     "erlazioa": "lema_bera",
+     "egoera": "egiaztatua",
+     "abisua": true,
+     "zigorra": false,
+     "lema": "eskuin",
+     "osagai_komuna": null,
+     "atzizki_komuna": null,
+     "arrazoia": "lema_bakarra",
+     "analisia_a": {
+      "lema": "eskuin",
+      "kategoriak": [
+       "ADJ",
+       "IZE"
+      ],
+      "atzizkia": "ean",
+      "mota": "izena",
+      "osagaiak": [],
+      "elkarketa": ""
+     },
+     "analisia_b": {
+      "lema": "eskuin",
+      "kategoriak": [
+       "ADJ",
+       "IZE"
+      ],
+      "atzizkia": "an",
+      "mota": "izena",
+      "osagaiak": [],
+      "elkarketa": ""
+     }
+    }
+   },
+   {
+    "a": "hilabetetan",
+    "b": "hilabeetan",
+    "espero": {
+     "erlazioa": "lema_bera",
+     "egoera": "egiaztatua",
+     "abisua": true,
+     "zigorra": false,
+     "lema": "hilabete",
+     "osagai_komuna": null,
+     "atzizki_komuna": null,
+     "arrazoia": "lema_bakarra",
+     "analisia_a": {
+      "lema": "hilabete",
+      "kategoriak": [
+       "IZE"
+      ],
+      "atzizkia": "tan",
+      "mota": "izena",
+      "osagaiak": [],
+      "elkarketa": ""
+     },
+     "analisia_b": {
+      "lema": "hilabete",
+      "kategoriak": [
+       "IZE"
+      ],
+      "atzizkia": "etan",
+      "mota": "izena",
+      "osagaiak": [],
+      "elkarketa": ""
+     }
+    }
    }
   ],
   "aberastasun_doitua": [
@@ -3591,6 +3760,75 @@
      "faktorea": 0.6
     }
    }
-  ]
+  ],
+  "aldaerarik_gabe": [
+   {
+    "a": "jokurik",
+    "b": "jokorik",
+    "espero": {
+     "erlazioa": "zehaztugabea",
+     "egoera": "zehaztugabea",
+     "abisua": false,
+     "zigorra": false,
+     "lema": null,
+     "osagai_komuna": null,
+     "atzizki_komuna": null,
+     "arrazoia": "analisirik_ez",
+     "analisia_a": null,
+     "analisia_b": {
+      "lema": "joko",
+      "kategoriak": [
+       "IZE"
+      ],
+      "atzizkia": "rik",
+      "mota": "izena",
+      "osagaiak": [],
+      "elkarketa": ""
+     }
+    }
+   },
+   {
+    "a": "eskuinean",
+    "b": "eskubian",
+    "espero": {
+     "erlazioa": "ez",
+     "egoera": "ez",
+     "abisua": false,
+     "zigorra": false,
+     "lema": null,
+     "osagai_komuna": null,
+     "atzizki_komuna": null,
+     "arrazoia": "erlaziorik_ez",
+     "analisia_a": {
+      "lema": "eskuin",
+      "kategoriak": [
+       "ADJ",
+       "IZE"
+      ],
+      "atzizkia": "ean",
+      "mota": "izena",
+      "osagaiak": [],
+      "elkarketa": ""
+     },
+     "analisia_b": {
+      "lema": "eskubi",
+      "kategoriak": [
+       "IZE"
+      ],
+      "atzizkia": "an",
+      "mota": "izena",
+      "osagaiak": [],
+      "elkarketa": ""
+     }
+    }
+   }
+  ],
+  "neurria": {
+   "bertsoa": "Goizean goiz jaiki naiz\nez dut nahi jokorik\nkalera irten eta\nbilatu jokurik",
+   "izena": "kopla txikia",
+   "oharrak": [
+    "2. eta 4. lerroak: aldaera bera, joko (jokorik / jokurik)"
+   ]
+  }
  }
 }
