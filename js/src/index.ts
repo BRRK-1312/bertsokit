@@ -6,7 +6,7 @@ export {
 } from "./errima.js";
 export {
   Lexikoa, morfologia, osagaiak, ahaidetasuna, oinarriaBadago,
-  type Morfologia, type Analisia, type Ahaidetasuna, type ElkartuEgiaztatua, type LexikoDatuak, type LexikoSarrera,
+  type Morfologia, type Analisia, type Ahaidetasuna, type ElkartuEgiaztatua, type Aldaera, type LexikoDatuak, type LexikoSarrera,
 } from "./morfologia.js";
 export { neurria, moldea, type NeurriaAukerak, type Diagnosia, type Lerroa, type Akatsa, type AkatsMota } from "./neurria.js";
 export {

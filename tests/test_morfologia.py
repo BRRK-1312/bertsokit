@@ -130,3 +130,35 @@ def test_laguntzailea_errimak_eta_ahaidetasuna_bat_datoz():
     for a, b in [("hitza da", "bakoitza da"), ("egin du", "berdin du"), ("hartu du", "sartu du"),
                  ("hartu du", "hartu du"), ("ura da", "mendia da")]:
         assert bool(errimak([a, b]).potoak) == (ahaidetasuna(a, b, L).erlazioa == "potoa"), (a, b)
+
+
+L042 = Lexikoa.sortu(F["kasuak_042"]["lemak"])
+
+
+@pytest.mark.parametrize("k", F["kasuak_042"]["ahaidetasuna"], ids=lambda k: f"{k['a']}/{k['b']}")
+def test_042_ahaidetasuna(k):
+    x, y = _json(ahaidetasuna(k["a"], k["b"], L042)), _json(ahaidetasuna(k["b"], k["a"], L042))
+    assert x == k["espero"]
+    y["analisia_a"], y["analisia_b"] = y["analisia_b"], y["analisia_a"]
+    assert x == y
+
+
+@pytest.mark.parametrize("k", F["kasuak_042"]["aberastasun_doitua"], ids=lambda k: f"{k['a']}/{k['b']}/{k['lexikoa']}")
+def test_042_aberastasun_doitua(k):
+    assert _json(aberastasun_doitua(k["a"], k["b"], L042 if k["lexikoa"] else None)) == k["espero"]
+
+
+@pytest.mark.parametrize("k", F["kasuak_042"]["aldaerarik_gabe"], ids=lambda k: f"{k['a']}/{k['b']}")
+def test_042_aldaerarik_gabe(k):
+    assert _json(ahaidetasuna(k["a"], k["b"], Lexikoa.sortu(F["kasuak_042"]["lemak"], aldaerak={}))) == k["espero"]
+
+
+def test_042_neurria_aldaera():
+    k = F["kasuak_042"]["neurria"]
+    assert neurria(k["bertsoa"], k["izena"], lexikoa=L042).oharrak == k["oharrak"]
+
+
+def test_042_aldaerak_instantziako():
+    a = Lexikoa.sortu(["joko"])
+    a.aldaerak["joko"]["aldaerak"].append("x")
+    assert Lexikoa.sortu(["joko"]).aldaerak["joko"]["aldaerak"] == ["joku"]

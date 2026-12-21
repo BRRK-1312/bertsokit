@@ -113,3 +113,29 @@ it("laguntzailea: errimak eta ahaidetasuna bat datoz", () => {
   for (const [a, b] of [["hitza da", "bakoitza da"], ["egin du", "berdin du"], ["hartu du", "sartu du"], ["hartu du", "hartu du"], ["ura da", "mendia da"]])
     expect(errimak([a, b]).potoak.length > 0).toBe(ahaidetasuna(a, b, L).erlazioa === "potoa");
 });
+
+const L042 = Lexikoa.sortu(F.kasuak_042.lemak);
+
+it.each((F.kasuak_042.ahaidetasuna as any[]).map((k) => [`${k.a}/${k.b}`, k]))("0.4.2 ahaidetasuna %s", (_, k: any) => {
+  const [x, y] = [ahaidetasuna(k.a, k.b, L042), ahaidetasuna(k.b, k.a, L042)];
+  expect(x).toEqual(camel(k.espero));
+  expect({ ...y, analisiaA: y.analisiaB, analisiaB: y.analisiaA }).toEqual(x);
+});
+
+it.each((F.kasuak_042.aberastasun_doitua as any[]).map((k) => [`${k.a}/${k.b}/${k.lexikoa}`, k]))("0.4.2 aberastasunDoitua %s", (_, k: any) => {
+  expect(aberastasunDoitua(k.a, k.b, k.lexikoa ? L042 : null)).toEqual(camel(k.espero));
+});
+
+it.each((F.kasuak_042.aldaerarik_gabe as any[]).map((k) => [`${k.a}/${k.b}`, k]))("0.4.2 aldaerarik gabe %s", (_, k: any) => {
+  expect(ahaidetasuna(k.a, k.b, Lexikoa.sortu(F.kasuak_042.lemak, {}, null, {}))).toEqual(camel(k.espero));
+});
+
+it("0.4.2 neurria aldaera", () => {
+  const k = F.kasuak_042.neurria;
+  expect(neurria(k.bertsoa, k.izena, { lexikoa: L042 }).oharrak).toEqual(k.oharrak);
+});
+
+it("0.4.2 aldaerak instantziako", () => {
+  Lexikoa.sortu(["joko"]).aldaerak.joko.aldaerak.push("x");
+  expect(Lexikoa.sortu(["joko"]).aldaerak.joko.aldaerak).toEqual(["joku"]);
+});

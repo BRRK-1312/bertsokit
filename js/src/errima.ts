@@ -238,6 +238,10 @@ const BARNE = K.barne_errepikapena;
 const ATZIZKIAK = [...(K.atzizki_errepikapena.atzizkiak as string[])].sort((a, b) =>
   b.length - a.length || (a < b ? -1 : a > b ? 1 : 0));
 const ATZ_FAKTOREAK = K.atzizki_errepikapena.faktoreak as number[];
+const AE = K.atzizki_errepikapena as unknown as { eratorleak?: string[]; eratorle_oinarri_min?: number; lexikoarekin_bakarrik?: string[] };
+const ERATORLEAK = new Set(AE.eratorleak ?? []);
+const ERATORLE_MIN = AE.eratorle_oinarri_min ?? 3;
+const LEXIKOAREKIN = new Set(AE.lexikoarekin_bakarrik ?? []);
 
 const naturalakCache = new Map<string, number>();
 function naturalak(hitza: string): number {
@@ -260,9 +264,13 @@ export function atzizkiak(hitza: string): string[] {
   return r;
 }
 
-/** Zerrendako atzizkiak; lexikoarekin, oinarria lexikoan dagoenean bakarrik (hartzera bai, atzera ez). */
+/** Zerrendako atzizkiak; lexikoarekin, oinarria lexikoan dagoenean bakarrik (hartzera bai, atzera ez).
+ * Eratorleak (0.4.2): oinarria lexikoan egon gabe ere, oinarria ≥ 3 letra bada (xarman-garri);
+ * lexikorik gabe, 0.4.2ko atzizkiak ez (nintzen / sentitzen ez da -tzen). */
 function atzizkiakLex(hitza: string, lexikoa: Lexikoa | null): string[] {
-  return lexikoa === null ? atzizkiak(hitza) : atzizkiak(hitza).filter((a) => oinarriaBadago(hitza, a, lexikoa));
+  if (lexikoa === null) return atzizkiak(hitza).filter((a) => !LEXIKOAREKIN.has(a));
+  return atzizkiak(hitza).filter((a) => oinarriaBadago(hitza, a, lexikoa) ||
+    (ERATORLEAK.has(a) && hitza.length - a.length >= ERATORLE_MIN));
 }
 
 /** @internal */

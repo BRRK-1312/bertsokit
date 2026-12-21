@@ -146,6 +146,7 @@ export function neurria(bertsoa: string, izena: string, aukerak: NeurriaAukerak 
         const bik = `${bukaera(o[a])} / ${bukaera(o[b])}`;
         if (ah.abisua && ah.erlazioa === "lema_bera") oharrak.push(`${zein}: lema bera, ${ah.lema} (${bik})`);
         else if (ah.abisua && ah.erlazioa === "elkartu_egiaztatua") oharrak.push(`${zein}: osagai errepikatua, ${ah.lema} (${bik})`);
+        else if (ah.abisua && ah.erlazioa === "aldaera") oharrak.push(`${zein}: aldaera bera, ${ah.lema} (${bik})`);
       }
   }
 

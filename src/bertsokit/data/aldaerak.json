@@ -1,0 +1,11 @@
+{
+  "_oharra": "Aldaera grafiko eta dialektalak (0.4.2): lema nagusia → aldaerak. Aldaera bat lema nagusiarekin lematizatzen da. Aldaera bidezko lema bera eta atzizki bera (jokurik / jokorik) → `aldaera` erlazioa: abisua eta zigorra (lehen analisietan); atzizki desberdinarekin (eskuinean / eskubian) → lema bera, abisua. Sarrera bakoitzak: aldaerak eta iturria. Zabal daiteke; Lexikoa-ri beste zerrenda bat ere eman dakioke.",
+  "lizentzia": "MIT",
+  "aldaerak": {
+    "eskuin": {"aldaerak": ["eskubi"], "iturria": "bertsokit-500, garapen-multzoa (2026-12-21): G062, G142"},
+    "joko": {"aldaerak": ["joku"], "iturria": "bertsokit-500, garapen-multzoa (2026-12-21): G054"},
+    "aurreikusi": {"aldaerak": ["aurrikusi"], "iturria": "bertsokit-500, garapen-multzoa (2026-12-21): G008"},
+    "hilabete": {"aldaerak": ["hilabe"], "iturria": "bertsokit-500, garapen-multzoa (2026-12-21): G095"},
+    "handi": {"aldaerak": ["haundi"], "iturria": "bertsokit-500, garapen-multzoa (2026-12-21): G187"}
+  }
+}
