@@ -13,6 +13,7 @@
 - **Atzizki-errepikapena**: -tasun, -tasunak, -garri, -garria, -garriak, -keta, -tsu, -dura, -tuta, -tzen, -mena, **lexikoarekin bakarrik** (`lexikoarekin_bakarrik`: lexikorik gabe *nintzen / sentitzen* ez da -tzen; horregatik `ebaluatu()` ez da aldatzen). Eratorleak (`eratorleak`) oinarria lexikoan egon gabe ere, oinarria ≥ 3 letra bada (*xarman-garri*).
 - Neurketa (garapena, `tools/multzo_independentea/neurtu.py`): abisuak estaldura 0,31 → 0,77, zigorrak 0 → 0,81, atzizki komuna 0,08 → 0,79, lema bera 0,46 → 0,86; zehaztasuna 1,00 guztietan (positibo faltsurik ez). UD Basque-BDT (test): lema hautagaietan %90,9 → %92,4, lehena %86,4 → %87,7.
 - `docs/datuak/multzo-independentea-garapena-2026-12-21.json`: garapen-zatiaren epaiak (hitzak eta epaiak, bertso-lerrorik gabe).
+- **Ebaluazioa** (200, erregelak izoztuta, behin): abisuak 0,31 → 0,50, zigorrak 0,17 → 0,17, atzizkiak 0,09 → 0,57, lema bera 0,45 → 0,67; abisu eta zigorretan positibo faltsurik ez. Zigorren hobekuntza ez da orokortzen (`docs/ebaluazioa.md`). `docs/datuak/multzo-independentea-ebaluazioa-2026-12-21.json`.
 
 ## 0.4.1 — 2026-12-16
 

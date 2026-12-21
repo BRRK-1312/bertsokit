@@ -185,6 +185,24 @@ Errimatzen duten bikoteetan (10.243): erlaziorik ez 5.758, zehaztugabea 4.004, k
 
 Estaldura da balioa; zehaztasuna 1,00 da bi bertsioetan (positibo faltsurik ez). Zigorretako 17 asmatzeetatik 13 osagai gardenen erregelatik datoz (zerrenda zehatzik gabe ere), 2 aldaeretatik (*jokurik / jokorik*, *aurreikusitako / aurrikusitako*) eta 2 garapen-multzotik ateratako zerrendatik (*kilometro*, *etxekoandre*). Aldaerak garapen-multzotik bakarrik atera dira (ebaluazio-multzoan dauden aldaerak nahita kanpo). *hilabetetan / hilabeetan* (🔴 epaian) abisua da, ez zigorra: atzizkiak (-tan / -etan) desberdinak dira, eta berdintzeak *eskuinetik / eskubitik* (🟠 epaian) zigortuko luke. Falta direnak: adiera anitzeko osagaiak (*betez / urtebetez*, *akzioa / erreakzioa*) eta errima pobre fonetikoak (morfologikoak ez direnak).
 
+### Multzo independentea: ebaluazioa (0.4.2, erregelak izoztuta ea682c1)
+
+Behin bakarrik neurtua, erregelak izoztu ondoren (`docs/datuak/multzo-independentea-ebaluazioa-2026-12-21.json`):
+
+| Neurria (ebaluazioa, 200) | 0.4.1 | 0.4.2 | Zehaztasuna 0.4.2 | Garapena 0.4.2 (alderatzeko) |
+|---|---|---|---|---|
+| Abisuak (🟠 + 🔴) | 0,31 | **0,50** | 1,00 | 0,77 |
+| Zigorrak (🔴) | 0,17 | **0,17** | 1,00 | 0,81 |
+| Atzizki komuna (🟡) | 0,09 | **0,57** | 0,95 (PF 1: *espabilatzen / bilatzen*) | 0,79 |
+| Lema bera (erlazioa) | 0,45 | **0,67** | 0,98 (PF 1: *denak / direnak*, posiblea, abisurik gabe) | 0,86 |
+
+Ondorioak:
+
+- **Lehentasuna betetzen da**: abisuetan eta zigorretan positibo faltsurik ez (zehaztasuna 1,00).
+- **Abisuak orokortzen dira, neurri batean** (0,31 → 0,50), baina garapenean baino gutxiago (0,77). Galduen gehiengoa: lema bera forma ezezagunekin (17; analisirik ez) eta elkartuak (12).
+- **Zigorrak ez dira orokortzen** (0,17, 0.4.1en berdina): garapeneko 0,81 ia osorik multzo horretako osagaiei zor zaie (osagai gardenen zerrenda motzegia da; ebaluazioko elkartuek beste osagai batzuk dituzte). Ebaluazioko 12 zigorretatik 7 erregelaz ondorioztatutako elkartuak dira.
+- Garapen / ebaluazio aldea handia da: garapeneko zifrak gainestimazioak dira. Ebaluazio-zati hau erabilita dago: hurrengo bertsioetarako multzo berri bat behar da.
+
 BDBn (1.373 ahapaldi): abisu morfologikodun ahapaldiak 15 → 43 (berri guztiak laguntzaile eta aditz trinkoen lema bera: *dute / naute*, *nuen / genituen*); atzizki-abisu berriak 34 (-tzen, -tuta, -mena…, lexikoarekin); `ebaluatu()` 0 aldaketa.
 
 ## Erreproduzitzeko
