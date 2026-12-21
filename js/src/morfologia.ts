@@ -19,8 +19,11 @@ const PARTIZIPIO = luzeenetik(M.aditz_atzizkiak.partizipio_formak as string[]);
 const ERRO_BUKAERAK = M.erro_bukaerak as string[];
 const ELKARKETA = M.elkarketa_formak as Record<string, string>;
 const OSAGAIA = M.osagaia as unknown as {
-  kategoriak: string[]; atzizki_buruak: string[]; letra_min: number; silaba_min: number; aurrea_min: number;
+  kategoriak: string[]; atzizki_buruak: string[]; osagai_gardenak?: string[]; letra_min: number; silaba_min: number;
+  aurrea_min: number;
 };
+const GARDENAK = new Set(OSAGAIA.osagai_gardenak ?? []);
+const AFIXUAK = M.jokatu_afixuak as unknown as { aurrizkiak: [string, string][]; atzizkiak: string[] };
 
 /** Egiaztatutako elkartu bat: osagaiak (lemak), errepikatua (zein lemaren errepikapena den) eta iturria. */
 export interface ElkartuEgiaztatua {
@@ -206,6 +209,12 @@ function hautagaiak(hitza: string): [string, string, string][] {
   return emaitza;
 }
 
+/** `lema` = `oinarria` bera edo haren aditz-izena (abiatze → abiatu, egite → egin). */
+function familiakoa(lema: string, oinarria: string): boolean {
+  return lema === oinarria ||
+    ADITZ_IZEN_BUKAERAK.some((b) => lema.endsWith(b) && erroak(lema.slice(0, -b.length)).includes(oinarria));
+}
+
 function aditzIzena(lema: string, lexikoa: Lexikoa): boolean {
   return ADITZ_IZEN_BUKAERAK.some((b) => lema.endsWith(b) && erroak(lema.slice(0, -b.length)).some((l) => lexikoa.aditza(l)));
 }
@@ -227,6 +236,23 @@ function morfologiaSortu(hitza: string, analisiak: Analisia[]): Morfologia {
   });
 }
 
+/** (lema, afixua) mendeko forma jokatuetarako (0.4.2): bait-du, ba-lira, zuen-ak, zue-la (zuen).
+ * Afixuak kenduta, oinarria zerrenda itxian egon behar da. */
+function jokatuEratorriak(hitza: string): [string, string][] {
+  const emaitza: [string, string][] = [];
+  for (const [kendu, gehitu] of [["", ""] as [string, string], ...AFIXUAK.aurrizkiak]) {
+    if (!hitza.startsWith(kendu)) continue;
+    const gorputza = gehitu + hitza.slice(kendu.length);
+    for (const atz of ["", ...AFIXUAK.atzizkiak]) {
+      if ((!kendu && !atz) || !gorputza.endsWith(atz) || gorputza.length <= atz.length) continue;
+      const oinarria = gorputza.slice(0, gorputza.length - atz.length);
+      for (const o of [oinarria, oinarria + "n"])
+        for (const lema of JOKATUAK.get(o) ?? []) emaitza.push([lema, kendu ? `${kendu}-${atz}` : atz]);
+    }
+  }
+  return emaitza;
+}
+
 function analizatu(hitza: string, lexikoa: Lexikoa): Morfologia {
   const ikusiak = new Set<string>();
   const analisiak: Analisia[] = [];
@@ -244,8 +270,15 @@ function analizatu(hitza: string, lexikoa: Lexikoa): Morfologia {
     const elkarketa = Object.hasOwn(lexikoa.elkartuak, lema) ? "egiaztatua" : osag.length ? "ondorioztatua" : "";
     analisiak.push({ lema, kategoriak: [...lexikoa.kategoriak(lema)], atzizkia, mota, osagaiak: osag, elkarketa });
   }
+  for (const [lema, afixua] of jokatuEratorriak(hitza)) { // mendeko formak: lexikokoen ondoren
+    const g = `${lema}\u0000${afixua}`;
+    if (ikusiak.has(g) || analisiak.some((a) => a.lema === lema && a.mota === "jokatua")) continue;
+    ikusiak.add(g);
+    const kat = lexikoa.kategoriak(lema);
+    analisiak.push({ lema, kategoriak: kat.length ? [...kat] : ["ADI"], atzizkia: afixua, mota: "jokatua", osagaiak: [], elkarketa: "" });
+  }
   const gakoa = (a: Analisia) =>
-    [Number(a.mota !== "jokatua"), Number((a.mota === "oina" || a.mota === "izena") && aditzIzena(a.lema, lexikoa)),
+    [a.mota === "jokatua" && !a.atzizkia ? 0 : a.mota === "jokatua" ? 2 : 1, Number((a.mota === "oina" || a.mota === "izena") && aditzIzena(a.lema, lexikoa)),
       -a.lema.length, a.atzizkia.length, MOTA_ORDENA[a.mota]] as number[];
   analisiak.sort((x, y) => {
     const [gx, gy] = [gakoa(x), gakoa(y)];
@@ -358,24 +391,31 @@ export function ahaidetasuna(a: string, b: string, lexikoa: Lexikoa): Ahaidetasu
       elk[lema].errepikatua, elk[lema].errepikatua, `elkartu_egiaztatuak:${lema}`, i, j);
   }
 
-  // 2. Lema bera, edozein analisitan; egiaztatua bi hitzek lema bakarra badute
+  // 2. Lema bera, edozein analisitan; egiaztatua bi hitzek lema bakarra badute edo (0.4.2) lema hori
+  // bien lehen analisia bada eta beste hautagaiak haren aditz-izenak badira bakarrik
   bik = [];
   A.forEach((x, i) => B.forEach((y, j) => { if (x.lema === y.lema) bik.push([i, j, x.lema]); }));
   o = bikoteOnena(bik);
   if (o) {
     const [i, j, lema] = o;
     const bakarra = new Set(A.map((x) => x.lema)).size === 1 && new Set(B.map((y) => y.lema)).size === 1;
-    return emaitza("lema_bera", bakarra ? "egiaztatua" : "posiblea", bakarra, false, lema, null,
-      bakarra ? "lema_bakarra" : "lema_hautagaietan", i, j);
+    const lehena = i === 0 && j === 0 && [...A, ...B].every((z) => familiakoa(z.lema, lema));
+    const arrazoia = bakarra ? "lema_bakarra" : lehena ? "lehen_analisiak" : "lema_hautagaietan";
+    return emaitza("lema_bera", bakarra || lehena ? "egiaztatua" : "posiblea", bakarra || lehena, false, lema, null,
+      arrazoia, i, j);
   }
 
-  // 3. Erregelaz ondorioztatutako elkartuak (lehen analisiak): informazioa, zigorrik ez
+  // 3. Erregelaz ondorioztatutako elkartuak (lehen analisiak): informazioa, zigorrik ez; osagai nagusi
+  // gardenekin (0.4.2: leku, toki, ontzi…) egiaztatutzat: abisua eta zigorra
   const [x, y] = [A[0], B[0]];
   const azkena = (z: readonly string[]) => z[z.length - 1];
-  if (y.osagaiak.length && x.lema === azkena(y.osagaiak))
-    return emaitza("elkartu_ondorioztatua", "posiblea", false, false, x.lema, x.lema, "elkartu_erregela", 0, 0);
-  if (x.osagaiak.length && y.lema === azkena(x.osagaiak))
-    return emaitza("elkartu_ondorioztatua", "posiblea", false, false, y.lema, y.lema, "elkartu_erregela", 0, 0);
+  for (const [luzea, laburra] of [[y, x], [x, y]])
+    if (luzea.osagaiak.length && laburra.lema === azkena(luzea.osagaiak)) {
+      if (GARDENAK.has(laburra.lema))
+        return emaitza("elkartu_egiaztatua", "egiaztatua", true, true, laburra.lema, laburra.lema,
+          `osagai_gardena:${laburra.lema}`, 0, 0);
+      return emaitza("elkartu_ondorioztatua", "posiblea", false, false, laburra.lema, laburra.lema, "elkartu_erregela", 0, 0);
+    }
   if (x.osagaiak.length && y.osagaiak.length && azkena(x.osagaiak) === azkena(y.osagaiak))
     return emaitza("osagai_komuna", "posiblea", false, false, null, azkena(x.osagaiak), "osagai_komuna", 0, 0);
   if (barnean(ha, hb)) return emaitza("kointzidentzia", "ez", false, false, null, null, "kointzidentzia_grafikoa", 0, 0);

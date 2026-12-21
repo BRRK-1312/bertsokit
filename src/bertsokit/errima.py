@@ -213,6 +213,9 @@ _K = _ARAUAK["errima_kalitatea"]
 _BARNE = _K["barne_errepikapena"]
 _ATZIZKIAK = sorted(_K["atzizki_errepikapena"]["atzizkiak"], key=lambda a: (-len(a), a))
 _ATZ_FAKTOREAK = _K["atzizki_errepikapena"]["faktoreak"]
+_ERATORLEAK = set(_K["atzizki_errepikapena"].get("eratorleak", ()))
+_ERATORLE_MIN = _K["atzizki_errepikapena"].get("eratorle_oinarri_min", 3)
+_LEXIKOAREKIN = set(_K["atzizki_errepikapena"].get("lexikoarekin_bakarrik", ()))
 
 
 @lru_cache(maxsize=None)
@@ -236,11 +239,13 @@ def _atzizkia(hitza: str) -> tuple[str, ...]:
 
 
 def _atzizkiak(hitza: str, lexikoa=None) -> tuple[str, ...]:
-    """Zerrendako atzizkiak; lexikoarekin, oinarria lexikoan dagoenean bakarrik (hartzera bai, atzera ez)."""
+    """Zerrendako atzizkiak; lexikoarekin, oinarria lexikoan dagoenean bakarrik (hartzera bai, atzera ez).
+    Eratorleak (0.4.2): oinarria lexikoan egon gabe ere, oinarria ≥ 3 letra bada (xarman-garri)."""
     if lexikoa is None:
-        return _atzizkia(hitza)
+        return tuple(a for a in _atzizkia(hitza) if a not in _LEXIKOAREKIN)
     from .morfologia import oinarria_badago
-    return tuple(a for a in _atzizkia(hitza) if oinarria_badago(hitza, a, lexikoa))
+    return tuple(a for a in _atzizkia(hitza) if oinarria_badago(hitza, a, lexikoa)
+                 or (a in _ERATORLEAK and len(hitza) - len(a) >= _ERATORLE_MIN))
 
 
 def _atzizki_komuna(a: str, b: str, lexikoa=None) -> str | None:

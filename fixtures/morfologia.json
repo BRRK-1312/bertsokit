@@ -1563,14 +1563,14 @@
    "a": "leku",
    "b": "pilotaleku",
    "espero": {
-    "erlazioa": "elkartu_ondorioztatua",
-    "egoera": "posiblea",
-    "abisua": false,
-    "zigorra": false,
+    "erlazioa": "elkartu_egiaztatua",
+    "egoera": "egiaztatua",
+    "abisua": true,
+    "zigorra": true,
     "lema": "leku",
     "osagai_komuna": "leku",
     "atzizki_komuna": null,
-    "arrazoia": "elkartu_erregela",
+    "arrazoia": "osagai_gardena:leku",
     "analisia_a": {
      "lema": "leku",
      "kategoriak": [
@@ -1771,13 +1771,13 @@
    "b": "hartzera",
    "espero": {
     "erlazioa": "lema_bera",
-    "egoera": "posiblea",
-    "abisua": false,
+    "egoera": "egiaztatua",
+    "abisua": true,
     "zigorra": false,
     "lema": "hartu",
     "osagai_komuna": null,
     "atzizki_komuna": null,
-    "arrazoia": "lema_hautagaietan",
+    "arrazoia": "lehen_analisiak",
     "analisia_a": {
      "lema": "hartu",
      "kategoriak": [
@@ -2958,6 +2958,637 @@
       ],
       "elkarketa": "egiaztatua"
      }
+    }
+   }
+  ]
+ },
+ "kasuak_042": {
+  "_oharra": "0.4.2: forma jokatu mendekoak, lema bera lehen analisietan, izen-atzizki berriak, osagai gardenak, atzizki eratorleak (lexikoarekin bakarrik).",
+  "lemak": [
+   {
+    "lema": "abiatu",
+    "kategoriak": [
+     "ADI"
+    ]
+   },
+   {
+    "lema": "abiatze",
+    "kategoriak": [
+     "IZE"
+    ]
+   },
+   {
+    "lema": "estatu",
+    "kategoriak": [
+     "IZE"
+    ]
+   },
+   {
+    "lema": "gar",
+    "kategoriak": [
+     "IZE"
+    ]
+   },
+   {
+    "lema": "ikasi",
+    "kategoriak": [
+     "ADI"
+    ]
+   },
+   {
+    "lema": "toki",
+    "kategoriak": [
+     "IZE"
+    ]
+   },
+   {
+    "lema": "ikastoki",
+    "kategoriak": [
+     "IZE"
+    ]
+   },
+   {
+    "lema": "ontzi",
+    "kategoriak": [
+     "IZE"
+    ]
+   },
+   {
+    "lema": "edalontzi",
+    "kategoriak": [
+     "IZE"
+    ]
+   },
+   {
+    "lema": "edan",
+    "kategoriak": [
+     "ADI"
+    ]
+   },
+   {
+    "lema": "hartu",
+    "kategoriak": [
+     "ADI"
+    ]
+   },
+   {
+    "lema": "sartu",
+    "kategoriak": [
+     "ADI"
+    ]
+   },
+   {
+    "lema": "ikusi",
+    "kategoriak": [
+     "ADI"
+    ]
+   },
+   {
+    "lema": "lagun",
+    "kategoriak": [
+     "IZE"
+    ]
+   },
+   {
+    "lema": "errugabe",
+    "kategoriak": [
+     "ADJ"
+    ]
+   },
+   {
+    "lema": "gabe",
+    "kategoriak": [
+     "ADB"
+    ]
+   }
+  ],
+  "ahaidetasuna": [
+   {
+    "a": "dute",
+    "b": "naute",
+    "espero": {
+     "erlazioa": "lema_bera",
+     "egoera": "egiaztatua",
+     "abisua": true,
+     "zigorra": false,
+     "lema": "ukan",
+     "osagai_komuna": null,
+     "atzizki_komuna": null,
+     "arrazoia": "lema_bakarra",
+     "analisia_a": {
+      "lema": "ukan",
+      "kategoriak": [
+       "ADI"
+      ],
+      "atzizkia": "",
+      "mota": "jokatua",
+      "osagaiak": [],
+      "elkarketa": ""
+     },
+     "analisia_b": {
+      "lema": "ukan",
+      "kategoriak": [
+       "ADI"
+      ],
+      "atzizkia": "",
+      "mota": "jokatua",
+      "osagaiak": [],
+      "elkarketa": ""
+     }
+    }
+   },
+   {
+    "a": "baitu",
+    "b": "gaitu",
+    "espero": {
+     "erlazioa": "lema_bera",
+     "egoera": "egiaztatua",
+     "abisua": true,
+     "zigorra": false,
+     "lema": "ukan",
+     "osagai_komuna": null,
+     "atzizki_komuna": null,
+     "arrazoia": "lema_bakarra",
+     "analisia_a": {
+      "lema": "ukan",
+      "kategoriak": [
+       "ADI"
+      ],
+      "atzizkia": "bait-",
+      "mota": "jokatua",
+      "osagaiak": [],
+      "elkarketa": ""
+     },
+     "analisia_b": {
+      "lema": "ukan",
+      "kategoriak": [
+       "ADI"
+      ],
+      "atzizkia": "",
+      "mota": "jokatua",
+      "osagaiak": [],
+      "elkarketa": ""
+     }
+    }
+   },
+   {
+    "a": "zuenak",
+    "b": "dituenak",
+    "espero": {
+     "erlazioa": "lema_bera",
+     "egoera": "egiaztatua",
+     "abisua": true,
+     "zigorra": false,
+     "lema": "ukan",
+     "osagai_komuna": null,
+     "atzizki_komuna": null,
+     "arrazoia": "lema_bakarra",
+     "analisia_a": {
+      "lema": "ukan",
+      "kategoriak": [
+       "ADI"
+      ],
+      "atzizkia": "nak",
+      "mota": "jokatua",
+      "osagaiak": [],
+      "elkarketa": ""
+     },
+     "analisia_b": {
+      "lema": "ukan",
+      "kategoriak": [
+       "ADI"
+      ],
+      "atzizkia": "enak",
+      "mota": "jokatua",
+      "osagaiak": [],
+      "elkarketa": ""
+     }
+    }
+   },
+   {
+    "a": "nengoen",
+    "b": "bailegoen",
+    "espero": {
+     "erlazioa": "lema_bera",
+     "egoera": "egiaztatua",
+     "abisua": true,
+     "zigorra": false,
+     "lema": "egon",
+     "osagai_komuna": null,
+     "atzizki_komuna": null,
+     "arrazoia": "lema_bakarra",
+     "analisia_a": {
+      "lema": "egon",
+      "kategoriak": [
+       "ADI"
+      ],
+      "atzizkia": "",
+      "mota": "jokatua",
+      "osagaiak": [],
+      "elkarketa": ""
+     },
+     "analisia_b": {
+      "lema": "egon",
+      "kategoriak": [
+       "ADI"
+      ],
+      "atzizkia": "bai-",
+      "mota": "jokatua",
+      "osagaiak": [],
+      "elkarketa": ""
+     }
+    }
+   },
+   {
+    "a": "dagoenaren",
+    "b": "nengoen",
+    "espero": {
+     "erlazioa": "lema_bera",
+     "egoera": "egiaztatua",
+     "abisua": true,
+     "zigorra": false,
+     "lema": "egon",
+     "osagai_komuna": null,
+     "atzizki_komuna": null,
+     "arrazoia": "lema_bakarra",
+     "analisia_a": {
+      "lema": "egon",
+      "kategoriak": [
+       "ADI"
+      ],
+      "atzizkia": "enaren",
+      "mota": "jokatua",
+      "osagaiak": [],
+      "elkarketa": ""
+     },
+     "analisia_b": {
+      "lema": "egon",
+      "kategoriak": [
+       "ADI"
+      ],
+      "atzizkia": "",
+      "mota": "jokatua",
+      "osagaiak": [],
+      "elkarketa": ""
+     }
+    }
+   },
+   {
+    "a": "dela",
+    "b": "naizela",
+    "espero": {
+     "erlazioa": "lema_bera",
+     "egoera": "egiaztatua",
+     "abisua": true,
+     "zigorra": false,
+     "lema": "izan",
+     "osagai_komuna": null,
+     "atzizki_komuna": null,
+     "arrazoia": "lema_bakarra",
+     "analisia_a": {
+      "lema": "izan",
+      "kategoriak": [
+       "ADI"
+      ],
+      "atzizkia": "",
+      "mota": "jokatua",
+      "osagaiak": [],
+      "elkarketa": ""
+     },
+     "analisia_b": {
+      "lema": "izan",
+      "kategoriak": [
+       "ADI"
+      ],
+      "atzizkia": "ela",
+      "mota": "jokatua",
+      "osagaiak": [],
+      "elkarketa": ""
+     }
+    }
+   },
+   {
+    "a": "bada",
+    "b": "gara",
+    "espero": {
+     "erlazioa": "lema_bera",
+     "egoera": "posiblea",
+     "abisua": false,
+     "zigorra": false,
+     "lema": "izan",
+     "osagai_komuna": null,
+     "atzizki_komuna": null,
+     "arrazoia": "lema_hautagaietan",
+     "analisia_a": {
+      "lema": "izan",
+      "kategoriak": [
+       "ADI"
+      ],
+      "atzizkia": "",
+      "mota": "jokatua",
+      "osagaiak": [],
+      "elkarketa": ""
+     },
+     "analisia_b": {
+      "lema": "izan",
+      "kategoriak": [
+       "ADI"
+      ],
+      "atzizkia": "",
+      "mota": "jokatua",
+      "osagaiak": [],
+      "elkarketa": ""
+     }
+    }
+   },
+   {
+    "a": "abiatzeko",
+    "b": "abiatuko",
+    "espero": {
+     "erlazioa": "lema_bera",
+     "egoera": "egiaztatua",
+     "abisua": true,
+     "zigorra": false,
+     "lema": "abiatu",
+     "osagai_komuna": null,
+     "atzizki_komuna": null,
+     "arrazoia": "lehen_analisiak",
+     "analisia_a": {
+      "lema": "abiatu",
+      "kategoriak": [
+       "ADI"
+      ],
+      "atzizkia": "tzeko",
+      "mota": "aditza",
+      "osagaiak": [],
+      "elkarketa": ""
+     },
+     "analisia_b": {
+      "lema": "abiatu",
+      "kategoriak": [
+       "ADI"
+      ],
+      "atzizkia": "ko",
+      "mota": "izena",
+      "osagaiak": [],
+      "elkarketa": ""
+     }
+    }
+   },
+   {
+    "a": "estatuengan",
+    "b": "estatuan",
+    "espero": {
+     "erlazioa": "lema_bera",
+     "egoera": "egiaztatua",
+     "abisua": true,
+     "zigorra": false,
+     "lema": "estatu",
+     "osagai_komuna": null,
+     "atzizki_komuna": null,
+     "arrazoia": "lema_bakarra",
+     "analisia_a": {
+      "lema": "estatu",
+      "kategoriak": [
+       "IZE"
+      ],
+      "atzizkia": "engan",
+      "mota": "izena",
+      "osagaiak": [],
+      "elkarketa": ""
+     },
+     "analisia_b": {
+      "lema": "estatu",
+      "kategoriak": [
+       "IZE"
+      ],
+      "atzizkia": "an",
+      "mota": "izena",
+      "osagaiak": [],
+      "elkarketa": ""
+     }
+    }
+   },
+   {
+    "a": "lagunarekiko",
+    "b": "lagunetan",
+    "espero": {
+     "erlazioa": "lema_bera",
+     "egoera": "egiaztatua",
+     "abisua": true,
+     "zigorra": false,
+     "lema": "lagun",
+     "osagai_komuna": null,
+     "atzizki_komuna": null,
+     "arrazoia": "lema_bakarra",
+     "analisia_a": {
+      "lema": "lagun",
+      "kategoriak": [
+       "IZE"
+      ],
+      "atzizkia": "arekiko",
+      "mota": "izena",
+      "osagaiak": [],
+      "elkarketa": ""
+     },
+     "analisia_b": {
+      "lema": "lagun",
+      "kategoriak": [
+       "IZE"
+      ],
+      "atzizkia": "etan",
+      "mota": "izena",
+      "osagaiak": [],
+      "elkarketa": ""
+     }
+    }
+   },
+   {
+    "a": "tokia",
+    "b": "ikastokia",
+    "espero": {
+     "erlazioa": "elkartu_egiaztatua",
+     "egoera": "egiaztatua",
+     "abisua": true,
+     "zigorra": true,
+     "lema": "toki",
+     "osagai_komuna": "toki",
+     "atzizki_komuna": "a",
+     "arrazoia": "osagai_gardena:toki",
+     "analisia_a": {
+      "lema": "toki",
+      "kategoriak": [
+       "IZE"
+      ],
+      "atzizkia": "a",
+      "mota": "izena",
+      "osagaiak": [],
+      "elkarketa": ""
+     },
+     "analisia_b": {
+      "lema": "ikastoki",
+      "kategoriak": [
+       "IZE"
+      ],
+      "atzizkia": "a",
+      "mota": "izena",
+      "osagaiak": [
+       "ikas",
+       "toki"
+      ],
+      "elkarketa": "ondorioztatua"
+     }
+    }
+   },
+   {
+    "a": "ontzia",
+    "b": "edalontzia",
+    "espero": {
+     "erlazioa": "elkartu_egiaztatua",
+     "egoera": "egiaztatua",
+     "abisua": true,
+     "zigorra": true,
+     "lema": "ontzi",
+     "osagai_komuna": "ontzi",
+     "atzizki_komuna": "a",
+     "arrazoia": "elkartu_egiaztatuak:edalontzi",
+     "analisia_a": {
+      "lema": "ontzi",
+      "kategoriak": [
+       "IZE"
+      ],
+      "atzizkia": "a",
+      "mota": "izena",
+      "osagaiak": [],
+      "elkarketa": ""
+     },
+     "analisia_b": {
+      "lema": "edalontzi",
+      "kategoriak": [
+       "IZE"
+      ],
+      "atzizkia": "a",
+      "mota": "izena",
+      "osagaiak": [
+       "edan",
+       "ontzi"
+      ],
+      "elkarketa": "egiaztatua"
+     }
+    }
+   },
+   {
+    "a": "gabe",
+    "b": "errugabe",
+    "espero": {
+     "erlazioa": "kointzidentzia",
+     "egoera": "ez",
+     "abisua": false,
+     "zigorra": false,
+     "lema": null,
+     "osagai_komuna": null,
+     "atzizki_komuna": null,
+     "arrazoia": "kointzidentzia_grafikoa",
+     "analisia_a": {
+      "lema": "gabe",
+      "kategoriak": [
+       "ADB"
+      ],
+      "atzizkia": "",
+      "mota": "oina",
+      "osagaiak": [],
+      "elkarketa": ""
+     },
+     "analisia_b": {
+      "lema": "errugabe",
+      "kategoriak": [
+       "ADJ"
+      ],
+      "atzizkia": "",
+      "mota": "oina",
+      "osagaiak": [],
+      "elkarketa": ""
+     }
+    }
+   }
+  ],
+  "aberastasun_doitua": [
+   {
+    "a": "xarmangarri",
+    "b": "ikusgarri",
+    "lexikoa": true,
+    "espero": {
+     "aberastasuna": 4.0,
+     "aberastasun_doitua": 3.4,
+     "barne_errepikapena": false,
+     "atzizki_komuna": "garri",
+     "potoa": false,
+     "faktorea": 0.85
+    }
+   },
+   {
+    "a": "xarmangarri",
+    "b": "ikusgarri",
+    "lexikoa": false,
+    "espero": {
+     "aberastasuna": 4.0,
+     "aberastasun_doitua": 4.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null,
+     "potoa": false,
+     "faktorea": 1.0
+    }
+   },
+   {
+    "a": "hartzen",
+    "b": "sartzen",
+    "lexikoa": true,
+    "espero": {
+     "aberastasuna": 5.0,
+     "aberastasun_doitua": 4.55,
+     "barne_errepikapena": false,
+     "atzizki_komuna": "tzen",
+     "potoa": false,
+     "faktorea": 0.9099999999999999
+    }
+   },
+   {
+    "a": "hartzen",
+    "b": "sartzen",
+    "lexikoa": false,
+    "espero": {
+     "aberastasuna": 5.0,
+     "aberastasun_doitua": 5.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null,
+     "potoa": false,
+     "faktorea": 1.0
+    }
+   },
+   {
+    "a": "nintzen",
+    "b": "sartzen",
+    "lexikoa": true,
+    "espero": {
+     "aberastasuna": 3.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": false,
+     "atzizki_komuna": null,
+     "potoa": false,
+     "faktorea": 1.0
+    }
+   },
+   {
+    "a": "tokia",
+    "b": "ikastokia",
+    "lexikoa": true,
+    "espero": {
+     "aberastasuna": 5.0,
+     "aberastasun_doitua": 3.0,
+     "barne_errepikapena": true,
+     "atzizki_komuna": null,
+     "potoa": false,
+     "faktorea": 0.6
     }
    }
   ]

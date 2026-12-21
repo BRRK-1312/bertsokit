@@ -39,6 +39,8 @@ for _lema, _formak in _M["aditz_jokatuak"].items():
     if not _lema.startswith("_"):
         for _f in _formak:
             _JOKATUAK.setdefault(_f, []).append(_lema)
+_AFIXUAK = _M["jokatu_afixuak"]
+_GARDENAK = set(_OSAGAIA.get("osagai_gardenak", ()))
 _MOTA_ORDENA = {"jokatua": 0, "oina": 1, "izena": 2, "aditza": 3, "partizipioa": 4}
 _ADITZ_IZEN_BUKAERAK = ("tze", "te")
 
@@ -230,11 +232,35 @@ def _aditz_izena(lema: str, lexikoa: Lexikoa) -> bool:
                for b in _ADITZ_IZEN_BUKAERAK)
 
 
+def _familiakoa(lema: str, oinarria: str) -> bool:
+    """`lema` = `oinarria` bera edo haren aditz-izena (abiatze → abiatu, egite → egin)."""
+    return lema == oinarria or any(lema.endswith(b) and oinarria in _erroak(lema[: -len(b)])
+                                   for b in _ADITZ_IZEN_BUKAERAK)
+
+
 def _morfologia(hitza: str, lexikoa: Lexikoa) -> Morfologia:
     gordea = lexikoa._cache.get(hitza)
     if gordea is None:
         gordea = lexikoa._cache[hitza] = _analizatu(hitza, lexikoa)
     return gordea
+
+
+def _jokatu_eratorriak(hitza: str) -> list[tuple[str, str]]:
+    """(lema, afixua) mendeko forma jokatuetarako (0.4.2): bait-du, ba-lira, zuen-ak, zue-la (zuen).
+    Afixuak kenduta, oinarria zerrenda itxian egon behar da."""
+    emaitza = []
+    for kendu, gehitu in [["", ""]] + _AFIXUAK["aurrizkiak"]:
+        if not hitza.startswith(kendu):
+            continue
+        gorputza = gehitu + hitza[len(kendu):]
+        for atz in [""] + _AFIXUAK["atzizkiak"]:
+            if (not kendu and not atz) or not gorputza.endswith(atz) or len(gorputza) <= len(atz):
+                continue
+            oinarria = gorputza[: len(gorputza) - len(atz)]
+            for o in (oinarria, oinarria + "n"):
+                for lema in _JOKATUAK.get(o, []):
+                    emaitza.append((lema, f"{kendu}-{atz}" if kendu else atz))
+    return emaitza
 
 
 def _analizatu(hitza: str, lexikoa: Lexikoa) -> Morfologia:
@@ -251,7 +277,11 @@ def _analizatu(hitza: str, lexikoa: Lexikoa) -> Morfologia:
         osag = osagaiak(lema, lexikoa)
         elkarketa = "egiaztatua" if lema in lexikoa.elkartuak else ("ondorioztatua" if osag else "")
         analisiak.append(Analisia(lema, tuple(lexikoa.kategoriak(lema)), atzizkia, mota, tuple(osag), elkarketa))
-    analisiak.sort(key=lambda a: (a.mota != "jokatua",
+    for lema, afixua in _jokatu_eratorriak(hitza):  # mendeko formak: lexikokoen ondoren
+        if (lema, afixua) not in ikusiak and not any(a.lema == lema and a.mota == "jokatua" for a in analisiak):
+            ikusiak.add((lema, afixua))
+            analisiak.append(Analisia(lema, tuple(lexikoa.kategoriak(lema)) or ("ADI",), afixua, "jokatua", (), ""))
+    analisiak.sort(key=lambda a: (0 if a.mota == "jokatua" and not a.atzizkia else 2 if a.mota == "jokatua" else 1,
                                   a.mota in ("oina", "izena") and _aditz_izena(a.lema, lexikoa),
                                   -len(a.lema), len(a.atzizkia), _MOTA_ORDENA[a.mota], a.lema, a.atzizkia))
     return Morfologia(hitza, tuple(analisiak))
@@ -351,21 +381,30 @@ def ahaidetasuna(a: str, b: str, lexikoa: Lexikoa) -> Ahaidetasuna:
         return emaitza("elkartu_egiaztatua", "egiaztatua" if lehena else "posiblea", lehena, lehena,
                        elk[lema]["errepikatua"], elk[lema]["errepikatua"], f"elkartu_egiaztatuak:{lema}", i, j)
 
-    # 2. Lema bera, edozein analisitan; egiaztatua bi hitzek lema bakarra badute
+    # 2. Lema bera, edozein analisitan; egiaztatua bi hitzek lema bakarra badute edo (0.4.2) lema hori
+    # bien lehen analisia bada
     bik = [(i, j, x.lema) for i, x in enumerate(A) for j, y in enumerate(B) if x.lema == y.lema]
     o = _bikote_onena(bik)
     if o:
         i, j, lema = o
         bakarra = len({x.lema for x in A}) == 1 and len({y.lema for y in B}) == 1
-        return emaitza("lema_bera", "egiaztatua" if bakarra else "posiblea", bakarra, False, lema, None,
-                       "lema_bakarra" if bakarra else "lema_hautagaietan", i, j)
+        # lehen analisiak (0.4.2): beste hautagaiak lema beraren aditz-izenak badira bakarrik (abiatze ← abiatu);
+        # beste lema bat badago (gara: gar), posiblea
+        lehena = i == 0 and j == 0 and all(_familiakoa(z.lema, lema) for z in A + B)
+        arrazoia = "lema_bakarra" if bakarra else "lehen_analisiak" if lehena else "lema_hautagaietan"
+        return emaitza("lema_bera", "egiaztatua" if bakarra or lehena else "posiblea", bakarra or lehena, False,
+                       lema, None, arrazoia, i, j)
 
-    # 3. Erregelaz ondorioztatutako elkartuak (lehen analisiak): informazioa, zigorrik ez
+    # 3. Erregelaz ondorioztatutako elkartuak (lehen analisiak): informazioa, zigorrik ez; osagai nagusi
+    # gardenekin (0.4.2: leku, toki, ontzi…) egiaztatutzat: abisua eta zigorra
     x, y = A[0], B[0]
-    if y.osagaiak and x.lema == y.osagaiak[-1]:
-        return emaitza("elkartu_ondorioztatua", "posiblea", False, False, x.lema, x.lema, "elkartu_erregela", 0, 0)
-    if x.osagaiak and y.lema == x.osagaiak[-1]:
-        return emaitza("elkartu_ondorioztatua", "posiblea", False, False, y.lema, y.lema, "elkartu_erregela", 0, 0)
+    for luzea, laburra in ((y, x), (x, y)):
+        if luzea.osagaiak and laburra.lema == luzea.osagaiak[-1]:
+            if laburra.lema in _GARDENAK:
+                return emaitza("elkartu_egiaztatua", "egiaztatua", True, True, laburra.lema, laburra.lema,
+                               f"osagai_gardena:{laburra.lema}", 0, 0)
+            return emaitza("elkartu_ondorioztatua", "posiblea", False, False, laburra.lema, laburra.lema,
+                           "elkartu_erregela", 0, 0)
     if x.osagaiak and y.osagaiak and x.osagaiak[-1] == y.osagaiak[-1]:
         return emaitza("osagai_komuna", "posiblea", False, False, None, x.osagaiak[-1], "osagai_komuna", 0, 0)
     if _barnean(ha, hb):

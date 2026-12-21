@@ -1,5 +1,18 @@
 # Aldaketak
 
+## 0.4.2 — garapenean
+
+500 bikoteko multzo independentearen garapen-zatiaren (300) arabera. Lehentasuna berbera: positibo faltsurik ez. `ebaluatu()` ez da aldatzen (8.238 ebaluazio, 0 aldaketa).
+
+- **Forma jokatuak**: zerrenda itxia zabalduta (izan, edin, ukan NOR-NORK / NOR-NORI-NORK, egon, eduki, jakin, joan, etorri, ibili, eraman) eta mendeko formak (`jokatu_afixuak`): *bait-du*, *ba-lira*, *bai-legoen*, *zuen-ak*, *dute-la*, *zue-la* (zuen), *dagoen-aren*. Afixuak kenduta oinarria zerrendan egon behar da; analisi hauek lexikokoen ondoren. *hau* (erakuslea) ez da *ukan* gisa hartzen.
+- **Lema bera egiaztatua** lema hori bien lehen analisia denean ere, beste hautagaiak haren aditz-izenak badira bakarrik (*abiatzeko / abiatuko*; *bada / gara* posiblea jarraitzen du: *gar*). `arrazoia`: `lehen_analisiak`.
+- **Izen-atzizki berriak**: -rekiko, -arekiko, -ekiko, -zko, -ezko, -engan, -rengan, -arengan, -engandik, -etarik, -tarik, -entzako, -rentzako, -arentzako, -otan, -oetan, -enean, -enetan.
+- **Osagai gardenak** (`osagaia.osagai_gardenak`: leku, toki, ontzi, gailu, behar): osagai horiekin erregelaz ondorioztatutako elkartua egiaztatutzat (abisua eta zigorra): *lekua / bizilekua*, *tokia / geltokia*. *gabe* atzizki eratorle gisa (*errugabe* ez da elkartua).
+- **Elkartu egiaztatu berriak** (garapen-multzotik, iturriarekin): edalontzi, itsasontzi, bizileku, igerileku, eserleku, geltoki, kilometro, ordenagailu, eginbehar, betebehar, etxekoandre.
+- **Atzizki-errepikapena**: -tasun, -tasunak, -garri, -garria, -garriak, -keta, -tsu, -dura, -tuta, -tzen, -mena, **lexikoarekin bakarrik** (`lexikoarekin_bakarrik`: lexikorik gabe *nintzen / sentitzen* ez da -tzen; horregatik `ebaluatu()` ez da aldatzen). Eratorleak (`eratorleak`) oinarria lexikoan egon gabe ere, oinarria ≥ 3 letra bada (*xarman-garri*).
+- Neurketa (garapena, `tools/multzo_independentea/neurtu.py`): abisuak estaldura 0,31 → 0,72, zigorrak 0 → 0,71, atzizki komuna 0,08 → 0,79, lema bera 0,46 → 0,82; zehaztasuna 1,00 guztietan (positibo faltsurik ez). UD Basque-BDT (test): lema hautagaietan %90,9 → %92,4, lehena %86,4 → %87,7.
+- `docs/datuak/multzo-independentea-garapena-2026-12-21.json`: garapen-zatiaren epaiak (hitzak eta epaiak, bertso-lerrorik gabe).
+
 ## 0.4.1 — 2026-12-16
 
 Morfologiaren fidagarritasuna (laugarren berrikuspena eta 74 bikoteren eskuzko epaiak). Lehentasuna: positibo faltsuak murriztea, errepikapen gutxiago detektatzearen kostuan ere. `ebaluatu()` ez da aldatzen.

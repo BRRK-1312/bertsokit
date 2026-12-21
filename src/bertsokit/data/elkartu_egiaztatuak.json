@@ -4,6 +4,17 @@
   "elkartuak": {
     "jatetxe": {"osagaiak": ["jan", "etxe"], "errepikatua": "etxe", "iturria": "eskuzko berrikuspena 2026-12-15: etxea / jatetxea"},
     "konponbide": {"osagaiak": ["konpondu", "bide"], "errepikatua": "bide", "iturria": "eskuzko berrikuspena 2026-12-15 (BDB): bidea / konponbidea"},
-    "putakume": {"osagaiak": ["puta", "kume"], "errepikatua": "ume", "iturria": "eskuzko berrikuspena 2026-12-15 (BDB): umea / putakumea"}
+    "putakume": {"osagaiak": ["puta", "kume"], "errepikatua": "ume", "iturria": "eskuzko berrikuspena 2026-12-15 (BDB): umea / putakumea"},
+    "edalontzi": {"osagaiak": ["edan", "ontzi"], "errepikatua": "ontzi", "iturria": "bertsokit-500, garapen-multzoa (2026-12-21): G013, G031"},
+    "itsasontzi": {"osagaiak": ["itsaso", "ontzi"], "errepikatua": "ontzi", "iturria": "bertsokit-500, garapen-multzoa (2026-12-21): G255, G291"},
+    "bizileku": {"osagaiak": ["bizi", "leku"], "errepikatua": "leku", "iturria": "bertsokit-500, garapen-multzoa (2026-12-21): G016"},
+    "igerileku": {"osagaiak": ["igeri", "leku"], "errepikatua": "leku", "iturria": "bertsokit-500, garapen-multzoa (2026-12-21): G144"},
+    "eserleku": {"osagaiak": ["eseri", "leku"], "errepikatua": "leku", "iturria": "bertsokit-500, garapen-multzoa (2026-12-21): G211, G237"},
+    "geltoki": {"osagaiak": ["gelditu", "toki"], "errepikatua": "toki", "iturria": "bertsokit-500, garapen-multzoa (2026-12-21): G274"},
+    "kilometro": {"osagaiak": ["kilo", "metro"], "errepikatua": "metro", "iturria": "bertsokit-500, garapen-multzoa (2026-12-21): G080, G183"},
+    "ordenagailu": {"osagaiak": ["ordenatu", "gailu"], "errepikatua": "gailu", "iturria": "bertsokit-500, garapen-multzoa (2026-12-21): G099"},
+    "eginbehar": {"osagaiak": ["egin", "behar"], "errepikatua": "behar", "iturria": "bertsokit-500, garapen-multzoa (2026-12-21): G111"},
+    "betebehar": {"osagaiak": ["bete", "behar"], "errepikatua": "behar", "iturria": "bertsokit-500, garapen-multzoa (2026-12-21): G245"},
+    "etxekoandre": {"osagaiak": ["etxe", "andre"], "errepikatua": "andre", "iturria": "bertsokit-500, garapen-multzoa (2026-12-21): G163"}
   }
 }

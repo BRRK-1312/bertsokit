@@ -44,14 +44,18 @@
       "silaba_min": 2
     },
     "atzizki_errepikapena": {
-      "_oharra": "Atzizkiaren zatiari bakarrik aplikatzen zaio: doitua = atzizkiaren aurrekoa + atzizkia × faktorea. Faktorea atzizki bera duten oin kopuruaren arabera (azken balioa, gehiagorentzat ere).",
-      "atzizkiak": ["arentzat", "entzat", "arekin", "etatik", "etara", "etaraino", "tzera", "tzeko", "tzea", "tasuna", "keria", "karitza", "aritza", "laritza", "gatik"],
+      "_oharra": "lexikoarekin_bakarrik (0.4.2): lexikorik gabe ez dira aplikatzen (nintzen / sentitzen ez da -tzen); beraz ebaluatu() ez da aldatzen. eratorleak (0.4.2): lexikoarekin ere, oinarria lexikoan egon gabe onartzen dira (oinarria ≥ eratorle_oinarri_min letra: xarman-garri, hiz-keta). Atzizkiaren zatiari bakarrik aplikatzen zaio: doitua = atzizkiaren aurrekoa + atzizkia × faktorea. Faktorea atzizki bera duten oin kopuruaren arabera (azken balioa, gehiagorentzat ere).",
+      "atzizkiak": ["arentzat", "entzat", "arekin", "etatik", "etara", "etaraino", "tzera", "tzeko", "tzea", "tasuna", "keria", "karitza", "aritza", "laritza", "gatik", "tasun", "tasunak", "garria", "garriak", "garri", "keta", "tsu", "dura", "tuta", "tzen", "mena"],
+      "lexikoarekin_bakarrik": ["tasun", "tasunak", "garria", "garriak", "garri", "keta", "tsu", "dura", "tuta", "tzen", "mena"],
+      "eratorleak": ["tasun", "tasuna", "tasunak", "garri", "garria", "garriak", "keta", "dura", "tuta", "mena"],
+      "eratorle_oinarri_min": 3,
       "faktoreak": [1.0, 1.0, 0.85, 0.6, 0.4]
     }
   },
   "morfologia": {
     "_oharra": "Analisi morfologiko arina (0.4.0): atzizki bakarra (taulakoa) + lema-hautagaiak lexikoan egiaztatuta. Lexikoa kanpokoa da (Open Data Euskadi, CC BY 4.0; tools/lexikoa_prestatu.py).",
-    "izen_atzizkiak": ["a", "ak", "ari", "aren", "arekin", "arentzat", "az", "an", "ean", "ra", "era", "rako", "erako", "raino", "eraino", "tik", "etik", "ko", "eko", "ek", "ei", "en", "ekin", "entzat", "ez", "etan", "etara", "etatik", "etako", "etarako", "etaraino", "ok", "rik", "ik", "tan", "tara", "tatik", "tako", "ren", "rekin", "rentzat", "ri", "i", "k", "z", "n", "gatik", "agatik", "engatik", "aregatik"],
+    "izen_atzizkiak": ["a", "ak", "ari", "aren", "arekin", "arentzat", "az", "an", "ean", "ra", "era", "rako", "erako", "raino", "eraino", "tik", "etik", "ko", "eko", "ek", "ei", "en", "ekin", "entzat", "ez", "etan", "etara", "etatik", "etako", "etarako", "etaraino", "ok", "rik", "ik", "tan", "tara", "tatik", "tako", "ren", "rekin", "rentzat", "ri", "i", "k", "z", "n", "gatik", "agatik", "engatik", "aregatik",
+      "rekiko", "arekiko", "ekiko", "zko", "ezko", "engan", "rengan", "arengan", "engandik", "etarik", "tarik", "entzako", "rentzako", "arentzako", "otan", "oetan", "enean", "enetan"],
     "aditz_atzizkiak": {
       "_oharra": "Erroaren ondoren (har-tzea, ikas-tea, egi-tea). 'tze' l, r, n, tz ondoren; 'te' bokal, s, z, x ondoren; analisian biak probatzen dira.",
       "izen_formak": ["tzea", "tzen", "tzeko", "tzera", "tzean", "tzeari", "tzearen", "tzetik", "tzeagatik", "tze", "tea", "ten", "teko", "tera", "tean", "teari", "tearen", "tetik", "te"],
@@ -60,24 +64,32 @@
     "erro_bukaerak": ["tu", "du", "i", "n", ""],
     "elkarketa_formak": {"jat":  "jan", "ikas":  "ikasi", "eri":  "eri"},
     "osagaia": {
-      "_oharra": "Elkartua eta haren osagai nagusia (eskuinekoa) izena edo izenondoa dira (sail-katu ez); kategoriarik gabeko lexikoetan, edozein. atzizki_buruak: atzizki eratorleak; horietan amaitzen den lema eratorria da, ez elkartua (mai-tasun, ari-keta, etor-kizun).",
+      "_oharra": "Elkartua eta haren osagai nagusia (eskuinekoa) izena edo izenondoa dira (sail-katu ez); kategoriarik gabeko lexikoetan, edozein. atzizki_buruak: atzizki eratorleak; horietan amaitzen den lema eratorria da, ez elkartua (mai-tasun, ari-keta, etor-kizun, erru-gabe). osagai_gardenak (0.4.2): osagai nagusi hauekin erregelaz ondorioztatutako elkartua egiaztatutzat hartzen da (bizi-leku, gel-toki, edal-ontzi, ordena-gailu, egin-behar; 500 bikoteren garapen-multzoa).",
       "kategoriak": ["IZE", "ADJ"],
-      "atzizki_buruak": ["tasun", "keta", "kizun", "keria", "garri", "tzaile", "kuntza"],
+      "atzizki_buruak": ["tasun", "keta", "kizun", "keria", "garri", "tzaile", "kuntza", "gabe"],
+      "osagai_gardenak": ["leku", "toki", "ontzi", "gailu", "behar"],
       "letra_min": 4,
       "silaba_min": 2,
       "aurrea_min": 3
     },
     "aditz_jokatuak": {
-      "_oharra": "Forma jokatu ohikoenak (zerrenda itxia; atzizkiak kenduta ezin dira lortu). Laguntzaileak (izan, ukan) barne.",
-      "izan": ["da", "dira", "zen", "ziren", "naiz", "haiz", "gara", "zara", "zarete", "nintzen", "ginen", "zinen", "zineten", "dela", "direla", "zela", "zirela", "den", "diren", "delako", "direlako", "bada", "badira", "dateke", "daiteke", "litzateke", "balitz", "zaio", "zaie", "zait", "zitzaion", "zaigu", "zaizu"],
-      "ukan": ["du", "dut", "duzu", "dugu", "duzue", "dute", "ditu", "ditut", "dituzu", "ditugu", "dituzte", "zuen", "zuten", "nuen", "genuen", "zenuen", "zituen", "zituzten", "duela", "dutela", "duen", "duten", "dituen", "dituzten", "dio", "diot", "diote", "zion", "zioten", "die", "diet", "digu", "dit", "dizu", "luke", "lukete", "balu", "dezake", "dezakete", "ditzake", "zezakeen", "dezan", "dezaten"],
-      "egon": ["dago", "daude", "nago", "zaude", "gaude", "zegoen", "zeuden", "nengoen", "dagoela", "daudela", "dagoen", "dauden", "dagokio", "dagokionez", "legoke"],
-      "eduki": ["dauka", "daukat", "daukazu", "daukagu", "daukate", "zeukan", "zeukaten", "daukan"],
-      "etorri": ["dator", "datoz", "nator", "zetorren", "datorren", "datorrela"],
-      "joan": ["doa", "doaz", "noa", "goaz", "zihoan", "doan", "joango"],
-      "jakin": ["daki", "dakit", "dakigu", "dakite", "zekien", "dakien"],
+      "_oharra": "Forma jokatu ohikoenak (zerrenda itxia; atzizkiak kenduta ezin dira lortu). Laguntzaileak (izan, edin, ukan) eta aditz trinko ohikoenak (0.4.2an zabalduta: 500 bikoteren garapen-multzoa).",
+      "izan": ["da", "dira", "zen", "ziren", "naiz", "haiz", "gara", "zara", "zarete", "nintzen", "hintzen", "ginen", "zinen", "zineten", "dela", "direla", "zela", "zirela", "den", "diren", "delako", "direlako", "bada", "badira", "dateke", "daiteke", "litzateke", "lirateke", "nintzateke", "ginateke", "zinateke", "litzake", "balitz", "balira", "banintz", "bagina", "bazina", "lira", "litz", "zaio", "zaie", "zait", "zaik", "zaigu", "zaizu", "zaizue", "zaizkio", "zaizkie", "zaizkit", "zaizkigu", "zaizkizu", "zitzaion", "zitzaien", "zitzaidan", "zitzaigun", "zitzaizun", "zitzaizkion", "zitzaizkidan", "litzaidake", "litzaioke", "litzaieke", "litzait", "litzaio", "litzaizu"],
+      "edin": ["daiteke", "daitezke", "naiteke", "haiteke", "gaitezke", "zaitezke", "zaitezkete", "liteke", "litezke", "ziteke", "zitekeen", "zitezkeen", "daitekeen", "daiteken", "dadin", "daitezen", "nadin", "hadin", "gaitezen", "zaitezen", "zaitezten", "dadila", "daitezela", "ledin", "litezen"],
+      "ukan": ["du", "dut", "duk", "dun", "duzu", "dugu", "duzue", "dute", "ditu", "ditut", "dituk", "ditun", "dituzu", "ditugu", "dituzue", "dituzte", "nau", "nauk", "naun", "nauzu", "nauzue", "naute", "gaitu", "gaituk", "gaituzu", "gaituzue", "gaituzte", "zaitu", "zaitut", "zaitugu", "zaituzte", "zaituztet", "zaituztegu", "haut", "hautugu", "haute", "zuen", "zuten", "nuen", "genuen", "zenuen", "zenuten", "huen", "zituen", "zituzten", "nituen", "genituen", "zenituen", "zenituzten", "ninduen", "ninduten", "gintuen", "gintuzten", "zintuen", "zintuzten", "zintudan", "duela", "dutela", "duen", "duten", "dituen", "dituzten", "dio", "diot", "diogu", "diozu", "diozue", "diote", "die", "diet", "diegu", "diezu", "diete", "dit", "didazu", "didate", "digu", "digute", "dizu", "dizut", "dizugu", "dizute", "dizue", "dizuet", "dizkio", "dizkiot", "dizkiogu", "dizkiote", "dizkie", "dizkiet", "dizkit", "dizkigu", "dizkizu", "dizkidate", "zion", "nion", "genion", "zenion", "zioten", "zien", "nien", "genien", "zieten", "zidan", "zidaten", "zigun", "ziguten", "zizun", "zizuten", "nizun", "nizuen", "zizkion", "zizkien", "zizkidan", "zizkigun", "zenidan", "zenigun", "zeniguten", "luke", "lukete", "nuke", "genuke", "zenuke", "zenukete", "lituzke", "lituzkete", "nituzke", "genituzke", "zenituzke", "nizuke", "lizuke", "nioke", "lioke", "balu", "banu", "bagenu", "bazenu", "balute", "balitu", "dezake", "dezaket", "dezakegu", "dezakezu", "dezakete", "ditzake", "ditzaket", "ditzakete", "nezake", "zezakeen", "nezakeen", "dezan", "dezaten", "dezadan", "dezagun", "dezazun", "ditzan", "ditzaten"],
+      "egon": ["dago", "daude", "nago", "hago", "zaude", "gaude", "zaudete", "nengoen", "hengoen", "zegoen", "geunden", "zeunden", "zeundeten", "zeuden", "dagoela", "daudela", "dagoen", "dauden", "dagokio", "dagokionez", "legoke", "leudeke", "nengoke", "banengo", "balego", "baleude", "legoen", "leudeen"],
+      "eduki": ["dauka", "daukat", "daukazu", "daukagu", "daukazue", "daukate", "dauzka", "dauzkat", "dauzkazu", "dauzkagu", "dauzkate", "zeukan", "neukan", "geneukan", "zeneukan", "zeukaten", "zeuzkan", "neuzkan", "daukan"],
+      "etorri": ["dator", "datoz", "nator", "hator", "gatoz", "zatoz", "zatozte", "nentorren", "zetorren", "gentozen", "zetozen", "datorren", "datorrela"],
+      "joan": ["doa", "doaz", "noa", "hoa", "goaz", "zoaz", "zoazte", "nindoan", "hindoan", "zihoan", "gindoazen", "zindoazen", "zihoazen", "doan", "joango"],
+      "jakin": ["daki", "dakit", "dakik", "dakin", "dakizu", "dakigu", "dakizue", "dakite", "nekien", "zekien", "genekien", "zenekien", "zekiten", "dakien", "dakizuke", "dakike", "nekike", "lekike", "zekikeen"],
       "esan": ["dio", "diote", "zioen", "diotenez"],
-      "ibili": ["dabil", "dabiltza", "nabil", "zebilen", "dabilen"]
+      "ibili": ["dabil", "dabiltza", "nabil", "habil", "gabiltza", "zabiltza", "zabiltzate", "nenbilen", "zebilen", "genbiltzan", "zebiltzan", "dabilen"],
+      "eraman": ["daramat", "daramazu", "darama", "daramagu", "daramate", "daramatza", "neraman", "zeraman", "generaman", "zeramaten", "zeramatzan"]
+    },
+    "jokatu_afixuak": {
+      "_oharra": "0.4.2: mendeko formak (bait-du, ba-lira, zuen-ak, dute-la, dagoen-aren). Afixuak kendu ondoren oinarria aditz_jokatuak zerrendan badago bakarrik; atzizkiaren aurrean -n berreskuratzen da (zue-la → zuen). Analisi hauek lexikokoen ondoren ordenatzen dira. aurrizkiak: [kendu, gehitu] (bai-tu → du, bai-legoen → legoen, baik-ara → gara).",
+      "aurrizkiak": [["bait", ""], ["bait", "d"], ["bai", ""], ["baik", "g"], ["ba", ""]],
+      "atzizkiak": ["enaren", "enean", "enetik", "enik", "enak", "elako", "ela", "ena", "en", "naren", "nean", "nik", "nak", "lako", "la", "na", "n", "aren", "ak", "a"]
     }
   },
   "ebaluazioa": {

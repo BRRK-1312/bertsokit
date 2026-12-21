@@ -172,6 +172,21 @@ Etorkizunean hiru neurri bereizi: (1) erlazioaren sailkapena (bikote bakoitzaren
 
 Errimatzen duten bikoteetan (10.243): erlaziorik ez 5.758, zehaztugabea 4.004, kointzidentzia 443, lema bera 21 (15 egiaztatua, 6 posiblea), elkartu ondorioztatua 13 eta osagai komuna 2 (posiblea, informazioa), elkartu egiaztatua 2. Simetria (eremu guztiak, `analisia_a` / `analisia_b` bakarrik trukatuta): 6.769 bikotetan (169 lerro-bukaera laguntzailedun barne), 0 desberdintasun.
 
+### Multzo independentea: garapena (0.4.2)
+
+500 bikote (7 geruza; BDB, UD-ren lemak hautaketa-seinale gisa, FrequencyWords, ODE lexikoa), 300 garapenerako eta 200 ebaluaziorako, familia lexikalak bereizita, 2026-12-15eko 70 bikoteak kanpo (`tools/multzo_independentea/`). Epaile batek hiru erabaki independente: erlazio linguistikoa, bertsolaritza-balorazioa (🟢 / 🟡 / 🟠 / 🔴 / ⚪) eta ziurtasuna. **Ebaluazio-zatia (200) erreserbatuta dago erregelak izoztu arte**: ez da erabili 0.4.2rako.
+
+| Neurria (garapena, 300) | 0.4.1 | 0.4.2 | Zehaztasuna (biak) |
+|---|---|---|---|
+| Abisuak (🟠 + 🔴) | 0,31 | **0,72** | 1,00 |
+| Zigorrak (🔴) | 0,00 | **0,71** | 1,00 |
+| Atzizki komuna (🟡) | 0,08 | **0,79** | 1,00 |
+| Lema bera | 0,46 | **0,82** | 1,00 |
+
+Estaldura da balioa; zehaztasuna 1,00 da bi bertsioetan (positibo faltsurik ez). Zigorretako 15 asmatzeetatik 13 osagai gardenen erregelatik datoz (zerrenda zehatzik gabe ere); bi bakarrik (*kilometro*, *etxekoandre*) garapen-multzotik ateratako zerrendatik. Falta direnak: aldaera grafiko eta dialektalak (*eskuin / eskubi*, *joku / joko*; ez da 0.4.2an landu), adiera anitzeko osagaiak (*betez / urtebetez*, *akzioa / erreakzioa*) eta errima pobre fonetikoak (morfologikoak ez direnak).
+
+BDBn (1.373 ahapaldi): abisu morfologikodun ahapaldiak 15 → 43 (berri guztiak laguntzaile eta aditz trinkoen lema bera: *dute / naute*, *nuen / genituen*); atzizki-abisu berriak 34 (-tzen, -tuta, -mena…, lexikoarekin); `ebaluatu()` 0 aldaketa.
+
 ## Erreproduzitzeko
 
 ```bash
